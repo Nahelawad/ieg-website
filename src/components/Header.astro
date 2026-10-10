@@ -63,9 +63,104 @@ const navItems = [
       >
         {isArabic ? "EN" : "AR"}
       </a>
-
       <ThemeToggle />
     </div>
+
+    <!-- Mobile menu button -->
+<button
+  id="mobile-menu-button"
+  type="button"
+  class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink lg:hidden"
+  aria-label={isArabic ? "فتح القائمة" : "Open menu"}
+  aria-controls="mobile-menu"
+  aria-expanded="false"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M4 6h16M4 12h16M4 18h16" />
+  </svg>
+</button>
+
+
+<!-- Mobile navigation -->
+<nav
+  id="mobile-menu"
+  aria-label={isArabic ? "القائمة الرئيسية للجوال" : "Mobile navigation"}
+  class="hidden border-t border-line bg-surface lg:hidden"
+>
+  <div class="container-site flex flex-col gap-1 py-4">
+
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class="mobile-menu-link rounded-md px-3 py-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-brand-600"
+        >
+          {item.label}
+        </a>
+      ))
+    }
+
+    <div class="mt-3 flex items-center justify-between border-t border-line pt-4">
+
+      <a
+        href={alternateUrl}
+        class="text-sm font-semibold text-ink"
+      >
+        {isArabic ? "English" : "العربية"}
+      </a>
+
+      <ThemeToggle />
+
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>(
+    "#mobile-menu-button"
+  );
+
+  const mobileMenu = document.querySelector<HTMLElement>(
+    "#mobile-menu"
+  );
+
+  function closeMenu() {
+    if (!menuButton || !mobileMenu) return;
+
+    mobileMenu.classList.add("hidden");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+
+  menuButton?.addEventListener("click", () => {
+    if (!mobileMenu) return;
+
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+    mobileMenu.classList.toggle("hidden", isOpen);
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.querySelectorAll(".mobile-menu-link").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+</script>
 
   </div>
 </header>
