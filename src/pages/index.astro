@@ -1,12 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { useTranslations } from "../i18n/utils";
 
-const companyName = "Innovative Engineering Group";
+const lang = "en";
+
+const t = useTranslations(lang);
 ---
 
 <Layout
   title="IEG | Innovative Engineering Group"
   description="Integrated engineering and contracting solutions."
+  lang={lang}
 >
   <main>
     <section class="py-24">
@@ -15,19 +19,19 @@ const companyName = "Innovative Engineering Group";
         <p
           class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand-600"
         >
-          IEG
+          {t("hero.eyebrow")}
         </p>
 
         <h1
           class="max-w-4xl text-5xl font-bold tracking-tight text-ink md:text-7xl"
         >
-          {companyName}
+          {t("hero.title")}
         </h1>
 
         <p
-          class="mt-6 max-w-2xl text-lg leading-8 text-ink-muted"
+          class="mt-6 text-lg text-ink-muted"
         >
-          Integrated Engineering & Contracting Solutions
+          {t("hero.experience")}
         </p>
 
       </div>

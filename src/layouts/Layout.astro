@@ -1,20 +1,26 @@
 ---
 import "../styles/global.css";
 
+import type { Lang } from "../i18n/utils";
+
 interface Props {
   title: string;
   description?: string;
+  lang?: Lang;
 }
 
 const {
   title,
   description = "Innovative Engineering Group",
+  lang = "en",
 } = Astro.props;
+
+const direction = lang === "ar" ? "rtl" : "ltr";
 ---
 
 <!doctype html>
 
-<html lang="en">
+<html lang={lang} dir={direction}>
   <head>
     <meta charset="UTF-8" />
 
