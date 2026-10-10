@@ -1,0 +1,71 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { useTranslations, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const isArabic = lang === "ar";
+const logoSrc = isArabic
+  ? "/public/logo/logo-ar.png"
+  : "/public/logo/logo-en.png";
+const homeUrl = isArabic ? "/ar/" : "/";
+const alternateUrl = isArabic ? "/" : "/ar/";
+
+const navItems = [
+  { label: t("nav.home"), href: homeUrl },
+  { label: t("nav.about"), href: `${homeUrl}#about` },
+  { label: t("nav.services"), href: `${homeUrl}#services` },
+  { label: t("nav.projects"), href: `${homeUrl}#projects` },
+  { label: t("nav.sectors"), href: `${homeUrl}#sectors` },
+  { label: t("nav.contact"), href: `${homeUrl}#contact` },
+];
+---
+
+<header class="border-b border-line bg-surface">
+  <div class="container-site flex h-20 items-center justify-between gap-6">
+
+    <!-- Company logo -->
+    <a href={homeUrl} class="flex shrink-0 items-center">
+  <img
+    src={logoSrc}
+    alt={isArabic ? "مجموعة الهندسة المبتكرة" : "Innovative Engineering Group"}
+    class="h-14 w-auto max-w-48 object-contain"
+    width="192"
+    height="56"
+  />
+</a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main navigation" class="hidden items-center gap-6 lg:flex">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-ink-muted transition-colors hover:text-brand-600"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Header actions -->
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href={alternateUrl}
+        class="text-sm font-semibold text-ink hover:text-brand-600"
+        aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
+      >
+        {isArabic ? "EN" : "AR"}
+      </a>
+
+      <ThemeToggle />
+    </div>
+
+  </div>
+</header>

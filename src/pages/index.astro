@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { useTranslations } from "../i18n/utils";
+import Header from "../components/Header.astro";
 
 const lang = "en";
 const t = useTranslations(lang);
@@ -12,17 +13,12 @@ const t = useTranslations(lang);
   description="Integrated engineering and contracting solutions."
   lang={lang}
 >
+  <Header lang="en" />
   <main>
     <section class="py-24">
       <div class="container-site">
 
-        <div class="mb-12 flex items-center justify-between">
-          <span class="text-sm font-bold tracking-widest text-brand-600">
-            IEG
-          </span>
-
-          <ThemeToggle />
-        </div>
+        
 
         <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand-600">
           {t("hero.eyebrow")}
