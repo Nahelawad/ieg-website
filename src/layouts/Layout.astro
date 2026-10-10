@@ -26,15 +26,34 @@ const direction = lang === "ar" ? "rtl" : "ltr";
 
     <meta
       name="viewport"
-      content="width=device-width"
+      content="width=device-width, initial-scale=1"
     />
-
-    <meta
-      name="description"
-      content={description}
-    />
-
     <title>{title}</title>
+
+    <script is:inline>
+      (() => {
+        let savedTheme = null;
+
+        try {
+          savedTheme = localStorage.getItem("ieg-theme");
+        } catch {
+          // Continue with the system preference.
+        }
+
+        const systemDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+
+        const theme =
+          savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : systemDark
+              ? "dark"
+              : "light";
+
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
 
   <body>

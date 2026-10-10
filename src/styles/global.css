@@ -13,13 +13,35 @@
   --color-brand-900: #1e3a8a;
   --color-brand-950: #172554;
 
-  --color-surface: #ffffff;
-  --color-surface-muted: #f5f7fa;
+  /* Semantic Tailwind colours */
+  --color-surface: var(--site-surface);
+  --color-surface-muted: var(--site-surface-muted);
+  --color-ink: var(--site-ink);
+  --color-ink-muted: var(--site-ink-muted);
+  --color-line: var(--site-line);
+}
 
-  --color-ink: #111827;
-  --color-ink-muted: #6b7280;
+/* Light theme */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  --color-line: #e5e7eb;
+  --site-surface: #ffffff;
+  --site-surface-muted: #f5f7fa;
+  --site-ink: #111827;
+  --site-ink-muted: #6b7280;
+  --site-line: #e5e7eb;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --site-surface: #0b1220;
+  --site-surface-muted: #111c2e;
+  --site-ink: #f9fafb;
+  --site-ink-muted: #aab7c8;
+  --site-line: #26364c;
 }
 
 html {
@@ -28,8 +50,9 @@ html {
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #111827;
+  min-height: 100vh;
+  background: var(--site-surface);
+  color: var(--site-ink);
   font-family: Arial, Helvetica, sans-serif;
 }
 

@@ -1,0 +1,93 @@
+<button
+  id="theme-toggle"
+  type="button"
+  class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:bg-surface-muted"
+  aria-label="Toggle colour theme"
+  aria-pressed="false"
+>
+  <!-- Moon icon -->
+  <svg
+    data-theme-icon="moon"
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.985 12.486A9 9 0 0 1 11.514 3.015a9 9 0 1 0 9.47 9.47Z" />
+  </svg>
+
+  <!-- Sun icon -->
+  <svg
+    data-theme-icon="sun"
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+  </svg>
+</button>
+
+<style>
+  :global([data-theme="light"]) [data-theme-icon="sun"],
+  :global([data-theme="dark"]) [data-theme-icon="moon"] {
+    display: none;
+  }
+
+  :global([data-theme="light"]) [data-theme-icon="moon"],
+  :global([data-theme="dark"]) [data-theme-icon="sun"] {
+    display: block;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "#theme-toggle"
+  );
+
+  function updateButton() {
+    if (!button) return;
+
+    const isDark =
+      document.documentElement.dataset.theme === "dark";
+
+    button.setAttribute("aria-pressed", String(isDark));
+    button.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  button?.addEventListener("click", () => {
+    const currentTheme =
+      document.documentElement.dataset.theme;
+
+    const nextTheme =
+      currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = nextTheme;
+
+    try {
+      localStorage.setItem("ieg-theme", nextTheme);
+    } catch {
+      // Theme switching still works if storage is unavailable.
+    }
+
+    updateButton();
+  });
+
+  updateButton();
+</script>

@@ -1,36 +1,39 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ThemeToggle from "../../components/ThemeToggle.astro";
 import { useTranslations } from "../../i18n/utils";
 
 const lang = "ar";
-
 const t = useTranslations(lang);
 ---
 
 <Layout
   title="IEG | مجموعة الهندسة المبتكرة"
-  description="حلول هندسية ومقاولات متكاملة."
+  description="حلول هندسية ومقاولات متكاملة"
   lang={lang}
 >
   <main>
     <section class="py-24">
       <div class="container-site">
 
-        <p
-          class="mb-4 text-sm font-semibold tracking-widest text-brand-600"
-        >
+        <!-- Theme toggle INSIDE the layout -->
+        <div class="mb-12 flex items-center justify-between">
+          <span class="text-sm font-bold tracking-widest text-brand-600">
+            IEG
+          </span>
+
+          <ThemeToggle />
+        </div>
+
+        <p class="mb-4 text-sm font-semibold text-brand-600">
           {t("hero.eyebrow")}
         </p>
 
-        <h1
-          class="max-w-4xl text-5xl font-bold tracking-tight text-ink md:text-7xl"
-        >
+        <h1 class="max-w-4xl text-5xl font-bold tracking-tight text-ink md:text-7xl">
           {t("hero.title")}
         </h1>
 
-        <p
-          class="mt-6 text-lg text-ink-muted"
-        >
+        <p class="mt-6 text-lg text-ink-muted">
           {t("hero.experience")}
         </p>
 
