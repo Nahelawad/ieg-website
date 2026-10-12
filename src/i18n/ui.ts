@@ -19,6 +19,16 @@ export const ui = {
     "hero.experience": "Professional Experience Since 2007",
     "hero.services": "Explore Our Services",
     "hero.projects": "View Projects",
+
+    "about.eyebrow": "ABOUT IEG",
+"about.title": "Engineering expertise. Practical solutions.",
+"about.description":
+  "Innovative Engineering Group (IEG) is an engineering-focused company established in 2025, bringing together technical knowledge, professional expertise and a commitment to delivering reliable solutions.",
+"about.description2":
+  "Led by management with professional experience dating back to 2007, IEG aims to support projects through thoughtful planning, collaboration and a strong focus on quality.",
+"about.established": "Company established",
+"about.experience": "Management experience since",
+"about.imageAlt": "Architecture and engineering project",
   },
 
   ar: {
@@ -34,5 +44,15 @@ export const ui = {
     "hero.experience": "خبرة مهنية منذ عام 2007",
     "hero.services": "استكشف خدماتنا",
     "hero.projects": "مشاهدة المشروعات",
+
+    "about.eyebrow": "من نحن",
+"about.title": "خبرة هندسية مع حلول عملية.",
+"about.description":
+  "مجموعة الهندسة المبتكرة (IEG) هي شركة متخصصة في المجال الهندسي، تأسست عام 2025، وتجمع بين المعرفة التقنية والخبرة المهنية والالتزام بتقديم حلول موثوقة.",
+"about.description2":
+  "تستند المجموعة إلى خبرات إدارية ومهنية تمتد إلى عام 2007، وتهدف إلى دعم المشروعات من خلال التخطيط المدروس والتعاون والتركيز على الجودة.",
+"about.established": "سنة تأسيس الشركة",
+"about.experience": "خبرات الإدارة منذ",
+"about.imageAlt": "مشروع معماري وهندسي",
   },
 } as const;
