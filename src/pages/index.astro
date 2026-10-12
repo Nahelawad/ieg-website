@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { useTranslations } from "../i18n/utils";
 import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
 
 const lang = "en";
 const t = useTranslations(lang);
@@ -15,6 +16,7 @@ const t = useTranslations(lang);
 >
   <Header lang="en" />
   <main>
+    <Hero lang="en" />
     <section class="py-24">
       <div class="container-site">
 
