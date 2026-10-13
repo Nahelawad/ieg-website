@@ -10,9 +10,6 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const isArabic = lang === "ar";
-const logoSrc = isArabic
-  ? "/logo/logo-ar.png"
-  : "/logo/logo-en.png";
 const homeUrl = isArabic ? "/ar/" : "/";
 const alternateUrl = isArabic ? "/" : "/ar/";
 
@@ -29,15 +26,29 @@ const navItems = [
 <header class="border-b border-line bg-surface">
   <div class="container-site flex h-20 items-center justify-between gap-6">
 
-    <!-- Company logo -->
-    <a href={homeUrl} class="flex shrink-0 items-center">
+
+<!-- Company logo -->
+<a href={homeUrl} class="flex shrink-0 items-center">
+
+  <!-- Light mode logo -->
   <img
-    src={logoSrc}
+    src="/logo/logo-normal.png"
     alt={isArabic ? "مجموعة الهندسة المبتكرة" : "Innovative Engineering Group"}
-    class="h-14 w-auto max-w-48 object-contain"
+    class="logo-light h-14 w-auto max-w-48 object-contain"
     width="192"
     height="56"
   />
+
+  <!-- Dark mode logo -->
+  <img
+    src="/logo/logo-dark.png"
+    alt=""
+    aria-hidden="true"
+    class="logo-dark h-14 w-auto max-w-48 object-contain"
+    width="192"
+    height="56"
+  />
+
 </a>
 
     <!-- Desktop navigation -->
