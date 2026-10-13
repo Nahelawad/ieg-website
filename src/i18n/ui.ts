@@ -29,6 +29,46 @@ export const ui = {
 "about.established": "Company established",
 "about.experience": "Management experience since",
 "about.imageAlt": "Architecture and engineering project",
+
+"services.eyebrow": "WHAT WE DO",
+"services.title": "Our Engineering Services",
+"services.subtitle":
+  "Providing practical engineering solutions with a focus on quality, collaboration and technical excellence.",
+
+"services.design.title": "Engineering Design",
+"services.design.description":
+  "Engineering planning and design solutions tailored to project requirements.",
+
+"services.construction.title": "Construction Services",
+"services.construction.description":
+  "Supporting the execution of construction projects with attention to quality and technical standards.",
+
+"services.management.title": "Project Management",
+"services.management.description":
+  "Coordinating project activities, resources and timelines to support effective delivery.",
+
+"services.consulting.title": "Engineering Consultancy",
+"services.consulting.description":
+  "Providing technical advice and engineering expertise to support informed project decisions.",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   },
 
   ar: {
@@ -54,5 +94,42 @@ export const ui = {
 "about.established": "سنة تأسيس الشركة",
 "about.experience": "خبرات الإدارة منذ",
 "about.imageAlt": "مشروع معماري وهندسي",
+
+
+"services.eyebrow": "ماذا نقدم",
+"services.title": "خدماتنا الهندسية",
+"services.subtitle":
+  "نقدم حلولاً هندسية عملية مع التركيز على الجودة والتعاون والتميز الفني.",
+
+"services.design.title": "التصميم الهندسي",
+"services.design.description":
+  "حلول التخطيط والتصميم الهندسي بما يتناسب مع متطلبات كل مشروع.",
+
+"services.construction.title": "خدمات المقاولات",
+"services.construction.description":
+  "دعم تنفيذ مشروعات البناء مع الاهتمام بالجودة والمعايير الفنية.",
+
+"services.management.title": "إدارة المشروعات",
+"services.management.description":
+  "تنسيق أنشطة المشروعات والموارد والجداول الزمنية لدعم التنفيذ الفعال.",
+
+"services.consulting.title": "الاستشارات الهندسية",
+"services.consulting.description":
+  "تقديم المشورة الفنية والخبرة الهندسية لدعم اتخاذ القرارات المتعلقة بالمشروعات.",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   },
 } as const;

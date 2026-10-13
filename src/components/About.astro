@@ -10,12 +10,19 @@ const t = useTranslations(lang);
 ---
 
 <section id="about" class="bg-surface py-20 md:py-28">
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -end-32 -top-32 h-80 w-80 rounded-full bg-brand-500/5 blur-3xl"
+  ></div>
+
+
   <div class="container-site">
 
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
       <!-- About image -->
-      <div class="relative">
+      <div class="about-reveal about-image relative">
         <img
           src="/images/about-engineering.jpg"
           alt={t("about.imageAlt")}
@@ -27,7 +34,8 @@ const t = useTranslations(lang);
       </div>
 
       <!-- About content -->
-      <div>
+      
+<div class="about-reveal about-content">
 
         <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-600">
           {t("about.eyebrow")}
@@ -72,3 +80,61 @@ const t = useTranslations(lang);
     </div>
   </div>
 </section>
+
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .about-reveal {
+      opacity: 0;
+      transition:
+        opacity 0.8s ease-out,
+        transform 0.8s ease-out;
+    }
+
+    .about-image {
+      transform: translateY(40px);
+    }
+
+    .about-content {
+      transform: translateY(30px);
+      transition-delay: 0.15s;
+    }
+
+    .about-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+
+
+<script>
+  const revealElements =
+    document.querySelectorAll<HTMLElement>(".about-reveal");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+      }
+    );
+
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
+  } else {
+    revealElements.forEach((element) => {
+      element.classList.add("is-visible");
+    });
+  }
+</script>
