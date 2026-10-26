@@ -54,6 +54,9 @@ export const ui = {
   "Providing technical advice and engineering expertise to support informed project decisions.",
 
 
+"header.consultation": "Free Consultation",
+"header.training": "Training Opportunities",
+
 
 
 
@@ -120,6 +123,10 @@ export const ui = {
 "services.consulting.title": "الاستشارات الهندسية",
 "services.consulting.description":
   "تقديم المشورة الفنية والخبرة الهندسية لدعم اتخاذ القرارات المتعلقة بالمشروعات.",
+
+
+"header.consultation": "استشارة مجانية",
+"header.training": "فرص التدريب",
 
 
 

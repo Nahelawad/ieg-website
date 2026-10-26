@@ -1,13 +1,12 @@
+
 ---
 import Layout from "../../layouts/Layout.astro";
-import Services from "../../components/Services.astro";
-import { useTranslations } from "../../i18n/utils";
 import Header from "../../components/Header.astro";
 import Hero from "../../components/Hero.astro";
 import About from "../../components/About.astro";
+import Services from "../../components/Services.astro";
 
 const lang = "ar";
-const t = useTranslations(lang);
 ---
 
 <Layout
@@ -15,29 +14,11 @@ const t = useTranslations(lang);
   description="حلول هندسية ومقاولات متكاملة"
   lang={lang}
 >
- <Header lang="ar" />
- 
-  <main>
-    <Hero lang="ar" />
-    <About lang="ar" />
-    <Services lang="ar" />
-    <section class="py-24">
-      <div class="container-site">
+  <Header lang={lang} />
 
-        
-        <p class="mb-4 text-sm font-semibold text-brand-600">
-          {t("hero.eyebrow")}
-        </p>
-
-        <h1 class="max-w-4xl text-5xl font-bold tracking-tight text-ink md:text-7xl">
-          {t("hero.title")}
-        </h1>
-
-        <p class="mt-6 text-lg text-ink-muted">
-          {t("hero.experience")}
-        </p>
-
-      </div>
-    </section>
+  <main class="w-full">
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Services lang={lang} />
   </main>
 </Layout>
