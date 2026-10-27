@@ -55,7 +55,7 @@ export const ui = {
 
 
 "header.consultation": "Free Consultation",
-"header.training": "Training Opportunities",
+"header.training": "Teaming Opportunities",
 
 
 
@@ -126,7 +126,7 @@ export const ui = {
 
 
 "header.consultation": "استشارة مجانية",
-"header.training": "فرص التدريب",
+"header.training": "فرص التعاون",
 
 
 

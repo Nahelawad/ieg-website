@@ -168,7 +168,7 @@ html[data-theme="dark"] .glass-controls {
 
 .cta-secondary:hover {
   background: var(--color-surface-muted);
-  border-color: var(--color-brand-600);
+  border-color: transparent;
 }
 
 /* Keyboard accessibility */
