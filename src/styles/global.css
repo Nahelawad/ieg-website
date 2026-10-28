@@ -191,3 +191,36 @@ html[data-theme="dark"] .glass-controls {
     transition: none;
   }
 }
+
+
+
+/* STICKY TRANSPARENT HEADER */
+.site-header {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* DARK MODE TRANSPARENT HEADER */
+html[data-theme="dark"] .site-header {
+  background: rgba(10, 18, 32, 0.65);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(10, 18, 32, 0.4);
+}

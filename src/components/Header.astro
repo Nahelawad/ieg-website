@@ -26,7 +26,7 @@ const navItems = [
 ];
 ---
 
-<header class="site-header relative z-50 border-b border-line">
+<header class="site-header sticky top-0 z-50 border-b border-line/30">
   <div class="container-site">
 
     <!-- TOP ROW -->
@@ -218,6 +218,17 @@ class="cta-secondary inline-flex min-h-12 items-center justify-center gap-2 roun
 
 <script>
   import { gsap } from "gsap";
+
+
+function updateHeaderOnScroll() {
+  header?.classList.toggle("is-scrolled", window.scrollY > 30);
+}
+
+window.addEventListener("scroll", updateHeaderOnScroll, {
+  passive: true,
+});
+
+updateHeaderOnScroll();
 
   const header = document.querySelector<HTMLElement>(".site-header");
 
