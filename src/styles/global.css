@@ -1,11 +1,17 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
-
 @import "tailwindcss";
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
 
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --font-arabic: "Cairo", sans-serif;
+
+  /* Brand colours */
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
   --color-brand-200: #bfdbfe;
@@ -18,7 +24,7 @@
   --color-brand-900: #1e3a8a;
   --color-brand-950: #172554;
 
-  /* Semantic Tailwind colours */
+  /* Semantic colours */
   --color-surface: var(--site-surface);
   --color-surface-muted: var(--site-surface-muted);
   --color-ink: var(--site-ink);
@@ -26,7 +32,10 @@
   --color-line: var(--site-line);
 }
 
-/* Light theme */
+/* ========================================
+   LIGHT THEME
+======================================== */
+
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
@@ -38,7 +47,10 @@
   --site-line: #e5e7eb;
 }
 
-/* Dark theme */
+/* ========================================
+   DARK THEME
+======================================== */
+
 :root[data-theme="dark"] {
   color-scheme: dark;
 
@@ -49,9 +61,17 @@
   --site-line: #26364c;
 }
 
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+}
+
+html[lang="ar"] {
+  font-family: var(--font-arabic);
 }
 
 body {
@@ -66,6 +86,10 @@ body {
   box-sizing: border-box;
 }
 
+/* ========================================
+   CONTAINER
+======================================== */
+
 .container-site {
   width: 100%;
   max-width: 1600px;
@@ -79,62 +103,84 @@ body {
   }
 }
 
-/* Default: light mode */
-.logo-light {
-  display: block;
-}
+/* ========================================
+   SOLID STICKY HEADER
+======================================== */
 
-.logo-dark {
-  display: none;
-}
+.site-header,
+.site-header.is-scrolled {
+  background-color: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border: none;
 
-/* Dark mode */
-html[data-theme="dark"] .logo-light {
-  display: none;
-}
-
-html[data-theme="dark"] .logo-dark {
-  display: block;
-}
-
-
-
-
-/* Glass background for header */
-.site-header {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 6px 28px rgba(15, 23, 42, 0.06);
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    box-shadow 0.45s ease;
+  transition: background-color 0.3s ease;
 }
 
 /* Dark mode header */
-html[data-theme="dark"] .site-header {
-  background: rgba(10, 18, 32, 0.78);
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.2);
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .site-header.is-scrolled {
+  background-color: #0b1220;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border: none;
 }
 
-/* Frosted glass controls */
-.glass-controls {
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+/* ========================================
+   SINGLE SVG LOGO
+======================================== */
+
+.site-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+
+  filter: none;
+  transition: filter 0.3s ease;
 }
 
-html[data-theme="dark"] .glass-controls {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Make the SVG white in dark mode */
+html[data-theme="dark"] .site-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.header-nav {
+  border: none;
+}
+
+/* Navigation links */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Navigation hover colour */
+.nav-link:hover {
+  color: var(--color-brand-600);
+}
+
+/* Animated underline */
+.nav-underline {
+  display: block;
+  height: 2px;
+  background-color: var(--color-brand-600);
+}
+
+/* ========================================
+   LANGUAGE SWITCHER
+======================================== */
+
+.language-switch {
+  border: none;
+  border-radius: 50%;
 }
 
 /* Animated typing cursor */
@@ -144,6 +190,7 @@ html[data-theme="dark"] .glass-controls {
   height: 15px;
   margin-inline-start: 3px;
   background: currentColor;
+
   animation: language-blink 0.75s step-end infinite;
 }
 
@@ -153,25 +200,51 @@ html[data-theme="dark"] .glass-controls {
   }
 }
 
-/* CTA visual feedback */
+/* ========================================
+   THEME TOGGLE
+======================================== */
+
+.theme-control {
+  border: none;
+  border-radius: 50%;
+}
+
+/* ========================================
+   CTA BUTTONS
+======================================== */
+
 .cta-primary,
 .cta-secondary {
+  border-radius: 0;
+
   transition:
     background-color 0.3s ease,
-    border-color 0.3s ease,
+    color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
+/* Free Consultation */
 .cta-primary:hover {
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
 }
 
-.cta-secondary:hover {
-  background: var(--color-surface-muted);
-  border-color: transparent;
+/* Training Opportunities */
+.cta-secondary {
+  background-color: #ffffff;
+  color: #111827;
+  border: none;
 }
 
-/* Keyboard accessibility */
+.cta-secondary:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+/* Keyboard focus */
 .nav-link:focus-visible,
 .language-switch:focus-visible,
 .header-cta a:focus-visible {
@@ -179,48 +252,29 @@ html[data-theme="dark"] .glass-controls {
   outline-offset: 4px;
 }
 
+/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .typing-cursor {
     animation: none;
   }
 
   .site-header,
-  .glass-controls,
+  .site-logo,
+  .nav-link,
   .cta-primary,
   .cta-secondary {
     transition: none;
   }
 }
 
+/* ========================================
+   STICKY HEADER SCROLL OFFSET
+======================================== */
 
-
-/* STICKY TRANSPARENT HEADER */
-.site-header {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
-
-  transition:
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-/* DARK MODE TRANSPARENT HEADER */
-html[data-theme="dark"] .site-header {
-  background: rgba(10, 18, 32, 0.65);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
-}
-
-
-
-.site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-}
-
-html[data-theme="dark"] .site-header.is-scrolled {
-  background: rgba(10, 18, 32, 0.4);
+section[id] {
+  scroll-margin-top: 180px;
 }
