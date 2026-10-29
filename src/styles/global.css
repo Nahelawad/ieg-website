@@ -118,6 +118,24 @@ body {
   transition: background-color 0.3s ease;
 }
 
+/* COMPANY LOGO */
+.site-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  filter: none;
+  transition: filter 0.3s ease;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .site-logo {
+  filter: brightness(0) invert(1);
+}
+
+
+
 /* Dark mode header */
 html[data-theme="dark"] .site-header,
 html[data-theme="dark"] .site-header.is-scrolled {
