@@ -33,23 +33,23 @@ const navItems = [
     <div
       class="header-top flex min-h-20 flex-col items-center justify-between gap-3 py-2 lg:flex-row"
     >
- 
 
-<!-- COMPANY LOGO -->
+
+
 <a
   href={homeUrl}
-  class="inline-flex w-fit shrink-0 items-center justify-center p-0 m-0 leading-none"
+  class="inline-flex shrink-0 items-center justify-center"
 >
   <img
     src="/logo/ieg-logo.svg"
     alt={isArabic
       ? "مجموعة الهندسة المبتكرة"
       : "Innovative Engineering Group"}
-    class="site-logo block w-[110px] sm:w-[200px] xl:w-[220px] h-auto max-w-none object-contain p-0 m-0"
-    width="1855"
-    height="848"
+    class="site-logo block h-240 w-[85px] sm:w-[120px] lg:w-[140px] xl:w-[160px]"
   />
 </a>
+
+
 
 
 
@@ -177,7 +177,9 @@ const navItems = [
     <!-- DESKTOP NAVIGATION -->
 <nav
   aria-label={isArabic ? "القائمة الرئيسية" : "Main navigation"}
-  class="header-nav hidden flex-wrap items-center justify-evenly gap-x-1 gap-y-2 py-5 xl:flex"
+  
+class="header-nav hidden flex-wrap items-center justify-center gap-x-18 gap-y-8 py-4 xl:flex"
+
 >
   {
     navItems.map((item) => (

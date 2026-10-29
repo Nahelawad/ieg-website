@@ -127,6 +127,7 @@ body {
   padding: 0;
   filter: none;
   transition: filter 0.3s ease;
+  max-width: 100%;
 }
 
 /* DARK MODE */
