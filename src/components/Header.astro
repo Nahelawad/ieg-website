@@ -26,7 +26,7 @@ const navItems = [
 ];
 ---
 
-<header class="site-header sticky top-0 z-50">
+<header class="site-header relative z-50">
   <div class="container-site">
 
     <!-- TOP ROW -->
@@ -240,19 +240,6 @@ const navItems = [
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // STICKY HEADER SCROLL HANDLER
-  function updateHeaderOnScroll() {
-    header?.classList.toggle(
-      "is-scrolled",
-      window.scrollY > 30
-    );
-  }
-
-  window.addEventListener("scroll", updateHeaderOnScroll, {
-    passive: true,
-  });
-
-  updateHeaderOnScroll();
 
   // MOBILE MENU
   function closeMenu() {

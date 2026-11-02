@@ -7,6 +7,119 @@
    TAILWIND THEME
 ======================================== */
 
+
+/* ========================================
+   KONSTRUKTIC-INSPIRED SITE LAYOUT
+   ======================================== */
+
+:root {
+  --ieg-orange: #ff8f26;
+  --ieg-dark: #17212d;
+  --ieg-container: 1320px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+html[lang="ar"] body {
+  font-family: "Cairo", sans-serif;
+}
+
+/* Main content width */
+.container-site {
+  width: min(calc(100% - 48px), var(--ieg-container));
+  margin-inline: auto;
+}
+
+/* Standard section spacing */
+.section-site {
+  padding-block: 110px;
+}
+
+/* Section eyebrow */
+.section-eyebrow {
+  color: var(--ieg-orange);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Large architectural headings */
+.section-heading {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+/* Engineering project images */
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.06);
+}
+
+/* Orange accent divider */
+.section-accent {
+  display: block;
+  width: 54px;
+  height: 4px;
+  background: var(--ieg-orange);
+}
+
+/* RTL typography */
+html[dir="rtl"] .section-heading {
+  letter-spacing: 0;
+}
+
+@media (max-width: 768px) {
+  .container-site {
+    width: min(calc(100% - 32px), var(--ieg-container));
+  }
+
+  .section-site {
+    padding-block: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-image {
+    transition: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --font-arabic: "Cairo", sans-serif;

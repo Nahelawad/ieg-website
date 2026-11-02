@@ -1,45 +1,61 @@
+
 ---
 import "../styles/global.css";
-
 import type { Lang } from "../i18n/utils";
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   lang?: Lang;
 }
 
 const {
-  title,
-  description = "Innovative Engineering Group",
+  title = "Innovative Engineering Group | IEG",
+  description = "Innovative Engineering Group provides engineering solutions, project expertise, and professional services.",
   lang = "en",
 } = Astro.props;
 
 const direction = lang === "ar" ? "rtl" : "ltr";
+
+const pageTitle =
+  lang === "ar" && title === "Innovative Engineering Group | IEG"
+    ? "المجموعة الهندسية المبتكرة | IEG"
+    : title;
 ---
 
 <!doctype html>
-
 <html lang={lang} dir={direction}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ff8f26" />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
+    <title>{pageTitle}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
     />
 
-    <meta name="description" content={description} />
-
-    <title>{title}</title>
-
-    <!-- Enable JavaScript-powered animations -->
+    <!-- Enable animations -->
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
   </head>
 
-  <body>
-    <slot />
+  <body
+    class="min-h-screen overflow-x-hidden bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-white"
+  >
+    <div id="site-wrapper" class="min-h-screen w-full">
+      <slot />
+    </div>
   </body>
 </html>

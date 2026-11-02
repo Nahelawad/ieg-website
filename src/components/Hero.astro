@@ -1,103 +1,699 @@
+
 ---
-import { useTranslations, type Lang } from "../i18n/utils";
+import type { Lang } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const isArabic = lang === "ar";
 
-const homeUrl = lang === "ar" ? "/ar/" : "/";
+const projects = [
+  {
+    image: "/images/hero-engineering.jpg",
+    title: isArabic
+      ? "نبني مستقبلاً أفضل"
+      : "Building a Better Tomorrow",
+    description: isArabic
+      ? "حلول هندسية مبتكرة لتحويل الأفكار إلى مشاريع واقعية."
+      : "Innovative engineering solutions that turn ambitious ideas into reality.",
+  },
+  {
+    image: "/images/hero-engineering-2.jpg",
+    title: isArabic
+      ? "من الفكرة إلى التنفيذ"
+      : "From Concept to Creation",
+    description: isArabic
+      ? "نجمع بين الخبرة الهندسية والتخطيط الدقيق لتحقيق نتائج متميزة."
+      : "Combining engineering expertise and thoughtful planning to deliver exceptional results.",
+  },
+  {
+    image: "/images/hero-engineering-3.jpg",
+    title: isArabic
+      ? "الهندسة من أجل المستقبل"
+      : "Engineering the Future",
+    description: isArabic
+      ? "نطور حلولاً هندسية حديثة تلبي احتياجات المشاريع المختلفة."
+      : "Developing modern engineering solutions for complex project requirements.",
+  },
+  {
+    image: "/images/hero-engineering-4.jpg",
+    title: isArabic
+      ? "التميز في كل مشروع"
+      : "Excellence in Every Project",
+    description: isArabic
+      ? "نلتزم بالجودة والابتكار في جميع مراحل العمل الهندسي."
+      : "Committed to quality and innovation throughout every stage of engineering.",
+  },
+];
+
+const videoUrl = "/videos/ieg-60-seconds.mp4";
 ---
 
+<!-- HERO SECTION -->
 <section
   id="home"
-  class="relative flex min-h-[650px] items-center overflow-hidden"
+  data-direction={isArabic ? "rtl" : "ltr"}
+  class="relative isolate min-h-[680px] overflow-hidden bg-slate-950"
+  aria-label={isArabic ? "مشاريع المجموعة" : "Featured projects"}
 >
-  <!-- Background image -->
+  <!-- BACKGROUND SLIDES -->
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    {
+      projects.map((project, index) => (
+        <div
+          class="hero-slide absolute inset-0"
+          style={`opacity: ${index === 0 ? 1 : 0}; z-index: ${index === 0 ? 1 : 0};`}
+        >
+          <div
+            class="hero-image absolute inset-0 bg-cover bg-center"
+            style={`background-image: url('${project.image}');`}
+          ></div>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- DARK GRADIENT OVERLAY -->
   <div
-    class="absolute inset-0 bg-cover bg-center"
-    style="background-image: url('/images/hero-engineering.jpg');"
+    class:list={[
+      "pointer-events-none absolute inset-0 z-[2]",
+      isArabic
+        ? "bg-gradient-to-l from-slate-950/90 via-slate-950/55 to-slate-950/20"
+        : "bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-slate-950/20",
+    ]}
   ></div>
 
-  <!-- Dark overlay -->
-  <div class="absolute inset-0 bg-slate-950/70"></div>
+  <!-- ORANGE SIDE ACCENT -->
+  <div
+    class:list={[
+      "pointer-events-none absolute top-0 z-[3] h-full w-[5px] bg-brand-960",
+      isArabic ? "right-0" : "left-0",
+    ]}
+  ></div>
 
-  <!-- Hero content -->
-  <div class="container-site relative z-10 py-24">
+  <!-- MAIN HERO CONTENT -->
+  <div class="container-site relative z-10 py-16 pb-32 lg:py-24 lg:pb-36">
+    <div
+      class="grid items-center gap-12 lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10"
+    >
+      <!-- LEFT: PROJECT TITLE AND DESCRIPTION -->
+      <div class="hero-project-content min-w-0">
 
-    <div class="max-w-3xl">
+        <!-- PROJECT TITLE -->
+        <h1
+          id="hero-project-title"
+          class="hero-title max-w-[850px] text-5xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-[64px] xl:text-[78px]"
+        >
+          {projects[0].title}
+        </h1>
 
-      <p class="hero-fade-up mb-5 text-sm font-semibold uppercase tracking-widest text-blue-300">
-    {t("hero.eyebrow")}
+        <!-- PROJECT DESCRIPTION -->
+        <p
+          id="hero-project-description"
+          class="hero-description mt-7 max-w-[650px] text-lg leading-relaxed text-slate-200 md:text-xl"
+        >
+          {projects[0].description}
         </p>
 
-      <h1 class="hero-fade-up hero-delay-1 text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-  {t("hero.title")}
-    </h1>
+      </div>
 
-
-    <p class="hero-fade-up hero-delay-2 mt-6 text-lg text-slate-200 md:text-xl">
-    {t("hero.experience")}
-    </p>
-
-      <!-- Action buttons -->
-      <div class="hero-fade-up hero-delay-3 mt-10 flex flex-wrap gap-4">
-
-        <a
-          href={`${homeUrl}#services`}
-          class="inline-flex min-h-12 min-w-48 items-center justify-center rounded-full bg-blue-600 px-8 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl motion-reduce:transform-none"
+      <!-- RIGHT: TRANSPARENT COMPANY INTRODUCTION BOX -->
+      <div
+          class="hero-intro w-full border-e-4 border-brand-960 bg-slate-950/25 p-6 text-white backdrop-blur-sm sm:p-8"
+      >
+        <!-- INTRO HEADING -->
+        <span
+          class="mb-5 block text-sm font-extrabold uppercase tracking-widest text-brand-960"
         >
-          {t("hero.services")}
-        </a>
+          {isArabic ? "مرحباً بكم في IEG" : "WELCOME TO IEG"}
+        </span>
 
-        <a
-          href={`${homeUrl}#projects`}
-          class="inline-flex min-h-12 min-w-48 items-center justify-center rounded-full bg-blue-600 px-8 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl motion-reduce:transform-none"
+        <!-- COMPANY INTRODUCTION -->
+        <div class="space-y-4 text-sm leading-relaxed text-slate-100 sm:text-[15px]">
+          <p>
+            {isArabic
+              ? "مرحباً بكم في شركتنا الهندسية، حيث يلتقي الابتكار بالدقة."
+              : "Welcome to our engineering company – where innovation meets precision."}
+          </p>
+
+          <p>
+            {isArabic
+              ? "نتخصص في تقديم حلول متكاملة تشمل التصميم والإشراف والبناء والتصنيع."
+              : "We specialize in providing integrated solutions across design, supervision, construction, and manufacturing."}
+          </p>
+
+          <p>
+            {isArabic
+              ? "تتمثل رؤيتنا في دمج الإبداع الهندسي مع التكنولوجيا المتقدمة، لتقديم مشاريع عالية الجودة تحقق طموحات عملائنا وتسهم في مستقبل مستدام."
+              : "Our vision is to merge engineering creativity with advanced technology, delivering high-quality projects that fulfill our clients’ ambitions and contribute to a sustainable future."}
+          </p>
+        </div>
+
+        <!-- SMALL VIDEO BUTTON INSIDE TRANSPARENT BOX -->
+        <div
+          class="hero-actions mt-6 flex items-center justify-start gap-4 pt-5"
         >
-          {t("hero.projects")}
-        </a>
+          <!-- CIRCULAR PLAY BUTTON -->
+          <button
+            id="hero-video-open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="hero-video-modal"
+            aria-label={isArabic
+              ? "شاهد فيديو المجموعة في 60 ثانية"
+              : "Play IEG in 60 Seconds"}
+            class="hero-action group inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-brand-960 text-white shadow-lg transition-all duration-300 hover:bg-orange-600 hover:shadow-xl"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-6 w-6 translate-x-[1px] transition-transform duration-300 group-hover:scale-110"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7L8 5Z" />
+            </svg>
+          </button>
+
+          <!-- VIDEO LABEL -->
+          <span
+            class="text-sm font-bold uppercase tracking-wide text-white"
+          >
+            {isArabic ? "IEG في 60 ثانية" : "IEG IN 60 SECONDS"}
+          </span>
+        </div>
 
       </div>
     </div>
   </div>
+
+  <!-- SLIDER NAVIGATION -->
+  <div class="absolute inset-x-0 bottom-0 z-20">
+    <div class="container-site flex items-center justify-end gap-3 py-8">
+
+      <!-- PREVIOUS SLIDE -->
+      <button
+        id="hero-prev"
+        type="button"
+        aria-label={isArabic ? "المشروع السابق" : "Previous project"}
+        class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5m7 7-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- NEXT SLIDE -->
+      <button
+        id="hero-next"
+        type="button"
+        aria-label={isArabic ? "المشروع التالي" : "Next project"}
+        class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14m-7-7 7 7-7 7" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
 </section>
 
+<!-- VIDEO POPUP -->
+<div
+  id="hero-video-modal"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="hero-video-title"
+  aria-hidden="true"
+>
+  <div class="relative w-full max-w-5xl bg-black">
 
+    <h2 id="hero-video-title" class="sr-only">
+      {isArabic ? "IEG في 60 ثانية" : "IEG in 60 Seconds"}
+    </h2>
 
-<style>
-  @keyframes heroFadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
+    <!-- CLOSE BUTTON -->
+    <button
+      id="hero-video-close"
+      type="button"
+      aria-label={isArabic ? "إغلاق الفيديو" : "Close video"}
+      class="absolute -top-12 end-0 flex h-10 w-10 items-center justify-center text-3xl text-white transition-colors hover:text-brand-960"
+    >
+      &times;
+    </button>
+
+    <video
+      id="hero-video"
+      class="aspect-video w-full"
+      controls
+      playsinline
+      preload="none"
+    >
+      <source src={videoUrl} type="video/mp4" />
+      Your browser does not support HTML video.
+    </video>
+
+  </div>
+</div>
+
+<!-- PROJECT DATA FOR CLIENT-SIDE ANIMATIONS -->
+<script
+  is:inline
+  id="hero-project-data"
+  type="application/json"
+  set:html={JSON.stringify(
+    projects.map(({ title, description }) => ({
+      title,
+      description,
+    }))
+  ).replace(/</g, "\\u003c")}
+></script>
+
+<script>
+  import { gsap } from "gsap";
+
+  function initHero() {
+    const hero = document.querySelector<HTMLElement>("#home");
+
+    if (!hero || hero.dataset.initialized === "true") {
+      return;
     }
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
+    hero.dataset.initialized = "true";
+
+    // ELEMENTS
+    const slides = gsap.utils.toArray<HTMLElement>(
+      "#home .hero-slide"
+    );
+
+    const images = gsap.utils.toArray<HTMLElement>(
+      "#home .hero-image"
+    );
+
+    const title = document.querySelector<HTMLElement>(
+      "#hero-project-title"
+    );
+
+    const description = document.querySelector<HTMLElement>(
+      "#hero-project-description"
+    );
+
+    const nextButton = document.querySelector<HTMLButtonElement>(
+      "#hero-next"
+    );
+
+    const prevButton = document.querySelector<HTMLButtonElement>(
+      "#hero-prev"
+    );
+
+    const dataElement = document.querySelector<HTMLScriptElement>(
+      "#hero-project-data"
+    );
+
+    const projectData: {
+      title: string;
+      description: string;
+    }[] = JSON.parse(dataElement?.textContent || "[]");
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const isArabic = hero.dataset.direction === "rtl";
+    const slideOffset = isArabic ? 100 : -100;
+
+    let currentIndex = 0;
+    let transitioning = false;
+    let pausedForVideo = false;
+
+    let autoplay: gsap.core.Tween | null = null;
+
+    const pauseDuration = 5;
+    const slideDuration = reducedMotion ? 0 : 1.2;
+
+    // INITIAL SLIDE SETUP
+    gsap.set(slides, {
+      autoAlpha: 0,
+      xPercent: 0,
+      zIndex: 0,
+    });
+
+    if (slides[0]) {
+      gsap.set(slides[0], {
+        autoAlpha: 1,
+        zIndex: 1,
+      });
     }
-  }
 
-  .hero-fade-up {
-    animation: heroFadeUp 0.8s ease-out both;
-  }
+    // HERO ENTRANCE ANIMATION
+    if (!reducedMotion) {
+      gsap.from(
+        [
+          "#home .hero-title",
+          "#home .hero-description",
+          "#home .hero-intro",
+        ],
+        {
+          opacity: 0,
+          y: 45,
+          duration: 0.9,
+          stagger: 0.15,
+          ease: "power3.out",
+        }
+      );
 
-  .hero-delay-1 {
-    animation-delay: 0.15s;
-  }
-
-  .hero-delay-2 {
-    animation-delay: 0.3s;
-  }
-
-  .hero-delay-3 {
-    animation-delay: 0.45s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-fade-up {
-      animation: none;
+      if (images[0]) {
+        gsap.fromTo(
+          images[0],
+          { scale: 1.1 },
+          {
+            scale: 1,
+            duration: 6,
+            ease: "none",
+          }
+        );
+      }
     }
+
+    // STOP AUTOPLAY
+    function stopAutoplay() {
+      autoplay?.kill();
+      autoplay = null;
+    }
+
+    // START AUTOPLAY
+    function startAutoplay() {
+      stopAutoplay();
+
+      if (
+        pausedForVideo ||
+        reducedMotion ||
+        slides.length < 2
+      ) {
+        return;
+      }
+
+      autoplay = gsap.delayedCall(pauseDuration, () => {
+        goToSlide((currentIndex + 1) % slides.length);
+      });
+    }
+
+    // SWITCH PROJECT
+    function goToSlide(index: number) {
+      if (
+        transitioning ||
+        pausedForVideo ||
+        index === currentIndex ||
+        !slides[index] ||
+        !projectData[index]
+      ) {
+        return;
+      }
+
+      transitioning = true;
+      stopAutoplay();
+
+      const oldSlide = slides[currentIndex];
+      const newSlide = slides[index];
+      const newImage = images[index];
+      const newProject = projectData[index];
+
+      // Prepare incoming background
+      gsap.set(newSlide, {
+        autoAlpha: 1,
+        xPercent: reducedMotion ? 0 : slideOffset,
+        zIndex: 2,
+      });
+
+      gsap.set(newImage, {
+        scale: reducedMotion ? 1 : 1.1,
+      });
+
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          gsap.set(oldSlide, {
+            autoAlpha: 0,
+            xPercent: 0,
+            zIndex: 0,
+          });
+
+          gsap.set(newSlide, {
+            zIndex: 1,
+          });
+
+          currentIndex = index;
+          transitioning = false;
+
+          startAutoplay();
+        },
+      });
+
+      // Fade out previous text
+      timeline.to(
+        [title, description],
+        {
+          opacity: 0,
+          y: reducedMotion ? 0 : -20,
+          duration: reducedMotion ? 0 : 0.25,
+          ease: "power2.in",
+        },
+        0
+      );
+
+      // Slide incoming image
+      timeline.to(
+        newSlide,
+        {
+          xPercent: 0,
+          duration: slideDuration,
+          ease: "power3.inOut",
+        },
+        0
+      );
+
+      // Background zoom
+      if (!reducedMotion) {
+        gsap.to(newImage, {
+          scale: 1,
+          duration: 5,
+          ease: "none",
+          overwrite: true,
+        });
+      }
+
+      // Update project title and description
+      timeline.call(
+        () => {
+          if (title) {
+            title.textContent = newProject.title;
+          }
+
+          if (description) {
+            description.textContent = newProject.description;
+          }
+        },
+        [],
+        reducedMotion ? 0 : 0.35
+      );
+
+      // Animate new text
+      timeline.fromTo(
+        [title, description],
+        {
+          opacity: reducedMotion ? 1 : 0,
+          y: reducedMotion ? 0 : 35,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: reducedMotion ? 0 : 0.75,
+          stagger: reducedMotion ? 0 : 0.12,
+          ease: "power3.out",
+        },
+        reducedMotion ? 0 : 0.5
+      );
+    }
+
+    // NEXT SLIDE
+    function nextSlide() {
+      goToSlide((currentIndex + 1) % slides.length);
+    }
+
+    // PREVIOUS SLIDE
+    function previousSlide() {
+      goToSlide(
+        (currentIndex - 1 + slides.length) % slides.length
+      );
+    }
+
+    nextButton?.addEventListener("click", nextSlide);
+    prevButton?.addEventListener("click", previousSlide);
+
+    // GSAP HOVER ANIMATIONS
+    if (!reducedMotion) {
+      const buttons = gsap.utils.toArray<HTMLElement>(
+        "#home .hero-action, #home .hero-arrow"
+      );
+
+      buttons.forEach((button) => {
+        button.addEventListener("mouseenter", () => {
+          gsap.to(button, {
+            y: -4,
+            scale: 1.035,
+            duration: 0.25,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        });
+
+        button.addEventListener("mouseleave", () => {
+          gsap.to(button, {
+            y: 0,
+            scale: 1,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        });
+      });
+    }
+
+    // VIDEO MODAL
+    const openButton = document.querySelector<HTMLButtonElement>(
+      "#hero-video-open"
+    );
+
+    const closeButton = document.querySelector<HTMLButtonElement>(
+      "#hero-video-close"
+    );
+
+    const modal = document.querySelector<HTMLElement>(
+      "#hero-video-modal"
+    );
+
+    const video = document.querySelector<HTMLVideoElement>(
+      "#hero-video"
+    );
+
+    if (openButton && closeButton && modal && video) {
+      let previousFocus: HTMLElement | null = null;
+      let previousOverflow = "";
+
+      function openModal() {
+        previousFocus = document.activeElement as HTMLElement;
+        previousOverflow = document.body.style.overflow;
+
+        modal!.classList.remove("hidden");
+        modal!.classList.add("flex");
+        modal!.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        pausedForVideo = true;
+        stopAutoplay();
+
+        closeButton!.focus();
+
+        video!.play().catch(() => {
+          // Playback may require user interaction.
+        });
+      }
+
+      function closeModal() {
+        video!.pause();
+        video!.currentTime = 0;
+
+        modal!.classList.add("hidden");
+        modal!.classList.remove("flex");
+        modal!.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = previousOverflow;
+
+        pausedForVideo = false;
+
+        previousFocus?.focus();
+        startAutoplay();
+      }
+
+      openButton.addEventListener("click", openModal);
+      closeButton.addEventListener("click", closeModal);
+
+      // Close when clicking the overlay
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Keyboard accessibility
+      document.addEventListener("keydown", (event) => {
+        if (modal.classList.contains("hidden")) return;
+
+        if (event.key === "Escape") {
+          closeModal();
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const focusable = Array.from(
+            modal.querySelectorAll<HTMLElement>(
+              'button, video[controls], [href], [tabindex]:not([tabindex="-1"])'
+            )
+          );
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (!first || !last) return;
+
+          if (
+            event.shiftKey &&
+            document.activeElement === first
+          ) {
+            event.preventDefault();
+            last.focus();
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+          ) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+
+    // BEGIN AUTOMATIC SLIDESHOW
+    startAutoplay();
   }
-</style>
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initHero,
+      { once: true }
+    );
+  } else {
+    initHero();
+  }
+
+  document.addEventListener("astro:page-load", initHero);
+</script>
