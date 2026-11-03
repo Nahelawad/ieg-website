@@ -413,3 +413,27 @@ section[id] {
 }
 
 
+/* Default cursor */
+body {
+  cursor: default;
+}
+
+/* Keep the arrow cursor over non-interactive text */
+body :where(p, h1, h2, h3, h4, h5, h6, span, div, li) {
+  cursor: default;
+}
+
+/* Interactive elements */
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Form fields */
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+

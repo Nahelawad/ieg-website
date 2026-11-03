@@ -5,6 +5,7 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Services from "../components/Services.astro";
+import WorldMap from "../components/WorldMap.astro";
 
 const lang = "en";
 ---
@@ -14,9 +15,9 @@ const lang = "en";
   lang={lang}
 >
   <Header lang={lang} />
-
   <main class="w-full">
     <Hero lang={lang} />
+    <WorldMap lang={lang} />
     <About lang={lang} />
     <Services lang={lang} />
   </main>

@@ -1,0 +1,297 @@
+
+---
+import type { Lang } from "../i18n/utils";
+import { geoNaturalEarth1, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import world from "world-atlas/countries-110m.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isArabic = lang === "ar";
+
+// Countries where IEG has delivered engineering projects.
+// Coordinates are approximate country positions.
+const locations = [
+  {
+    id: "canada",
+    en: "Canada",
+    ar: "كندا",
+    coordinates: [-106.3, 56.1],
+    dx: -12,
+    dy: -22,
+    anchor: "middle",
+  },
+  {
+    id: "egypt",
+    en: "Egypt",
+    ar: "مصر",
+    coordinates: [30.8, 26.8],
+    dx: -18,
+    dy: -22,
+    anchor: "end",
+  },
+  {
+    id: "ksa",
+    en: "KSA",
+    ar: "السعودية",
+    coordinates: [45.1, 23.9],
+    dx: -12,
+    dy: 30,
+    anchor: "end",
+  },
+  {
+    id: "qatar",
+    en: "Qatar",
+    ar: "قطر",
+    coordinates: [51.2, 25.3],
+    dx: 20,
+    dy: -24,
+    anchor: "start",
+  },
+  {
+    id: "uae",
+    en: "UAE",
+    ar: "الإمارات",
+    coordinates: [54.3, 24.3],
+    dx: 24,
+    dy: 30,
+    anchor: "start",
+  },
+  {
+    id: "tanzania",
+    en: "Tanzania",
+    ar: "تنزانيا",
+    coordinates: [35, -6.3],
+    dx: 16,
+    dy: 25,
+    anchor: "start",
+  },
+] as const;
+
+// Convert the world atlas into SVG geometry.
+const countries = feature(
+  world as any,
+  (world as any).objects.countries
+);
+
+const projection = geoNaturalEarth1().fitExtent(
+  [
+    [20, 20],
+    [1080, 530],
+  ],
+  countries
+);
+
+const pathGenerator = geoPath(projection);
+const worldPath = pathGenerator(countries) ?? "";
+
+// Generate project location markers.
+const markers = locations.map((location) => {
+  const [x, y] = projection(
+    location.coordinates as unknown as [number, number]
+  ) ?? [0, 0];
+
+  return {
+    ...location,
+    x,
+    y,
+    label: isArabic ? location.ar : location.en,
+  };
+});
+---
+
+<!-- GLOBAL PROJECT LOCATIONS -->
+<section
+  id="locations"
+  class="overflow-hidden bg-white py-14 text-slate-900 lg:py-20"
+  aria-labelledby="world-map-heading"
+>
+  <div class="container-site">
+
+    <!-- SECTION HEADER -->
+    <div class="mb-8 text-center">
+      <span
+        class="mb-3 block text-sm font-bold uppercase tracking-[0.2em] text-brand-960"
+      >
+        {isArabic ? "مشاريعنا حول العالم" : "OUR PROJECTS WORLDWIDE"}
+      </span>
+
+      <h2
+        id="world-map-heading"
+        class="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl"
+      >
+        {isArabic
+          ? "أين نفذنا مشاريعنا"
+          : "Where we have delivered our projects"}
+      </h2>
+
+      <p
+        class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600"
+      >
+        {isArabic
+          ? "اكتشف الدول التي نفذت فيها مجموعة الهندسة المبتكرة مشاريع هندسية."
+          : "Explore the countries where IEG has delivered engineering projects."}
+      </p>
+    </div>
+
+    <!-- SMALLER WORLD MAP -->
+    <div
+      class="world-map relative mx-auto w-full max-w-[850px]"
+    >
+      <svg
+        viewBox="0 0 1100 560"
+        class="h-auto w-full overflow-visible"
+        role="img"
+        aria-label={isArabic
+          ? "خريطة توضح دول المشاريع: كندا ومصر والسعودية وقطر والإمارات وتنزانيا"
+          : "World map showing project countries: Canada, Egypt, Saudi Arabia, Qatar, UAE and Tanzania"}
+      >
+        <defs>
+          <!-- DOTTED WORLD MAP PATTERN -->
+          <pattern
+            id="ieg-world-dots"
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle
+              cx="2"
+              cy="2"
+              r="1.6"
+              fill="#cbd5e1"
+            />
+          </pattern>
+        </defs>
+
+        <!-- WORLD MAP -->
+        <path
+          d={worldPath}
+          fill="url(#ieg-world-dots)"
+          fill-rule="evenodd"
+        />
+
+        <!-- PROJECT LOCATION DOTS -->
+        {
+          markers.map((location) => (
+            <g
+              class="map-marker"
+              transform={`translate(${location.x}, ${location.y})`}
+            >
+              <title>{location.label}</title>
+
+              {/* Outer animated pulse */}
+              <circle
+                class="marker-pulse"
+                cx="0"
+                cy="0"
+                r="10"
+                fill="#dc2626"
+              />
+
+              {/* Second pulse */}
+              <circle
+                class="marker-pulse marker-pulse-delayed"
+                cx="0"
+                cy="0"
+                r="10"
+                fill="#dc2626"
+              />
+
+              {/* Solid red centre */}
+              <circle
+                cx="0"
+                cy="0"
+                r="6"
+                fill="#dc2626"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+
+              {/* Country label */}
+              <text
+                x={location.dx}
+                y={location.dy}
+                text-anchor={location.anchor}
+                class="map-label fill-slate-500 text-[16px] font-normal"
+              >
+                {location.label}
+              </text>
+            </g>
+          ))
+        }
+      </svg>
+    </div>
+
+    <!-- PROJECT COUNTRY LIST -->
+    <div
+      class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
+      aria-label={isArabic ? "دول المشاريع" : "Project countries"}
+    >
+      {
+        markers.map((location) => (
+          <span class="inline-flex items-center gap-2 text-sm font-medium text-slate-600">
+            <span class="h-2 w-2 rounded-full bg-red-600"></span>
+            {location.label}
+          </span>
+        ))
+      }
+    </div>
+ 
+  </div>
+</section>
+
+<style>
+  /* LOCATION MARKERS */
+  .map-marker {
+    cursor: default;
+  }
+
+  /* PULSING RED DOTS */
+  .marker-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: location-pulse 2.5s ease-out infinite;
+  }
+
+  .marker-pulse-delayed {
+    animation-delay: 1.25s;
+  }
+
+  /* COUNTRY LABELS */
+  .map-label {
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+  }
+
+  /* PULSE ANIMATION */
+  @keyframes location-pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.55;
+    }
+
+    70% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  /* ACCESSIBILITY */
+  @media (prefers-reduced-motion: reduce) {
+    .marker-pulse {
+      animation: none;
+      opacity: 0.15;
+    }
+  }
+</style>
