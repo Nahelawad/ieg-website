@@ -437,3 +437,37 @@ textarea,
   cursor: text;
 }
 
+
+/* ========================================
+   DARK MODE HEADER TEXT
+======================================== */
+
+/* Header navigation links */
+html[data-theme="dark"] .site-header .nav-link {
+  color: #ffffff;
+}
+
+/* Navigation hover */
+html[data-theme="dark"] .site-header .nav-link:hover {
+  color: #ff8f26;
+}
+
+/* Header text and labels */
+html[data-theme="dark"] .site-header {
+  color: #ffffff;
+}
+
+/* Language switcher */
+html[data-theme="dark"] .site-header .language-switch {
+  color: #ffffff;
+}
+
+/* Theme toggle */
+html[data-theme="dark"] .site-header .theme-control {
+  color: #ffffff;
+}
+
+/* Navigation underline */
+html[data-theme="dark"] .site-header .nav-underline {
+  background-color: #ff8f26;
+}

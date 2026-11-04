@@ -56,7 +56,7 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
 <section
   id="home"
   data-direction={isArabic ? "rtl" : "ltr"}
-  class="relative isolate min-h-[500px] overflow-hidden bg-slate-950 lg:min-h-[560px]"
+  class="relative isolate min-h-[460px] overflow-hidden bg-slate-950 lg:min-h-[520px]"
   aria-label={isArabic ? "مشاريع المجموعة" : "Featured projects"}
 >
 
@@ -96,17 +96,18 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
   ></div>
 
   <!-- MAIN HERO CONTENT -->
-  <div class="container-site relative z-10 py-16 pb-32 lg:py-24 lg:pb-36">
-    <div
-      class="grid items-center gap-12 lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10"
-    >
+  
+<div class="container-site relative z-10 py-12 pb-28 lg:py-14 lg:pb-24">
+  <div
+    class="grid items-center gap-8 lg:min-h-[400px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10"
+  >
       <!-- LEFT: PROJECT TITLE AND DESCRIPTION -->
       <div class="hero-project-content min-w-0">
 
         <!-- PROJECT TITLE -->
         <h1
           id="hero-project-title"
-          class="hero-title max-w-[850px] text-5xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-[64px] xl:text-[78px]"
+          class="hero-title max-w-[850px] text-4xl font-extrabold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-[52px] xl:text-[64px]"
         >
           {projects[0].title}
         </h1>
