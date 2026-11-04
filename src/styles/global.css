@@ -106,20 +106,6 @@ html[dir="rtl"] .section-heading {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --font-arabic: "Cairo", sans-serif;
@@ -471,3 +457,43 @@ html[data-theme="dark"] .site-header .theme-control {
 html[data-theme="dark"] .site-header .nav-underline {
   background-color: #ff8f26;
 }
+
+
+
+/* ========================================
+   MOBILE HEADER - DARK MODE
+======================================== */
+
+/* Mobile navigation background */
+html[data-theme="dark"] .site-header #mobile-menu {
+  background-color: #0b1220;
+  border-color: #26364c;
+}
+
+/* Mobile navigation text */
+html[data-theme="dark"] .site-header .mobile-menu-link {
+  color: #ffffff;
+}
+
+/* Mobile navigation hover */
+html[data-theme="dark"] .site-header .mobile-menu-link:hover {
+  color: #ff8f26;
+  background-color: #111c2e;
+}
+
+/* Mobile hamburger icon */
+html[data-theme="dark"] .site-header #mobile-menu-button {
+  color: #ffffff;
+  border-color: #26364c;
+}
+
+/* Language switcher */
+html[data-theme="dark"] .site-header .language-switch {
+  color: #ffffff;
+}
+
+/* Theme toggle */
+html[data-theme="dark"] .site-header .theme-control {
+  color: #ffffff;
+}
+
