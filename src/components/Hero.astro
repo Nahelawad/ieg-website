@@ -439,120 +439,126 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
     }
 
     // SWITCH PROJECT
-    function goToSlide(index: number) {
-      if (
-        transitioning ||
-        pausedForVideo ||
-        index === currentIndex ||
-        !slides[index] ||
-        !projectData[index]
-      ) {
-        return;
-      }
+    
+function goToSlide(index: number) {
+  if (
+    transitioning ||
+    pausedForVideo ||
+    index === currentIndex ||
+    !slides[index] ||
+    !projectData[index]
+  ) {
+    return;
+  }
 
-      transitioning = true;
-      stopAutoplay();
+  transitioning = true;
+  stopAutoplay();
 
-      const oldSlide = slides[currentIndex];
-      const newSlide = slides[index];
-      const newImage = images[index];
-      const newProject = projectData[index];
+  const oldSlide = slides[currentIndex];
+  const newSlide = slides[index];
+  const newImage = images[index];
+  const newProject = projectData[index];
 
-      // Prepare incoming background
+  // Prepare the next image.
+  gsap.set(newSlide, {
+    autoAlpha: 1,
+    xPercent: 0,
+    zIndex: 2,
+  });
+
+  gsap.set(newImage, {
+    scale: reducedMotion ? 1 : 1.05,
+  });
+
+  const timeline = gsap.timeline({
+    onComplete: () => {
+      gsap.set(oldSlide, {
+        autoAlpha: 0,
+        xPercent: 0,
+        zIndex: 0,
+      });
+
       gsap.set(newSlide, {
         autoAlpha: 1,
-        xPercent: reducedMotion ? 0 : slideOffset,
-        zIndex: 2,
+        zIndex: 1,
       });
 
-      gsap.set(newImage, {
-        scale: reducedMotion ? 1 : 1.1,
-      });
+      currentIndex = index;
+      transitioning = false;
 
-      const timeline = gsap.timeline({
-        onComplete: () => {
-          gsap.set(oldSlide, {
-            autoAlpha: 0,
-            xPercent: 0,
-            zIndex: 0,
-          });
+      startAutoplay();
+    },
+  });
 
-          gsap.set(newSlide, {
-            zIndex: 1,
-          });
+  // Fade out the current text.
+  timeline.to(
+    [title, description],
+    {
+      opacity: 0,
+      y: reducedMotion ? 0 : -15,
+      duration: reducedMotion ? 0 : 0.2,
+      ease: "power2.in",
+    },
+    0
+  );
 
-          currentIndex = index;
-          transitioning = false;
+  // Smoothly reveal the next picture.
+  timeline.fromTo(
+    newSlide,
+    {
+      autoAlpha: 0,
+    },
+    {
+      autoAlpha: 1,
+      duration: reducedMotion ? 0 : 0.65,
+      ease: "power2.inOut",
+    },
+    0
+  );
 
-          startAutoplay();
-        },
-      });
-
-      // Fade out previous text
-      timeline.to(
-        [title, description],
-        {
-          opacity: 0,
-          y: reducedMotion ? 0 : -20,
-          duration: reducedMotion ? 0 : 0.25,
-          ease: "power2.in",
-        },
-        0
-      );
-
-      // Slide incoming image
-      timeline.to(
-        newSlide,
-        {
-          xPercent: 0,
-          duration: slideDuration,
-          ease: "power3.inOut",
-        },
-        0
-      );
-
-      // Background zoom
-      if (!reducedMotion) {
-        gsap.to(newImage, {
-          scale: 1,
-          duration: 5,
-          ease: "none",
-          overwrite: true,
-        });
+  // Update the title and description.
+  timeline.call(
+    () => {
+      if (title) {
+        title.textContent = newProject.title;
       }
 
-      // Update project title and description
-      timeline.call(
-        () => {
-          if (title) {
-            title.textContent = newProject.title;
-          }
+      if (description) {
+        description.textContent = newProject.description;
+      }
+    },
+    [],
+    reducedMotion ? 0 : 0.3
+  );
 
-          if (description) {
-            description.textContent = newProject.description;
-          }
-        },
-        [],
-        reducedMotion ? 0 : 0.35
-      );
+  // Fade in the new text.
+  timeline.fromTo(
+    [title, description],
+    {
+      opacity: 0,
+      y: reducedMotion ? 0 : 20,
+    },
+    {
+      opacity: 1,
+      y: 0,
+      duration: reducedMotion ? 0 : 0.5,
+      stagger: reducedMotion ? 0 : 0.1,
+      ease: "power3.out",
+    },
+    reducedMotion ? 0 : 0.35
+  );
 
-      // Animate new text
-      timeline.fromTo(
-        [title, description],
-        {
-          opacity: reducedMotion ? 1 : 0,
-          y: reducedMotion ? 0 : 35,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: reducedMotion ? 0 : 0.75,
-          stagger: reducedMotion ? 0 : 0.12,
-          ease: "power3.out",
-        },
-        reducedMotion ? 0 : 0.5
-      );
-    }
+  // Gentle background zoom.
+  if (!reducedMotion && newImage) {
+    gsap.to(newImage, {
+      scale: 1,
+      duration: 5,
+      ease: "none",
+      overwrite: true,
+    });
+  }
+}
+
 
     // NEXT SLIDE
     function nextSlide() {
