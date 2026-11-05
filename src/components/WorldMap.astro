@@ -182,7 +182,7 @@ const markers = locations.map((location) => {
         </div>
 
         <!-- VIDEO BUTTON -->
-        <div class="mt-8 flex items-center gap-4">
+        <div class="mt-8 flex items-center gap-6">
           <button
             id="world-map-video-open"
             type="button"
@@ -190,14 +190,20 @@ const markers = locations.map((location) => {
             aria-controls="world-map-video-modal"
             aria-label={isArabic
               ? "شاهد فيديو المجموعة في 60 ثانية"
-              : "Play IEG in 60 Seconds"}
-            class="group inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-brand-960 text-white shadow-lg transition-all duration-300 hover:bg-orange-600 hover:shadow-xl"
+              : "Watch IEG in 60 Seconds"}
+            class="group relative inline-flex h-[90px] w-[90px] shrink-0 items-center justify-center rounded-full bg-brand-960 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-orange-600 hover:shadow-xl"
           >
+            <!-- OUTER CIRCULAR RING -->
+            <span
+              class="pointer-events-none absolute inset-[-7px] rounded-full border border-brand-960/40 transition-all duration-300 group-hover:inset-[-11px]"
+            ></span>
+
+            <!-- PLAY ICON -->
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="h-6 w-6 translate-x-[1px] transition-transform duration-300 group-hover:scale-110"
+              class="h-9 w-9 translate-x-[2px] transition-transform duration-300 group-hover:scale-110"
               aria-hidden="true"
             >
               <path d="M8 5v14l11-7L8 5Z" />
@@ -205,11 +211,11 @@ const markers = locations.map((location) => {
           </button>
 
           <span
-            class="text-sm font-bold uppercase tracking-wide text-slate-900"
+            class="text-base font-bold tracking-wide text-slate-900"
           >
             {isArabic
               ? "IEG في 60 ثانية"
-              : "IEG IN 60 SECONDS"}
+              : "Watch IEG in 60 Seconds"}
           </span>
         </div>
       </div>
