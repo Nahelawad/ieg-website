@@ -210,13 +210,19 @@ const markers = locations.map((location) => {
             </svg>
           </button>
 
-          <span
-            class="text-base font-bold tracking-wide text-slate-900"
-          >
-            {isArabic
-              ? "IEG في 60 ثانية"
-              : "Watch IEG in 60 Seconds"}
-          </span>
+          <span class="text-base font-bold tracking-wide text-slate-900">
+  {isArabic ? (
+    <>
+      <span class="block">شاهد الفيديو</span>
+      <span class="block">في 60 ثانية</span>
+    </>
+  ) : (
+    <>
+      <span class="block">Watch video</span>
+      <span class="block">in 60 Seconds</span>
+    </>
+  )}
+</span>
         </div>
       </div>
 
