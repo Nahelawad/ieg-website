@@ -47,21 +47,20 @@ const projects = [
       : "Committed to quality and innovation throughout every stage of engineering.",
   },
 ];
-
-const videoUrl = "/videos/ieg-60-seconds.mp4";
 ---
 
 <!-- HERO SECTION -->
-
 <section
   id="home"
   data-direction={isArabic ? "rtl" : "ltr"}
-  class="relative isolate min-h-[460px] overflow-hidden bg-slate-950 lg:min-h-[520px]"
+  class="relative isolate min-h-[calc(100dvh-120px)] overflow-hidden bg-slate-950"
   aria-label={isArabic ? "مشاريع المجموعة" : "Featured projects"}
 >
-
   <!-- BACKGROUND SLIDES -->
-  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div
+    class="absolute inset-0 overflow-hidden"
+    aria-hidden="true"
+  >
     {
       projects.map((project, index) => (
         <div
@@ -71,7 +70,7 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
           <div
             class="hero-image absolute inset-0 bg-cover bg-center"
             style={`background-image: url('${project.image}');`}
-          ></div>
+          />
         </div>
       ))
     }
@@ -87,19 +86,19 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
     ]}
   ></div>
 
-    
   <!-- MAIN HERO CONTENT -->
-  
-<div class="container-site relative z-10 py-12 pb-28 lg:py-14 lg:pb-24">
   <div
-class="grid items-center lg:min-h-[400px]"  >
-      <!-- LEFT: PROJECT TITLE AND DESCRIPTION -->
+    class="container-site relative z-10 flex min-h-[calc(100dvh-120px)] items-center py-24 pb-32 lg:py-28 lg:pb-32"
+  >
+    <div class="grid w-full items-center">
+
+      <!-- PROJECT TITLE AND DESCRIPTION -->
       <div class="hero-project-content min-w-0">
 
         <!-- PROJECT TITLE -->
         <h1
           id="hero-project-title"
-          class="hero-title max-w-[850px] text-4xl font-extrabold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-[52px] xl:text-[64px]"
+          class="hero-title max-w-[850px] text-4xl font-extrabold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-[60px] xl:text-[76px]"
         >
           {projects[0].title}
         </h1>
@@ -113,115 +112,70 @@ class="grid items-center lg:min-h-[400px]"  >
         </p>
 
       </div>
-
-      
-
     </div>
   </div>
 
-
-  
-<!-- SLIDER NAVIGATION -->
-<div class="absolute inset-x-0 bottom-0 z-20">
-  <div
-    class:list={[
-    "container-site flex items-center justify-end gap-3 py-8",
-    isArabic ? "flex-row-reverse" : "flex-row",
-  ]}
-  dir="ltr"
-  >
-    <!-- PREVIOUS SLIDE -->
-    <button
-      id="hero-prev"
-      type="button"
-      aria-label={isArabic ? "المشروع السابق" : "Previous project"}
-      class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
+  <!-- SLIDER NAVIGATION -->
+  <div class="absolute inset-x-0 bottom-0 z-20">
+    <div
+      class:list={[
+        "container-site flex items-center justify-end gap-3 py-8",
+        isArabic ? "flex-row-reverse" : "flex-row",
+      ]}
+      dir="ltr"
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        class="h-5 w-5"
-        aria-hidden="true"
+      <!-- PREVIOUS SLIDE -->
+      <button
+        id="hero-prev"
+        type="button"
+        aria-label={isArabic ? "المشروع السابق" : "Previous project"}
+        class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
       >
-        {
-          isArabic ? (
-            <path d="M5 12h14m-7-7 7 7-7 7" />
-          ) : (
-            <path d="M19 12H5m7 7-7-7 7-7" />
-          )
-        }
-      </svg>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          {
+            isArabic ? (
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            ) : (
+              <path d="M19 12H5m7 7-7-7 7-7" />
+            )
+          }
+        </svg>
+      </button>
 
-    <!-- NEXT SLIDE -->
-    <button
-      id="hero-next"
-      type="button"
-      aria-label={isArabic ? "المشروع التالي" : "Next project"}
-      class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        class="h-5 w-5"
-        aria-hidden="true"
+      <!-- NEXT SLIDE -->
+      <button
+        id="hero-next"
+        type="button"
+        aria-label={isArabic ? "المشروع التالي" : "Next project"}
+        class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
       >
-        {
-          isArabic ? (
-            <path d="M19 12H5m7 7-7-7 7-7" />
-          ) : (
-            <path d="M5 12h14m-7-7 7 7-7 7" />
-          )
-        }
-      </svg>
-    </button>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          {
+            isArabic ? (
+              <path d="M19 12H5m7 7-7-7" />
+            ) : (
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            )
+          }
+        </svg>
+      </button>
+    </div>
   </div>
-</div>
-
 </section>
-
-<!-- VIDEO POPUP -->
-<div
-  id="hero-video-modal"
-  class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="hero-video-title"
-  aria-hidden="true"
->
-  <div class="relative w-full max-w-5xl bg-black">
-
-    <h2 id="hero-video-title" class="sr-only">
-      {isArabic ? "IEG في 60 ثانية" : "IEG in 60 Seconds"}
-    </h2>
-
-    <!-- CLOSE BUTTON -->
-    <button
-      id="hero-video-close"
-      type="button"
-      aria-label={isArabic ? "إغلاق الفيديو" : "Close video"}
-      class="absolute -top-12 end-0 flex h-10 w-10 items-center justify-center text-3xl text-white transition-colors hover:text-brand-960"
-    >
-      &times;
-    </button>
-
-    <video
-      id="hero-video"
-      class="aspect-video w-full"
-      controls
-      playsinline
-      preload="none"
-    >
-      <source src={videoUrl} type="video/mp4" />
-      Your browser does not support HTML video.
-    </video>
-
-  </div>
-</div>
 
 <!-- PROJECT DATA FOR CLIENT-SIDE ANIMATIONS -->
 <script
@@ -282,21 +236,23 @@ class="grid items-center lg:min-h-[400px]"  >
       description: string;
     }[] = JSON.parse(dataElement?.textContent || "[]");
 
+    if (
+      slides.length === 0 ||
+      projectData.length !== slides.length
+    ) {
+      return;
+    }
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const isArabic = hero.dataset.direction === "rtl";
-    const slideOffset = isArabic ? 100 : -100;
-
     let currentIndex = 0;
     let transitioning = false;
-    let pausedForVideo = false;
-
     let autoplay: gsap.core.Tween | null = null;
 
     const pauseDuration = 5;
-    const slideDuration = reducedMotion ? 0 : 1.2;
+    const slideDuration = reducedMotion ? 0 : 0.65;
 
     // INITIAL SLIDE SETUP
     gsap.set(slides, {
@@ -305,12 +261,10 @@ class="grid items-center lg:min-h-[400px]"  >
       zIndex: 0,
     });
 
-    if (slides[0]) {
-      gsap.set(slides[0], {
-        autoAlpha: 1,
-        zIndex: 1,
-      });
-    }
+    gsap.set(slides[0], {
+      autoAlpha: 1,
+      zIndex: 1,
+    });
 
     // HERO ENTRANCE ANIMATION
     if (!reducedMotion) {
@@ -318,7 +272,6 @@ class="grid items-center lg:min-h-[400px]"  >
         [
           "#home .hero-title",
           "#home .hero-description",
-          "#home .hero-intro",
         ],
         {
           opacity: 0,
@@ -352,11 +305,7 @@ class="grid items-center lg:min-h-[400px]"  >
     function startAutoplay() {
       stopAutoplay();
 
-      if (
-        pausedForVideo ||
-        reducedMotion ||
-        slides.length < 2
-      ) {
+      if (reducedMotion || slides.length < 2) {
         return;
       }
 
@@ -366,126 +315,123 @@ class="grid items-center lg:min-h-[400px]"  >
     }
 
     // SWITCH PROJECT
-    
-function goToSlide(index: number) {
-  if (
-    transitioning ||
-    pausedForVideo ||
-    index === currentIndex ||
-    !slides[index] ||
-    !projectData[index]
-  ) {
-    return;
-  }
+    function goToSlide(index: number) {
+      if (
+        transitioning ||
+        index === currentIndex ||
+        !slides[index] ||
+        !projectData[index]
+      ) {
+        return;
+      }
 
-  transitioning = true;
-  stopAutoplay();
+      transitioning = true;
+      stopAutoplay();
 
-  const oldSlide = slides[currentIndex];
-  const newSlide = slides[index];
-  const newImage = images[index];
-  const newProject = projectData[index];
+      const oldSlide = slides[currentIndex];
+      const newSlide = slides[index];
+      const newImage = images[index];
+      const newProject = projectData[index];
 
-  // Prepare the next image.
-  gsap.set(newSlide, {
-    autoAlpha: 1,
-    xPercent: 0,
-    zIndex: 2,
-  });
-
-  gsap.set(newImage, {
-    scale: reducedMotion ? 1 : 1.05,
-  });
-
-  const timeline = gsap.timeline({
-    onComplete: () => {
-      gsap.set(oldSlide, {
-        autoAlpha: 0,
-        xPercent: 0,
-        zIndex: 0,
-      });
-
+      // Prepare incoming background.
       gsap.set(newSlide, {
         autoAlpha: 1,
-        zIndex: 1,
+        xPercent: 0,
+        zIndex: 2,
       });
 
-      currentIndex = index;
-      transitioning = false;
-
-      startAutoplay();
-    },
-  });
-
-  // Fade out the current text.
-  timeline.to(
-    [title, description],
-    {
-      opacity: 0,
-      y: reducedMotion ? 0 : -15,
-      duration: reducedMotion ? 0 : 0.2,
-      ease: "power2.in",
-    },
-    0
-  );
-
-  // Smoothly reveal the next picture.
-  timeline.fromTo(
-    newSlide,
-    {
-      autoAlpha: 0,
-    },
-    {
-      autoAlpha: 1,
-      duration: reducedMotion ? 0 : 0.65,
-      ease: "power2.inOut",
-    },
-    0
-  );
-
-  // Update the title and description.
-  timeline.call(
-    () => {
-      if (title) {
-        title.textContent = newProject.title;
+      if (newImage) {
+        gsap.set(newImage, {
+          scale: reducedMotion ? 1 : 1.05,
+        });
       }
 
-      if (description) {
-        description.textContent = newProject.description;
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          gsap.set(oldSlide, {
+            autoAlpha: 0,
+            xPercent: 0,
+            zIndex: 0,
+          });
+
+          gsap.set(newSlide, {
+            autoAlpha: 1,
+            zIndex: 1,
+          });
+
+          currentIndex = index;
+          transitioning = false;
+
+          startAutoplay();
+        },
+      });
+
+      // Fade out current text.
+      timeline.to(
+        [title, description].filter(Boolean),
+        {
+          opacity: 0,
+          y: reducedMotion ? 0 : -15,
+          duration: reducedMotion ? 0 : 0.2,
+          ease: "power2.in",
+        },
+        0
+      );
+
+      // Fade in the next background.
+      timeline.fromTo(
+        newSlide,
+        { autoAlpha: 0 },
+        {
+          autoAlpha: 1,
+          duration: slideDuration,
+          ease: "power2.inOut",
+        },
+        0
+      );
+
+      // Update title and description.
+      timeline.call(
+        () => {
+          if (title) {
+            title.textContent = newProject.title;
+          }
+
+          if (description) {
+            description.textContent = newProject.description;
+          }
+        },
+        [],
+        reducedMotion ? 0 : 0.3
+      );
+
+      // Animate the new text.
+      timeline.fromTo(
+        [title, description].filter(Boolean),
+        {
+          opacity: 0,
+          y: reducedMotion ? 0 : 20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: reducedMotion ? 0 : 0.5,
+          stagger: reducedMotion ? 0 : 0.1,
+          ease: "power3.out",
+        },
+        reducedMotion ? 0 : 0.35
+      );
+
+      // Gentle image zoom.
+      if (!reducedMotion && newImage) {
+        gsap.to(newImage, {
+          scale: 1,
+          duration: 5,
+          ease: "none",
+          overwrite: true,
+        });
       }
-    },
-    [],
-    reducedMotion ? 0 : 0.3
-  );
-
-  // Fade in the new text.
-  timeline.fromTo(
-    [title, description],
-    {
-      opacity: 0,
-      y: reducedMotion ? 0 : 20,
-    },
-    {
-      opacity: 1,
-      y: 0,
-      duration: reducedMotion ? 0 : 0.5,
-      stagger: reducedMotion ? 0 : 0.1,
-      ease: "power3.out",
-    },
-    reducedMotion ? 0 : 0.35
-  );
-
-  // Gentle background zoom.
-  if (!reducedMotion && newImage) {
-    gsap.to(newImage, {
-      scale: 1,
-      duration: 5,
-      ease: "none",
-      overwrite: true,
-    });
-  }
-}
-
+    }
 
     // NEXT SLIDE
     function nextSlide() {
@@ -502,10 +448,10 @@ function goToSlide(index: number) {
     nextButton?.addEventListener("click", nextSlide);
     prevButton?.addEventListener("click", previousSlide);
 
-    // GSAP HOVER ANIMATIONS
+    // GSAP BUTTON HOVER ANIMATIONS
     if (!reducedMotion) {
       const buttons = gsap.utils.toArray<HTMLElement>(
-        "#home .hero-action, #home .hero-arrow"
+        "#home .hero-arrow"
       );
 
       buttons.forEach((button) => {
@@ -528,111 +474,6 @@ function goToSlide(index: number) {
             overwrite: true,
           });
         });
-      });
-    }
-
-    // VIDEO MODAL
-    const openButton = document.querySelector<HTMLButtonElement>(
-      "#hero-video-open"
-    );
-
-    const closeButton = document.querySelector<HTMLButtonElement>(
-      "#hero-video-close"
-    );
-
-    const modal = document.querySelector<HTMLElement>(
-      "#hero-video-modal"
-    );
-
-    const video = document.querySelector<HTMLVideoElement>(
-      "#hero-video"
-    );
-
-    if (openButton && closeButton && modal && video) {
-      let previousFocus: HTMLElement | null = null;
-      let previousOverflow = "";
-
-      function openModal() {
-        previousFocus = document.activeElement as HTMLElement;
-        previousOverflow = document.body.style.overflow;
-
-        modal!.classList.remove("hidden");
-        modal!.classList.add("flex");
-        modal!.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-        pausedForVideo = true;
-        stopAutoplay();
-
-        closeButton!.focus();
-
-        video!.play().catch(() => {
-          // Playback may require user interaction.
-        });
-      }
-
-      function closeModal() {
-        video!.pause();
-        video!.currentTime = 0;
-
-        modal!.classList.add("hidden");
-        modal!.classList.remove("flex");
-        modal!.setAttribute("aria-hidden", "true");
-
-        document.body.style.overflow = previousOverflow;
-
-        pausedForVideo = false;
-
-        previousFocus?.focus();
-        startAutoplay();
-      }
-
-      openButton.addEventListener("click", openModal);
-      closeButton.addEventListener("click", closeModal);
-
-      // Close when clicking the overlay
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) {
-          closeModal();
-        }
-      });
-
-      // Keyboard accessibility
-      document.addEventListener("keydown", (event) => {
-        if (modal.classList.contains("hidden")) return;
-
-        if (event.key === "Escape") {
-          closeModal();
-          return;
-        }
-
-        if (event.key === "Tab") {
-          const focusable = Array.from(
-            modal.querySelectorAll<HTMLElement>(
-              'button, video[controls], [href], [tabindex]:not([tabindex="-1"])'
-            )
-          );
-
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-
-          if (!first || !last) return;
-
-          if (
-            event.shiftKey &&
-            document.activeElement === first
-          ) {
-            event.preventDefault();
-            last.focus();
-          } else if (
-            !event.shiftKey &&
-            document.activeElement === last
-          ) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
       });
     }
 
