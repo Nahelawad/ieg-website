@@ -12,8 +12,9 @@ interface Props {
 const { lang } = Astro.props;
 const isArabic = lang === "ar";
 
-// Countries where IEG has delivered engineering projects.
-// Coordinates are approximate country positions.
+const videoUrl = "/videos/ieg-60-seconds.mp4";
+
+// Countries where IEG has delivered projects.
 const locations = [
   {
     id: "canada",
@@ -71,7 +72,7 @@ const locations = [
   },
 ] as const;
 
-// Convert the world atlas into SVG geometry.
+// Convert world atlas into SVG geometry.
 const countries = feature(
   world as any,
   (world as any).objects.countries
@@ -88,7 +89,7 @@ const projection = geoNaturalEarth1().fitExtent(
 const pathGenerator = geoPath(projection);
 const worldPath = pathGenerator(countries) ?? "";
 
-// Generate project location markers.
+// Generate project markers.
 const markers = locations.map((location) => {
   const [x, y] = projection(
     location.coordinates as unknown as [number, number]
@@ -106,17 +107,19 @@ const markers = locations.map((location) => {
 <!-- GLOBAL PROJECT LOCATIONS -->
 <section
   id="locations"
-  class="overflow-hidden bg-white py-10 text-slate-900 lg:py-14"
+  class="overflow-hidden bg-white py-12 text-slate-900 lg:py-20"
   aria-labelledby="world-map-heading"
 >
   <div class="container-site">
 
     <!-- SECTION HEADER -->
-    <div class="mb-8 text-center">
+    <div class="mb-10 text-center">
       <span
         class="mb-3 block text-sm font-bold uppercase tracking-[0.2em] text-brand-960"
       >
-        {isArabic ? "مشاريعنا حول العالم" : "OUR PROJECTS WORLDWIDE"}
+        {isArabic
+          ? "مشاريعنا حول العالم"
+          : "OUR PROJECTS WORLDWIDE"}
       </span>
 
       <h2
@@ -137,111 +140,215 @@ const markers = locations.map((location) => {
       </p>
     </div>
 
-    <!-- SMALLER WORLD MAP -->
+    <!-- MAP + COMPANY INTRODUCTION -->
     <div
-      class="world-map relative mx-auto w-full max-w-[750px]"
+      class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12"
     >
-      <svg
-        viewBox="0 0 1100 560"
-        class="h-auto w-full overflow-visible"
-        role="img"
-        aria-label={isArabic
-          ? "خريطة توضح دول المشاريع: كندا ومصر والسعودية وقطر والإمارات وتنزانيا"
-          : "World map showing project countries: Canada, Egypt, Saudi Arabia, Qatar, UAE and Tanzania"}
+
+      <!-- LEFT: WORLD MAP -->
+      <div
+        class="world-map relative mx-auto w-full max-w-[750px]"
       >
-        <defs>
-          <!-- DOTTED WORLD MAP PATTERN -->
-          <pattern
-            id="ieg-world-dots"
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle
-              cx="2"
-              cy="2"
-              r="1.6"
-              fill="#cbd5e1"
-            />
-          </pattern>
-        </defs>
-
-        <!-- WORLD MAP -->
-        <path
-          d={worldPath}
-          fill="url(#ieg-world-dots)"
-          fill-rule="evenodd"
-        />
-
-        <!-- PROJECT LOCATION DOTS -->
-        {
-          markers.map((location) => (
-            <g
-              class="map-marker"
-              transform={`translate(${location.x}, ${location.y})`}
+        <svg
+          viewBox="0 0 1100 560"
+          class="h-auto w-full overflow-visible"
+          role="img"
+          aria-label={isArabic
+            ? "خريطة توضح دول المشاريع: كندا ومصر والسعودية وقطر والإمارات وتنزانيا"
+            : "World map showing project countries: Canada, Egypt, Saudi Arabia, Qatar, UAE and Tanzania"}
+        >
+          <defs>
+            <!-- DOTTED WORLD MAP PATTERN -->
+            <pattern
+              id="ieg-world-dots"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
             >
-              <title>{location.label}</title>
-
-              {/* Outer animated pulse */}
               <circle
-                class="marker-pulse"
-                cx="0"
-                cy="0"
-                r="10"
-                fill="#dc2626"
+                cx="2"
+                cy="2"
+                r="1.6"
+                fill="#cbd5e1"
               />
+            </pattern>
+          </defs>
 
-              {/* Second pulse */}
-              <circle
-                class="marker-pulse marker-pulse-delayed"
-                cx="0"
-                cy="0"
-                r="10"
-                fill="#dc2626"
-              />
+          <!-- WORLD MAP -->
+          <path
+            d={worldPath}
+            fill="url(#ieg-world-dots)"
+            fill-rule="evenodd"
+          />
 
-              {/* Solid red centre */}
-              <circle
-                cx="0"
-                cy="0"
-                r="6"
-                fill="#dc2626"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-
-              {/* Country label */}
-              <text
-                x={location.dx}
-                y={location.dy}
-                text-anchor={location.anchor}
-                class="map-label fill-slate-500 text-[16px] font-normal"
+          <!-- PROJECT LOCATION DOTS -->
+          {
+            markers.map((location) => (
+              <g
+                class="map-marker"
+                transform={`translate(${location.x}, ${location.y})`}
               >
-                {location.label}
-              </text>
-            </g>
-          ))
-        }
-      </svg>
-    </div>
+                <title>{location.label}</title>
 
-    <!-- PROJECT COUNTRY LIST -->
-    <div
-      class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-      aria-label={isArabic ? "دول المشاريع" : "Project countries"}
-    >
-      {
-        markers.map((location) => (
-          <span class="inline-flex items-center gap-2 text-sm font-medium text-slate-600">
-            <span class="h-2 w-2 rounded-full bg-red-600"></span>
-            {location.label}
+                {/* Outer animated pulse */}
+                <circle
+                  class="marker-pulse"
+                  cx="0"
+                  cy="0"
+                  r="10"
+                  fill="#dc2626"
+                />
+
+                {/* Second animated pulse */}
+                <circle
+                  class="marker-pulse marker-pulse-delayed"
+                  cx="0"
+                  cy="0"
+                  r="10"
+                  fill="#dc2626"
+                />
+
+                {/* Solid red centre */}
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="6"
+                  fill="#dc2626"
+                  stroke="#ffffff"
+                  stroke-width="2"
+                />
+
+                {/* Country label */}
+                <text
+                  x={location.dx}
+                  y={location.dy}
+                  text-anchor={location.anchor}
+                  class="map-label fill-slate-500 text-[16px] font-normal"
+                >
+                  {location.label}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <!-- RIGHT: COMPANY INTRODUCTION -->
+      <div
+        class="company-intro w-full border-e-4 border-brand-960 bg-slate-900/90 p-6 text-white shadow-lg backdrop-blur-sm sm:p-8"
+      >
+        <!-- INTRO HEADING -->
+        <span
+          class="mb-5 block text-sm font-extrabold uppercase tracking-widest text-brand-960"
+        >
+          {isArabic
+            ? "مرحباً بكم في IEG"
+            : "WELCOME TO IEG"}
+        </span>
+
+        <!-- COMPANY INTRODUCTION -->
+        <div
+          class="space-y-4 text-sm leading-relaxed text-slate-100 sm:text-[15px]"
+        >
+          <p>
+            {isArabic
+              ? "مرحباً بكم في شركتنا الهندسية، حيث يلتقي الابتكار بالدقة."
+              : "Welcome to our engineering company – where innovation meets precision."}
+          </p>
+
+          <p>
+            {isArabic
+              ? "نتخصص في تقديم حلول متكاملة تشمل التصميم والإشراف والبناء والتصنيع."
+              : "We specialize in providing integrated solutions across design, supervision, construction, and manufacturing."}
+          </p>
+
+          <p>
+            {isArabic
+              ? "تتمثل رؤيتنا في دمج الإبداع الهندسي مع التكنولوجيا المتقدمة، لتقديم مشاريع عالية الجودة تحقق طموحات عملائنا وتسهم في مستقبل مستدام."
+              : "Our vision is to merge engineering creativity with advanced technology, delivering high-quality projects that fulfill our clients’ ambitions and contribute to a sustainable future."}
+          </p>
+        </div>
+
+        <!-- VIDEO BUTTON -->
+        <div
+          class="mt-6 flex items-center gap-4 pt-5"
+        >
+          <button
+            id="world-map-video-open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="world-map-video-modal"
+            aria-label={isArabic
+              ? "شاهد فيديو المجموعة في 60 ثانية"
+              : "Play IEG in 60 Seconds"}
+            class="group inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-brand-960 text-white shadow-lg transition-all duration-300 hover:bg-orange-600 hover:shadow-xl"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-6 w-6 translate-x-[1px] transition-transform duration-300 group-hover:scale-110"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7L8 5Z" />
+            </svg>
+          </button>
+
+          <span
+            class="text-sm font-bold uppercase tracking-wide text-white"
+          >
+            {isArabic
+              ? "IEG في 60 ثانية"
+              : "IEG IN 60 SECONDS"}
           </span>
-        ))
-      }
+        </div>
+      </div>
+
     </div>
- 
   </div>
 </section>
+
+<!-- VIDEO POPUP -->
+<div
+  id="world-map-video-modal"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="world-map-video-title"
+  aria-hidden="true"
+>
+  <div class="relative w-full max-w-5xl bg-black">
+
+    <h2 id="world-map-video-title" class="sr-only">
+      {isArabic
+        ? "IEG في 60 ثانية"
+        : "IEG in 60 Seconds"}
+    </h2>
+
+    <!-- CLOSE BUTTON -->
+    <button
+      id="world-map-video-close"
+      type="button"
+      aria-label={isArabic ? "إغلاق الفيديو" : "Close video"}
+      class="absolute -top-12 end-0 flex h-10 w-10 items-center justify-center text-3xl text-white transition-colors hover:text-brand-960"
+    >
+      &times;
+    </button>
+
+    <!-- VIDEO -->
+    <video
+      id="world-map-video"
+      class="aspect-video w-full"
+      controls
+      playsinline
+      preload="none"
+    >
+      <source src={videoUrl} type="video/mp4" />
+      Your browser does not support HTML video.
+    </video>
+
+  </div>
+</div>
 
 <style>
   /* LOCATION MARKERS */
@@ -295,3 +402,132 @@ const markers = locations.map((location) => {
     }
   }
 </style>
+
+<script>
+  function initWorldMapVideo() {
+    const openButton =
+      document.querySelector<HTMLButtonElement>(
+        "#world-map-video-open"
+      );
+
+    const closeButton =
+      document.querySelector<HTMLButtonElement>(
+        "#world-map-video-close"
+      );
+
+    const modal =
+      document.querySelector<HTMLElement>(
+        "#world-map-video-modal"
+      );
+
+    const video =
+      document.querySelector<HTMLVideoElement>(
+        "#world-map-video"
+      );
+
+    if (!openButton || !closeButton || !modal || !video) {
+      return;
+    }
+
+    if (modal.dataset.initialized === "true") {
+      return;
+    }
+
+    modal.dataset.initialized = "true";
+
+    let previousFocus: HTMLElement | null = null;
+    let previousOverflow = "";
+
+    function openModal() {
+      previousFocus = document.activeElement as HTMLElement;
+      previousOverflow = document.body.style.overflow;
+
+      modal!.classList.remove("hidden");
+      modal!.classList.add("flex");
+      modal!.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
+      closeButton!.focus();
+
+      video!.play().catch(() => {
+        // Playback may require user interaction.
+      });
+    }
+
+    function closeModal() {
+      video!.pause();
+      video!.currentTime = 0;
+
+      modal!.classList.add("hidden");
+      modal!.classList.remove("flex");
+      modal!.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = previousOverflow;
+
+      previousFocus?.focus();
+    }
+
+    openButton.addEventListener("click", openModal);
+    closeButton.addEventListener("click", closeModal);
+
+    // Close when clicking outside the video.
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Keyboard accessibility.
+    document.addEventListener("keydown", (event) => {
+      if (modal.classList.contains("hidden")) return;
+
+      if (event.key === "Escape") {
+        closeModal();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = Array.from(
+          modal.querySelectorAll<HTMLElement>(
+            'button, video[controls], [href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (!first || !last) return;
+
+        if (
+          event.shiftKey &&
+          document.activeElement === first
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initWorldMapVideo,
+      { once: true }
+    );
+  } else {
+    initWorldMapVideo();
+  }
+
+  document.addEventListener(
+    "astro:page-load",
+    initWorldMapVideo
+  );
+</script>

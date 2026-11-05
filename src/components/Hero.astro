@@ -87,20 +87,12 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
     ]}
   ></div>
 
-  <!-- ORANGE SIDE ACCENT -->
-  <div
-    class:list={[
-      "pointer-events-none absolute top-0 z-[3] h-full w-[5px] bg-brand-960",
-      isArabic ? "right-0" : "left-0",
-    ]}
-  ></div>
-
+    
   <!-- MAIN HERO CONTENT -->
   
 <div class="container-site relative z-10 py-12 pb-28 lg:py-14 lg:pb-24">
   <div
-    class="grid items-center gap-8 lg:min-h-[400px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10"
-  >
+class="grid items-center lg:min-h-[400px]"  >
       <!-- LEFT: PROJECT TITLE AND DESCRIPTION -->
       <div class="hero-project-content min-w-0">
 
@@ -122,73 +114,8 @@ const videoUrl = "/videos/ieg-60-seconds.mp4";
 
       </div>
 
-      <!-- RIGHT: TRANSPARENT COMPANY INTRODUCTION BOX -->
-      <div
-          class="hero-intro w-full border-e-4 border-brand-960 bg-slate-950/25 p-6 text-white backdrop-blur-sm sm:p-8"
-      >
-        <!-- INTRO HEADING -->
-        <span
-          class="mb-5 block text-sm font-extrabold uppercase tracking-widest text-brand-960"
-        >
-          {isArabic ? "مرحباً بكم في IEG" : "WELCOME TO IEG"}
-        </span>
+      
 
-        <!-- COMPANY INTRODUCTION -->
-        <div class="space-y-4 text-sm leading-relaxed text-slate-100 sm:text-[15px]">
-          <p>
-            {isArabic
-              ? "مرحباً بكم في شركتنا الهندسية، حيث يلتقي الابتكار بالدقة."
-              : "Welcome to our engineering company – where innovation meets precision."}
-          </p>
-
-          <p>
-            {isArabic
-              ? "نتخصص في تقديم حلول متكاملة تشمل التصميم والإشراف والبناء والتصنيع."
-              : "We specialize in providing integrated solutions across design, supervision, construction, and manufacturing."}
-          </p>
-
-          <p>
-            {isArabic
-              ? "تتمثل رؤيتنا في دمج الإبداع الهندسي مع التكنولوجيا المتقدمة، لتقديم مشاريع عالية الجودة تحقق طموحات عملائنا وتسهم في مستقبل مستدام."
-              : "Our vision is to merge engineering creativity with advanced technology, delivering high-quality projects that fulfill our clients’ ambitions and contribute to a sustainable future."}
-          </p>
-        </div>
-
-        <!-- SMALL VIDEO BUTTON INSIDE TRANSPARENT BOX -->
-        <div
-          class="hero-actions mt-6 flex items-center justify-start gap-4 pt-5"
-        >
-          <!-- CIRCULAR PLAY BUTTON -->
-          <button
-            id="hero-video-open"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="hero-video-modal"
-            aria-label={isArabic
-              ? "شاهد فيديو المجموعة في 60 ثانية"
-              : "Play IEG in 60 Seconds"}
-            class="hero-action group inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-brand-960 text-white shadow-lg transition-all duration-300 hover:bg-orange-600 hover:shadow-xl"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="h-6 w-6 translate-x-[1px] transition-transform duration-300 group-hover:scale-110"
-              aria-hidden="true"
-            >
-              <path d="M8 5v14l11-7L8 5Z" />
-            </svg>
-          </button>
-
-          <!-- VIDEO LABEL -->
-          <span
-            class="text-sm font-bold uppercase tracking-wide text-white"
-          >
-            {isArabic ? "IEG في 60 ثانية" : "IEG IN 60 SECONDS"}
-          </span>
-        </div>
-
-      </div>
     </div>
   </div>
 
