@@ -1,4 +1,3 @@
-
 ---
 import type { Lang } from "../i18n/utils";
 
@@ -12,36 +11,28 @@ const isArabic = lang === "ar";
 const projects = [
   {
     image: "/images/hero-engineering.jpg",
-    title: isArabic
-      ? "نبني مستقبلاً أفضل"
-      : "Building a Better Tomorrow",
+    title: isArabic ? "نبني مستقبلاً أفضل" : "Building a Better Tomorrow",
     description: isArabic
       ? "حلول هندسية مبتكرة لتحويل الأفكار إلى مشاريع واقعية."
       : "Innovative engineering solutions that turn ambitious ideas into reality.",
   },
   {
     image: "/images/hero-engineering-2.jpg",
-    title: isArabic
-      ? "من الفكرة إلى التنفيذ"
-      : "From Concept to Creation",
+    title: isArabic ? "من الفكرة إلى التنفيذ" : "From Concept to Creation",
     description: isArabic
       ? "نجمع بين الخبرة الهندسية والتخطيط الدقيق لتحقيق نتائج متميزة."
       : "Combining engineering expertise and thoughtful planning to deliver exceptional results.",
   },
   {
     image: "/images/hero-engineering-3.jpg",
-    title: isArabic
-      ? "الهندسة من أجل المستقبل"
-      : "Engineering the Future",
+    title: isArabic ? "الهندسة من أجل المستقبل" : "Engineering the Future",
     description: isArabic
       ? "نطور حلولاً هندسية حديثة تلبي احتياجات المشاريع المختلفة."
       : "Developing modern engineering solutions for complex project requirements.",
   },
   {
     image: "/images/hero-engineering-4.jpg",
-    title: isArabic
-      ? "التميز في كل مشروع"
-      : "Excellence in Every Project",
+    title: isArabic ? "التميز في كل مشروع" : "Excellence in Every Project",
     description: isArabic
       ? "نلتزم بالجودة والابتكار في جميع مراحل العمل الهندسي."
       : "Committed to quality and innovation throughout every stage of engineering.",
@@ -57,23 +48,18 @@ const projects = [
   aria-label={isArabic ? "مشاريع المجموعة" : "Featured projects"}
 >
   <!-- BACKGROUND SLIDES -->
-  <div
-    class="absolute inset-0 overflow-hidden"
-    aria-hidden="true"
-  >
-    {
-      projects.map((project, index) => (
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    {projects.map((project, index) => (
+      <div
+        class="hero-slide absolute inset-0"
+        style={`opacity: ${index === 0 ? 1 : 0}; z-index: ${index === 0 ? 1 : 0};`}
+      >
         <div
-          class="hero-slide absolute inset-0"
-          style={`opacity: ${index === 0 ? 1 : 0}; z-index: ${index === 0 ? 1 : 0};`}
-        >
-          <div
-            class="hero-image absolute inset-0 bg-cover bg-center"
-            style={`background-image: url('${project.image}');`}
-          />
-        </div>
-      ))
-    }
+          class="hero-image absolute inset-0 bg-cover bg-center"
+          style={`background-image: url('${project.image}');`}
+        />
+      </div>
+    ))}
   </div>
 
   <!-- DARK GRADIENT OVERLAY -->
@@ -86,16 +72,13 @@ const projects = [
     ]}
   ></div>
 
-  <!-- MAIN HERO CONTENT -->
+  <!-- MAIN HERO CONTENT: moved slightly higher -->
   <div
     class="container-site relative z-10 flex min-h-[calc(100dvh-120px)] items-center py-24 pb-32 lg:py-28 lg:pb-32"
   >
     <div class="grid w-full items-center">
-
-      <!-- PROJECT TITLE AND DESCRIPTION -->
-      <div class="hero-project-content min-w-0">
-
-        <!-- PROJECT TITLE -->
+      <div class="hero-project-content min-w-0 -translate-y-8 lg:-translate-y-14">
+        <!-- TITLE -->
         <h1
           id="hero-project-title"
           class="hero-title max-w-[850px] text-4xl font-extrabold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-[60px] xl:text-[76px]"
@@ -103,14 +86,13 @@ const projects = [
           {projects[0].title}
         </h1>
 
-        <!-- PROJECT DESCRIPTION -->
+        <!-- DESCRIPTION -->
         <p
           id="hero-project-description"
           class="hero-description mt-7 max-w-[650px] text-lg leading-relaxed text-slate-200 md:text-xl"
         >
           {projects[0].description}
         </p>
-
       </div>
     </div>
   </div>
@@ -124,70 +106,36 @@ const projects = [
       ]}
       dir="ltr"
     >
-      <!-- PREVIOUS SLIDE -->
       <button
         id="hero-prev"
         type="button"
         aria-label={isArabic ? "المشروع السابق" : "Previous project"}
         class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          {
-            isArabic ? (
-              <path d="M5 12h14m-7-7 7 7-7 7" />
-            ) : (
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            )
-          }
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+          {isArabic ? <path d="M5 12h14m-7-7 7 7-7 7" /> : <path d="M19 12H5m7 7-7-7 7-7" />}
         </svg>
       </button>
-
-      <!-- NEXT SLIDE -->
       <button
         id="hero-next"
         type="button"
         aria-label={isArabic ? "المشروع التالي" : "Next project"}
         class="hero-arrow flex h-12 w-12 items-center justify-center border border-white/50 text-white transition-colors hover:border-brand-960 hover:bg-brand-960"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          {
-            isArabic ? (
-              <path d="M19 12H5m7 7-7-7" />
-            ) : (
-              <path d="M5 12h14m-7-7 7 7-7 7" />
-            )
-          }
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+          {isArabic ? <path d="M19 12H5m7 7-7-7" /> : <path d="M5 12h14m-7-7 7 7-7 7" />}
         </svg>
       </button>
     </div>
   </div>
 </section>
 
-<!-- PROJECT DATA FOR CLIENT-SIDE ANIMATIONS -->
+<!-- DATA FOR CLIENT-SIDE ANIMATION -->
 <script
   is:inline
   id="hero-project-data"
   type="application/json"
-  set:html={JSON.stringify(
-    projects.map(({ title, description }) => ({
-      title,
-      description,
-    }))
-  ).replace(/</g, "\\u003c")}
+  set:html={JSON.stringify(projects.map(({ title, description }) => ({ title, description }))).replace(/</g, "\\u003c")}
 ></script>
 
 <script>
@@ -195,301 +143,160 @@ const projects = [
 
   function initHero() {
     const hero = document.querySelector<HTMLElement>("#home");
+    if (!hero || hero.dataset.initialized === "true") return;
 
-    if (!hero || hero.dataset.initialized === "true") {
+    const slides = gsap.utils.toArray<HTMLElement>("#home .hero-slide");
+    const images = gsap.utils.toArray<HTMLElement>("#home .hero-image");
+    const title = hero.querySelector<HTMLElement>("#hero-project-title");
+    const description = hero.querySelector<HTMLElement>("#hero-project-description");
+    const nextButton = hero.querySelector<HTMLButtonElement>("#hero-next");
+    const prevButton = hero.querySelector<HTMLButtonElement>("#hero-prev");
+    const dataElement = document.querySelector<HTMLScriptElement>("#hero-project-data");
+
+    let projectData: { title: string; description: string }[] = [];
+    try {
+      projectData = JSON.parse(dataElement?.textContent || "[]");
+    } catch {
       return;
     }
 
+    if (!title || !description || !slides.length || slides.length !== projectData.length) return;
     hero.dataset.initialized = "true";
 
-    // ELEMENTS
-    const slides = gsap.utils.toArray<HTMLElement>(
-      "#home .hero-slide"
-    );
-
-    const images = gsap.utils.toArray<HTMLElement>(
-      "#home .hero-image"
-    );
-
-    const title = document.querySelector<HTMLElement>(
-      "#hero-project-title"
-    );
-
-    const description = document.querySelector<HTMLElement>(
-      "#hero-project-description"
-    );
-
-    const nextButton = document.querySelector<HTMLButtonElement>(
-      "#hero-next"
-    );
-
-    const prevButton = document.querySelector<HTMLButtonElement>(
-      "#hero-prev"
-    );
-
-    const dataElement = document.querySelector<HTMLScriptElement>(
-      "#hero-project-data"
-    );
-
-    const projectData: {
-      title: string;
-      description: string;
-    }[] = JSON.parse(dataElement?.textContent || "[]");
-
-    if (
-      slides.length === 0 ||
-      projectData.length !== slides.length
-    ) {
-      return;
-    }
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let currentIndex = 0;
     let transitioning = false;
     let autoplay: gsap.core.Tween | null = null;
+    let typingTimers: number[] = [];
+    let activeTimeline: gsap.core.Timeline | null = null;
 
-    const pauseDuration = 5;
-    const slideDuration = reducedMotion ? 0 : 0.65;
+    const clearTyping = () => {
+      typingTimers.forEach((id) => window.clearInterval(id));
+      typingTimers = [];
+    };
 
-    // INITIAL SLIDE SETUP
-    gsap.set(slides, {
-      autoAlpha: 0,
-      xPercent: 0,
-      zIndex: 0,
-    });
-
-    gsap.set(slides[0], {
-      autoAlpha: 1,
-      zIndex: 1,
-    });
-
-    // HERO ENTRANCE ANIMATION
-    if (!reducedMotion) {
-      gsap.from(
-        [
-          "#home .hero-title",
-          "#home .hero-description",
-        ],
-        {
-          opacity: 0,
-          y: 45,
-          duration: 0.9,
-          stagger: 0.15,
-          ease: "power3.out",
-        }
-      );
-
-      if (images[0]) {
-        gsap.fromTo(
-          images[0],
-          { scale: 1.1 },
-          {
-            scale: 1,
-            duration: 6,
-            ease: "none",
-          }
-        );
+    // Grapheme segmentation keeps Arabic diacritics and joined characters together.
+    function characters(value: string): string[] {
+      if (typeof Intl.Segmenter === "function") {
+        return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value), (item) => item.segment);
       }
+      return Array.from(value);
     }
 
-    // STOP AUTOPLAY
+    function typeInto(element: HTMLElement, value: string, speed: number) {
+      if (reducedMotion) {
+        element.textContent = value;
+        return;
+      }
+      const letters = characters(value);
+      element.textContent = "";
+      let position = 0;
+      const timer = window.setInterval(() => {
+        position++;
+        element.textContent = letters.slice(0, position).join("");
+        if (position >= letters.length) {
+          window.clearInterval(timer);
+          typingTimers = typingTimers.filter((id) => id !== timer);
+        }
+      }, speed);
+      typingTimers.push(timer);
+    }
+
+    function displayProject(index: number) {
+      clearTyping();
+      typeInto(title!, projectData[index].title, 45);
+      typeInto(description!, projectData[index].description, 18);
+    }
+
+    gsap.set(slides, { autoAlpha: 0, xPercent: 0, zIndex: 0 });
+    gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
+    gsap.set(images, { scale: 1 });
+
+    displayProject(0);
+    if (!reducedMotion && images[0]) {
+      gsap.fromTo(images[0], { scale: 1.12 }, { scale: 1, duration: 6.5, ease: "none" });
+    }
+
     function stopAutoplay() {
       autoplay?.kill();
       autoplay = null;
     }
 
-    // START AUTOPLAY
     function startAutoplay() {
       stopAutoplay();
-
-      if (reducedMotion || slides.length < 2) {
-        return;
+      if (!reducedMotion && slides.length > 1) {
+        autoplay = gsap.delayedCall(6, () => goToSlide((currentIndex + 1) % slides.length, 1));
       }
-
-      autoplay = gsap.delayedCall(pauseDuration, () => {
-        goToSlide((currentIndex + 1) % slides.length);
-      });
     }
 
-    // SWITCH PROJECT
-    function goToSlide(index: number) {
-      if (
-        transitioning ||
-        index === currentIndex ||
-        !slides[index] ||
-        !projectData[index]
-      ) {
-        return;
-      }
-
+    function goToSlide(index: number, direction: 1 | -1 = 1) {
+      if (transitioning || index === currentIndex || !slides[index]) return;
       transitioning = true;
       stopAutoplay();
+      clearTyping();
 
       const oldSlide = slides[currentIndex];
       const newSlide = slides[index];
       const newImage = images[index];
-      const newProject = projectData[index];
+      const travel = hero?.dataset.direction === "rtl" ? -direction : direction;
 
-      // Prepare incoming background.
+      // Incoming image moves from the side instead of only fading.
       gsap.set(newSlide, {
         autoAlpha: 1,
-        xPercent: 0,
+        xPercent: 100 * travel,
         zIndex: 2,
       });
+      if (newImage) gsap.set(newImage, { scale: reducedMotion ? 1 : 1.1 });
 
-      if (newImage) {
-        gsap.set(newImage, {
-          scale: reducedMotion ? 1 : 1.05,
-        });
-      }
-
-      const timeline = gsap.timeline({
+      activeTimeline?.kill();
+      activeTimeline = gsap.timeline({
         onComplete: () => {
-          gsap.set(oldSlide, {
-            autoAlpha: 0,
-            xPercent: 0,
-            zIndex: 0,
-          });
-
-          gsap.set(newSlide, {
-            autoAlpha: 1,
-            zIndex: 1,
-          });
-
+          gsap.set(oldSlide, { autoAlpha: 0, xPercent: 0, zIndex: 0 });
+          gsap.set(newSlide, { autoAlpha: 1, xPercent: 0, zIndex: 1 });
           currentIndex = index;
           transitioning = false;
-
           startAutoplay();
         },
       });
 
-      // Fade out current text.
-      timeline.to(
-        [title, description].filter(Boolean),
-        {
-          opacity: 0,
-          y: reducedMotion ? 0 : -15,
-          duration: reducedMotion ? 0 : 0.2,
-          ease: "power2.in",
-        },
-        0
-      );
+      activeTimeline.to([title, description], { opacity: 0, duration: reducedMotion ? 0 : 0.18 }, 0);
+      activeTimeline.to(oldSlide, {
+        xPercent: reducedMotion ? 0 : -25 * travel,
+        duration: reducedMotion ? 0 : 0.95,
+        ease: "power2.inOut",
+      }, 0);
+      activeTimeline.to(newSlide, {
+        xPercent: 0,
+        duration: reducedMotion ? 0 : 0.95,
+        ease: "power2.inOut",
+      }, 0);
+      activeTimeline.call(() => {
+        gsap.set([title, description], { opacity: 1 });
+        displayProject(index);
+      }, [], reducedMotion ? 0 : 0.72);
 
-      // Fade in the next background.
-      timeline.fromTo(
-        newSlide,
-        { autoAlpha: 0 },
-        {
-          autoAlpha: 1,
-          duration: slideDuration,
-          ease: "power2.inOut",
-        },
-        0
-      );
-
-      // Update title and description.
-      timeline.call(
-        () => {
-          if (title) {
-            title.textContent = newProject.title;
-          }
-
-          if (description) {
-            description.textContent = newProject.description;
-          }
-        },
-        [],
-        reducedMotion ? 0 : 0.3
-      );
-
-      // Animate the new text.
-      timeline.fromTo(
-        [title, description].filter(Boolean),
-        {
-          opacity: 0,
-          y: reducedMotion ? 0 : 20,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: reducedMotion ? 0 : 0.5,
-          stagger: reducedMotion ? 0 : 0.1,
-          ease: "power3.out",
-        },
-        reducedMotion ? 0 : 0.35
-      );
-
-      // Gentle image zoom.
       if (!reducedMotion && newImage) {
-        gsap.to(newImage, {
-          scale: 1,
-          duration: 5,
-          ease: "none",
-          overwrite: true,
-        });
+        gsap.to(newImage, { scale: 1, duration: 6, ease: "none", overwrite: true });
       }
     }
 
-    // NEXT SLIDE
-    function nextSlide() {
-      goToSlide((currentIndex + 1) % slides.length);
-    }
+    nextButton?.addEventListener("click", () => goToSlide((currentIndex + 1) % slides.length, 1));
+    prevButton?.addEventListener("click", () => goToSlide((currentIndex - 1 + slides.length) % slides.length, -1));
 
-    // PREVIOUS SLIDE
-    function previousSlide() {
-      goToSlide(
-        (currentIndex - 1 + slides.length) % slides.length
-      );
-    }
-
-    nextButton?.addEventListener("click", nextSlide);
-    prevButton?.addEventListener("click", previousSlide);
-
-    // GSAP BUTTON HOVER ANIMATIONS
     if (!reducedMotion) {
-      const buttons = gsap.utils.toArray<HTMLElement>(
-        "#home .hero-arrow"
-      );
-
-      buttons.forEach((button) => {
-        button.addEventListener("mouseenter", () => {
-          gsap.to(button, {
-            y: -4,
-            scale: 1.035,
-            duration: 0.25,
-            ease: "power2.out",
-            overwrite: true,
-          });
-        });
-
-        button.addEventListener("mouseleave", () => {
-          gsap.to(button, {
-            y: 0,
-            scale: 1,
-            duration: 0.3,
-            ease: "power2.out",
-            overwrite: true,
-          });
-        });
+      gsap.utils.toArray<HTMLElement>("#home .hero-arrow").forEach((button) => {
+        button.addEventListener("mouseenter", () => gsap.to(button, { y: -4, scale: 1.035, duration: 0.25, ease: "power2.out", overwrite: true }));
+        button.addEventListener("mouseleave", () => gsap.to(button, { y: 0, scale: 1, duration: 0.3, ease: "power2.out", overwrite: true }));
       });
     }
 
-    // BEGIN AUTOMATIC SLIDESHOW
     startAutoplay();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initHero,
-      { once: true }
-    );
+    document.addEventListener("DOMContentLoaded", initHero, { once: true });
   } else {
     initHero();
   }
-
   document.addEventListener("astro:page-load", initHero);
 </script>
