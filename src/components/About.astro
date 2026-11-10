@@ -1,6 +1,7 @@
 
 ---
 import { useTranslations, type Lang } from "../i18n/utils";
+import ServiceIcon from "./ServiceIcon.astro";
 
 interface Props {
   lang: Lang;
@@ -8,6 +9,47 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const isArabic = lang === "ar";
+
+// WHY CHOOSE IEG FEATURES
+const features = [
+  {
+    icon: "quality-assurance",
+    title: isArabic
+      ? "جودة بلا تنازلات"
+      : "Uncompromised Quality",
+    description: isArabic
+      ? "الالتزام بالجودة والمعايير المهنية في جميع مراحل المشروع."
+      : "Commitment to quality and professional standards throughout every project.",
+  },
+  {
+    icon: "team",
+    title: isArabic
+      ? "فريق عمل مختار بعناية"
+      : "Selective Team",
+    description: isArabic
+      ? "كوادر مؤهلة يتم اختيارها وفق الخبرة والكفاءة الفنية."
+      : "Qualified professionals selected for their expertise and technical capabilities.",
+  },
+  {
+    icon: "innovation",
+    title: isArabic
+      ? "حلول مبتكرة"
+      : "Innovative Solutions",
+    description: isArabic
+      ? "حلول هندسية عملية ومبتكرة تلبي متطلبات المشروعات."
+      : "Practical and innovative engineering solutions tailored to project needs.",
+  },
+  {
+    icon: "reports",
+    title: isArabic
+      ? "تقارير دورية"
+      : "Periodic Reports",
+    description: isArabic
+      ? "متابعة منتظمة وتقارير واضحة لدعم الشفافية واتخاذ القرار."
+      : "Regular progress reporting to support transparency and informed decisions.",
+  },
+] as const;
 ---
 
 <!-- ABOUT SECTION -->
@@ -18,7 +60,7 @@ const t = useTranslations(lang);
   <!-- BACKGROUND DECORATION -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -end-32 -top-32 h-80 w-80 rounded-full bg-brand-500/5 blur-3xl"
+    class="pointer-events-none absolute -end-32 -top-32 h-80 w-80 rounded-full bg-brand-960/5 blur-3xl"
   ></div>
 
   <div class="container-site">
@@ -27,21 +69,25 @@ const t = useTranslations(lang);
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
       <!-- LEFT: ABOUT IMAGE -->
-      <div class="about-reveal about-image relative overflow-hidden">
-
+      <div
+        class="about-image relative overflow-hidden"
+        data-about-reveal="image"
+      >
         <img
           src="/images/about-engineering.jpg"
           alt={t("about.imageAlt")}
           class="about-slide-image aspect-square w-full object-cover"
           loading="lazy"
-          width="800"
-          height="800"
+          width="700"
+          height="700"
         />
-
       </div>
 
       <!-- RIGHT: ABOUT CONTENT -->
-      <div class="about-reveal about-content">
+      <div
+        class="about-content"
+        data-about-reveal="content"
+      >
 
         <!-- SECTION EYEBROW -->
         <p
@@ -57,149 +103,211 @@ const t = useTranslations(lang);
           {t("about.title")}
         </h2>
 
-        <!-- ABOUT DESCRIPTION 1 -->
+        <!-- DESCRIPTION 1 -->
         <p class="mt-6 text-base leading-8 text-ink-muted">
           {t("about.description")}
         </p>
 
-        <!-- ABOUT DESCRIPTION 2 -->
+        <!-- DESCRIPTION 2 -->
         <p class="mt-4 text-base leading-8 text-ink-muted">
           {t("about.description2")}
         </p>
 
-        <!-- COMPANY FACTS -->
-        <div class="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">
+      </div>
+    </div>
 
-          <!-- COMPANY ESTABLISHED -->
-          <div>
-            <p class="text-3xl font-bold text-brand-600">
-              2025
-            </p>
+    <!-- WHY CHOOSE IEG SECTION -->
+    <div class="mt-20 md:mt-28">
 
-            <p class="mt-2 text-sm text-ink-muted">
-              {t("about.established")}
-            </p>
-          </div>
+      <!-- SECTION HEADING -->
+      <div
+        class="mb-12 text-center"
+        data-about-reveal="heading"
+      >
+        <h3
+          class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-ink md:text-4xl"
+        >
+          {isArabic
+            ? "لماذا مجموعة الهندسة المبتكرة هي شريكك المفضل؟"
+            : "Why IEG Is Your Preferred Partner"}
+        </h3>
 
-          <!-- MANAGEMENT EXPERIENCE -->
-          <div>
-            <p class="text-3xl font-bold text-brand-600">
-              2007
-            </p>
-
-            <p class="mt-2 text-sm text-ink-muted">
-              {t("about.experience")}
-            </p>
-          </div>
-
-        </div>
-
+        <span
+          aria-hidden="true"
+          class="mx-auto mt-5 block h-1 w-16 bg-brand-960"
+        ></span>
       </div>
 
+      <!-- FOUR FEATURES -->
+      <div
+        class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
+      >
+        {
+          features.map((feature, index) => (
+            <article
+              class="feature-item group flex flex-col items-center text-center"
+              data-about-reveal="feature"
+              data-delay={index * 130}
+              dir={isArabic ? "rtl" : "ltr"}
+            >
+
+              <!-- FEATURE ICON -->
+              <div
+                class="feature-icon mb-6 flex h-24 w-24 items-center justify-center rounded-xl bg-brand-960/10 text-brand-960 transition-all duration-300 group-hover:-translate-y-2 group-hover:bg-brand-960 group-hover:text-white group-hover:shadow-lg"
+              >
+                <ServiceIcon name={feature.icon} />
+              </div>
+
+              <!-- FEATURE TITLE -->
+              <h4
+                class="text-base font-extrabold uppercase leading-snug text-ink md:text-lg"
+              >
+                {feature.title}
+              </h4>
+
+              <!-- FEATURE DESCRIPTION -->
+              <p
+                class="mt-4 max-w-[270px] text-sm leading-7 text-ink-muted"
+              >
+                {feature.description}
+              </p>
+
+              <!-- ORANGE UNDERLINE -->
+              <span
+                aria-hidden="true"
+                class="mt-5 h-[3px] w-10 bg-brand-960 transition-all duration-300 group-hover:w-20"
+              ></span>
+
+            </article>
+          ))
+        }
+      </div>
     </div>
+
   </div>
 </section>
 
-<!-- ANIMATIONS -->
+<!-- STYLES -->
 <style>
-  @media (prefers-reduced-motion: no-preference) {
+  /* IMAGE ZOOM */
+  .about-slide-image {
+    transition: transform 0.7s ease;
+  }
 
-    /* INITIAL HIDDEN STATE */
-    .about-reveal {
-      opacity: 0;
-      transition:
-        opacity 1s ease-out,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
+  .about-image:hover .about-slide-image {
+    transform: scale(1.04);
+  }
 
-    /* IMAGE SLIDES FROM LEFT TO RIGHT */
-    .about-image {
-      transform: translateX(-100px);
-    }
+  /* FEATURE ICON SIZE */
+  .feature-icon :global(svg) {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.7;
+  }
 
-    /* CONTENT SLIDES UP */
-    .about-content {
-      transform: translateY(40px);
-      transition-delay: 0.2s;
-    }
+  /* SMOOTH HOVER EFFECT */
+  .feature-item {
+    transition: transform 0.3s ease;
+  }
 
-    /* VISIBLE STATE */
-    .about-reveal.is-visible {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-
-    /* IMAGE ZOOM ON HOVER */
-    .about-slide-image {
-      transition: transform 0.6s ease;
+  /* ACCESSIBILITY */
+  @media (prefers-reduced-motion: reduce) {
+    .about-slide-image,
+    .feature-icon,
+    .feature-item {
+      transition: none;
     }
 
     .about-image:hover .about-slide-image {
-      transform: scale(1.04);
-    }
-  }
-
-  /* REDUCED MOTION */
-  @media (prefers-reduced-motion: reduce) {
-    .about-reveal {
-      opacity: 1;
       transform: none;
-      transition: none;
-    }
-
-    .about-slide-image {
-      transform: none;
-      transition: none;
     }
   }
 </style>
 
-<!-- SCROLL-TRIGGERED ANIMATION -->
+<!-- INDEPENDENT SCROLL ANIMATIONS -->
 <script>
   function initAboutAnimations() {
-    const revealElements =
+    const elements =
       document.querySelectorAll<HTMLElement>(
-        "#about .about-reveal"
+        "#about [data-about-reveal]"
       );
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      revealElements.forEach((element) => {
-        element.classList.add("is-visible");
-      });
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      reducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
       return;
     }
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-              observer.unobserve(entry.target);
+          const element = entry.target as HTMLElement;
+
+          observer.unobserve(element);
+
+          if (element.dataset.revealed === "true") {
+            return;
+          }
+
+          element.dataset.revealed = "true";
+
+          const type = element.dataset.aboutReveal;
+          const delay = Number(element.dataset.delay || 0);
+
+          let fromTransform = "translateY(45px)";
+
+          // IMAGE SLIDES FROM LEFT TO RIGHT
+          if (type === "image") {
+            fromTransform = "translateX(-90px)";
+          }
+
+          // EACH FEATURE FLIES UP INDIVIDUALLY
+          if (type === "feature") {
+            fromTransform = "translateY(65px)";
+          }
+
+          element.animate(
+            [
+              {
+                opacity: 0,
+                transform: fromTransform,
+              },
+              {
+                opacity: 1,
+                transform: "translate(0, 0)",
+              },
+            ],
+            {
+              duration: type === "image" ? 1100 : 850,
+              delay,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both",
             }
-          });
-        },
-        {
-          threshold: 0.15,
-          rootMargin: "0px 0px -40px 0px",
-        }
-      );
+          );
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -30px 0px",
+      }
+    );
 
-      revealElements.forEach((element) => {
-        if (!element.classList.contains("is-visible")) {
-          observer.observe(element);
-        }
-      });
-    } else {
-      revealElements.forEach((element) => {
-        element.classList.add("is-visible");
-      });
-    }
+    elements.forEach((element) => {
+      if (element.dataset.revealed === "true") {
+        return;
+      }
+
+      observer.observe(element);
+    });
   }
 
-  // Run on initial page load
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
@@ -210,7 +318,6 @@ const t = useTranslations(lang);
     initAboutAnimations();
   }
 
-  // Support Astro page transitions
   document.addEventListener(
     "astro:page-load",
     initAboutAnimations

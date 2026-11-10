@@ -13,47 +13,42 @@ const isArabic = lang === "ar";
 
 const services = [
   {
-    number: "01",
     icon: "design",
     title: t("services.design.title"),
     description: t("services.design.description"),
     details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+      ? "تشمل خدمات التصميم تطوير المفاهيم الهندسية، وإعداد التصميمات التفصيلية، والتنسيق بين التخصصات الفنية المختلفة."
+      : "Our engineering design services cover concept development, detailed design, and coordination between technical disciplines.",
+    image: "/images/services/design.jpg",
   },
   {
-    number: "02",
     icon: "construction",
     title: t("services.construction.title"),
     description: t("services.construction.description"),
     details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+      ? "تشمل خدمات المقاولات تخطيط التنفيذ، وتنسيق الأعمال الإنشائية، ومتابعة الجودة والسلامة خلال مراحل المشروع."
+      : "Construction services cover execution planning, coordination of site activities, and attention to quality and safety throughout delivery.",
+    image: "/images/services/construction.jpg",
   },
   {
-    number: "03",
     icon: "management",
     title: t("services.management.title"),
     description: t("services.management.description"),
     details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+      ? "ندعم إدارة المشروعات من خلال التخطيط، وإعداد الجداول الزمنية، وتنسيق الموارد، ومتابعة التقدم وإدارة المخاطر."
+      : "Project management support includes planning, scheduling, resource coordination, progress monitoring, and risk management.",
+    image: "/images/services/management.jpg",
   },
   {
-    number: "04",
     icon: "consulting",
     title: t("services.consulting.title"),
     description: t("services.consulting.description"),
     details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+      ? "نقدم الدعم الاستشاري في تقييم الحلول الهندسية، ومراجعة المتطلبات الفنية، ودعم اتخاذ القرارات خلال مراحل المشروع."
+      : "Engineering consultancy includes evaluating technical solutions, reviewing project requirements, and supporting informed decision-making.",
+    image: "/images/services/consulting.jpg",
   },
   {
-    number: "05",
     icon: "quality",
     title: isArabic
       ? "الجودة والسلامة والصحة المهنية والامتثال"
@@ -61,13 +56,12 @@ const services = [
     description: isArabic
       ? "تعزيز الجودة والصحة والسلامة والبيئة والالتزام بالمعايير المهنية والتنظيمية."
       : "Supporting quality assurance, health, safety, environmental practices and regulatory compliance.",
-      details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+    details: isArabic
+      ? "يشمل هذا المجال مراقبة الجودة، وتقييم المخاطر، وتعزيز ممارسات الصحة والسلامة والبيئة، ودعم الالتزام بالمتطلبات المعمول بها."
+      : "This area covers quality monitoring, risk assessment, workplace health and safety, environmental practices, and support for applicable compliance requirements.",
+    image: "/images/services/quality.jpg",
   },
   {
-    number: "06",
     icon: "finance",
     title: isArabic
       ? "الشؤون المالية والإدارية"
@@ -75,10 +69,10 @@ const services = [
     description: isArabic
       ? "دعم العمليات المالية والإدارية وتنظيم الموارد لضمان كفاءة الأداء."
       : "Supporting financial operations, administration and resource coordination for efficient project delivery.",
-      details: isArabic
-    ? "تشمل خدماتنا تطوير المفاهيم الهندسية وإعداد التصميمات التفصيلية والتنسيق بين التخصصات المختلفة."
-    : "Our services include engineering concept development, detailed design, and coordination across multiple disciplines.",
-
+    details: isArabic
+      ? "تشمل المهام الإدارة المالية، ومتابعة الميزانيات، وتنظيم الوثائق والعمليات الإدارية لدعم كفاءة تنفيذ المشروعات."
+      : "Key activities include financial administration, budget monitoring, document management, and administrative coordination supporting project delivery.",
+    image: "/images/services/finance.jpg",
   },
 ] as const;
 ---
@@ -93,7 +87,7 @@ const services = [
     <div class="mx-auto mb-14 max-w-2xl text-center">
 
       <p
-        class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand-600"
+        class="mb-4 text-sm font-semibold uppercase tracking-widest text-blue-600"
       >
         {t("services.eyebrow")}
       </p>
@@ -111,145 +105,142 @@ const services = [
     </div>
   </div>
 
-
-
-
-<!-- SERVICES CAROUSEL CONTROLS -->
-<div class="container-site mb-6 flex justify-end">
-  <button
-    id="services-fast-forward"
-    type="button"
-    aria-label={isArabic
-      ? "تسريع حركة الخدمات"
-      : "Speed up services carousel"}
-  class="group flex h-12 w-12 items-center justify-center border border-brand-960 text-brand-960 transition-all duration-300 hover:scale-110 hover:bg-brand-960 hover:text-white"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
+  <!-- ORANGE FAST-FORWARD BUTTON -->
+  <div class="container-site mb-6 flex justify-end">
+    <button
+      id="services-fast-forward"
+      type="button"
+      aria-label={isArabic
+        ? "تسريع حركة الخدمات"
+        : "Speed up services carousel"}
+      class="group flex h-12 w-12 items-center justify-center rounded-full border border-brand-960 text-brand-960 transition-all duration-300 hover:scale-110 hover:bg-brand-960 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-960 motion-reduce:hidden"
     >
-      <path d="m5 5 7 7-7 7" />
-      <path d="m12 5 7 7-7 7" />
-    </svg>
-  </button>
-</div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m5 5 7 7-7 7" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </button>
+  </div>
 
-
-
-  <!-- HORIZONTAL MOVING SERVICES -->
+  <!-- HORIZONTAL SERVICES CAROUSEL -->
   <div
     class="services-marquee w-full overflow-hidden"
     role="region"
-    aria-label={isArabic ? "خدماتنا الهندسية" : "Engineering services"}
-    tabindex="0"
+    aria-label={isArabic
+      ? "خدماتنا الهندسية"
+      : "Engineering services"}
     dir="ltr"
     tabindex="0"
   >
-    <!--
-      Two identical groups create a seamless loop.
-      The track moves from left to right.
-    -->
     <div class="services-track flex w-max" dir="ltr">
 
       {
-        [0, 1].map((copyIndex) => (
-          <div
-            class="services-group flex shrink-0 gap-6 pe-6"
-            aria-hidden={copyIndex === 1 ? "true" : undefined}
-          >
+        [0, 1].map(() => (
+          <div class="services-group flex shrink-0 gap-6 pe-6">
+
             {services.map((service) => (
               <article
                 dir={isArabic ? "rtl" : "ltr"}
-                class="service-card group relative flex w-[280px] shrink-0 flex-col overflow-hidden border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-300 hover:border-brand-500/40 hover:shadow-xl sm:w-[310px] lg:w-[340px]"
+                class="service-card group relative flex w-[280px] shrink-0 flex-col overflow-hidden border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-300 hover:border-brand-960/50 hover:shadow-xl sm:w-[310px] lg:w-[340px]"
               >
-                <!-- LARGE DECORATIVE NUMBER -->
-                <span
+
+                <!-- HOVER BACKGROUND IMAGE -->
+                <div
+                  class="service-background pointer-events-none absolute inset-0 z-0 bg-cover bg-center opacity-0 transition-[opacity,transform] duration-700 ease-out group-hover:scale-110 group-hover:opacity-100 group-focus-within:opacity-100"
+                  style={`background-image: url("${service.image}");`}
                   aria-hidden="true"
-                  class="service-number pointer-events-none absolute end-5 top-4 select-none text-[100px] font-black leading-none tracking-tighter text-slate-200/70 transition-colors duration-500 group-hover:text-brand-500/20"
-                >
-                  {service.number}
-                </span>
+                ></div>
+
+                <!-- DARK OVERLAY -->
+                <div
+                  class="pointer-events-none absolute inset-0 z-0 bg-slate-950/75 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100"
+                  aria-hidden="true"
+                ></div>
 
                 <!-- CARD CONTENT -->
                 <div class="relative z-10 flex h-full flex-col">
 
-
-
-<!-- SERVICE ICON -->
-<div
-  class="mb-8 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white"
->
-  <ServiceIcon name={service.icon} />
-</div>
+                  <!-- SERVICE ICON -->
+                  <div
+                    class="mb-8 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-960/10 text-brand-960 transition-all duration-300 group-hover:bg-white/15 group-hover:text-white group-focus-within:bg-white/15 group-focus-within:text-white"
+                  >
+                    <ServiceIcon name={service.icon} />
+                  </div>
 
                   <!-- SERVICE TITLE -->
                   <h3
-                    class="mt-8 min-h-[65px] text-xl font-bold leading-snug text-ink"
+                    class="min-h-[65px] text-xl font-bold leading-snug text-ink transition-colors duration-300 group-hover:text-white group-focus-within:text-white"
                   >
                     {service.title}
                   </h3>
 
                   <!-- SERVICE DESCRIPTION -->
                   <p
-                    class="mt-4 flex-1 text-sm leading-7 text-ink-muted"
+                    class="mt-4 flex-1 text-sm leading-7 text-ink-muted transition-colors duration-300 group-hover:text-white/90 group-focus-within:text-white/90"
                   >
                     {service.description}
                   </p>
 
+                  <!-- READ MORE -->
+                  <details
+                    class="service-details group/details mt-6"
+                  >
+                    <summary
+                      class="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-brand-960 transition-colors duration-300 group-hover:text-white group-focus-within:text-white [&::-webkit-details-marker]:hidden"
+                    >
+                      <span class="group-open/details:hidden">
+                        {isArabic ? "اقرأ المزيد" : "Read More"}
+                      </span>
 
+                      <span class="hidden group-open/details:inline">
+                        {isArabic ? "عرض أقل" : "Show Less"}
+                      </span>
 
-                  
-<!-- READ MORE -->
-<details class="service-details group/details mt-6">
-  <summary
-    class="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-500 [&::-webkit-details-marker]:hidden"
-  >
-    <span class="group-open/details:hidden">
-      {isArabic ? "اقرأ المزيد" : "Read More"}
-    </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="transition-transform duration-300 group-open/details:rotate-180"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </summary>
 
-    <span class="hidden group-open/details:inline">
-      {isArabic ? "عرض أقل" : "Show Less"}
-    </span>
+                    <p
+                      class="mt-4 text-sm leading-7 text-ink-muted transition-colors duration-300 group-hover:text-white/90 group-focus-within:text-white/90"
+                    >
+                      {service.details}
+                    </p>
+                  </details>
 
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      class="transition-transform duration-300 group-open/details:rotate-180"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  </summary>
-
-  <p class="mt-4 text-sm leading-7 text-ink-muted">
-    {service.details}
-  </p>
-</details>
-
-
-                  <!-- DECORATIVE LINE -->
+                  <!-- ORANGE DECORATIVE LINE -->
                   <div
                     aria-hidden="true"
-                    class="mt-8 h-1 w-12 bg-brand-600 transition-all duration-300 group-hover:w-24"
+                    class="mt-8 h-1 w-12 bg-brand-960 transition-all duration-300 group-hover:w-24"
                   ></div>
 
                 </div>
               </article>
             ))}
+
           </div>
         ))
       }
@@ -259,19 +250,12 @@ const services = [
 </section>
 
 <style>
-  /* HORIZONTAL MOVING TRACK */
+  /* CONTINUOUS LEFT-TO-RIGHT CAROUSEL */
   .services-track {
     animation: services-scroll-right 52s linear infinite;
     will-change: transform;
   }
 
-  /*
-    LEFT-TO-RIGHT MOVEMENT
-
-    The track starts with the second copy visible,
-    then moves right by exactly one group width.
-    This creates a continuous loop.
-  */
   @keyframes services-scroll-right {
     from {
       transform: translateX(-50%);
@@ -282,30 +266,24 @@ const services = [
     }
   }
 
-  /* PAUSE WHEN HOVERING OR FOCUSING */
+  /* PAUSE ON HOVER OR KEYBOARD FOCUS */
   .services-marquee:hover .services-track,
   .services-marquee:focus-within .services-track {
     animation-play-state: paused;
   }
 
-  /* LARGE DECORATIVE NUMBERS */
-  .service-number {
-    -webkit-text-stroke: 1px rgba(100, 116, 139, 0.18);
+  /* BACKGROUND IMAGE INITIAL STATE */
+  .service-background {
+    transform: scale(1);
   }
 
-  /* NUMBER HOVER EFFECT */
-  .service-card:hover .service-number {
-    -webkit-text-stroke: 1px rgba(249, 115, 22, 0.35);
+  /* IMAGE ZOOM WHEN HOVERING */
+  .service-card:hover .service-background,
+  .service-card:focus-within .service-background {
+    transform: scale(1.1);
   }
 
-  /* MOBILE SIZE ADJUSTMENT */
-  @media (max-width: 640px) {
-    .service-number {
-      font-size: 90px;
-    }
-  }
-
-  /* ACCESSIBILITY: REDUCED MOTION */
+  /* REDUCED MOTION SUPPORT */
   @media (prefers-reduced-motion: reduce) {
     .services-marquee {
       overflow-x: auto;
@@ -320,12 +298,14 @@ const services = [
     .services-group:nth-child(2) {
       display: none;
     }
+
+    .service-background {
+      transition: none;
+    }
   }
 </style>
 
-
-
-
+<!-- FAST-FORWARD FUNCTIONALITY -->
 <script>
   function initServicesControls() {
     const button = document.querySelector<HTMLButtonElement>(
@@ -339,6 +319,7 @@ const services = [
     if (!button || !track) return;
 
     if (button.dataset.initialized === "true") return;
+
     button.dataset.initialized = "true";
 
     const reducedMotion = window.matchMedia(
@@ -361,13 +342,13 @@ const services = [
 
       if (!animation) return;
 
-      // Speed up the existing animation 4x
-      animation.updatePlaybackRate(2);
+      // Move four times faster.
+      animation.updatePlaybackRate(4);
 
-      // Reset the previous timer
+      // Restart the countdown on repeated clicks.
       window.clearTimeout(resetTimer);
 
-      // Return to normal speed after 3 seconds
+      // Return to normal speed after 3 seconds.
       resetTimer = window.setTimeout(() => {
         animation.updatePlaybackRate(1);
       }, 3000);
@@ -384,7 +365,6 @@ const services = [
     initServicesControls();
   }
 
-  // Support Astro page transitions
   document.addEventListener(
     "astro:page-load",
     initServicesControls

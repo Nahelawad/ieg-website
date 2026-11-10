@@ -7,7 +7,11 @@ interface Props {
     | "management"
     | "consulting"
     | "quality"
-    | "finance";
+    | "finance"
+    | "quality-assurance"
+    | "team"
+    | "innovation"
+    | "reports";
 }
 
 const { name } = Astro.props;
@@ -25,7 +29,7 @@ const { name } = Astro.props;
   stroke-linejoin="round"
   aria-hidden="true"
 >
-  <!-- 01: ENGINEERING DESIGN -->
+
   {
     name === "design" && (
       <>
@@ -41,7 +45,6 @@ const { name } = Astro.props;
     )
   }
 
-  <!-- 02: CONSTRUCTION SERVICES -->
   {
     name === "construction" && (
       <>
@@ -54,7 +57,6 @@ const { name } = Astro.props;
     )
   }
 
-  <!-- 03: PROJECT MANAGEMENT -->
   {
     name === "management" && (
       <>
@@ -67,7 +69,6 @@ const { name } = Astro.props;
     )
   }
 
-  <!-- 04: ENGINEERING CONSULTANCY -->
   {
     name === "consulting" && (
       <>
@@ -80,7 +81,6 @@ const { name } = Astro.props;
     )
   }
 
-  <!-- 05: QUALITY, HSE & COMPLIANCE -->
   {
     name === "quality" && (
       <>
@@ -90,7 +90,6 @@ const { name } = Astro.props;
     )
   }
 
-  <!-- 06: FINANCE & ADMINISTRATION -->
   {
     name === "finance" && (
       <>
@@ -103,4 +102,66 @@ const { name } = Astro.props;
       </>
     )
   }
+
+  <!-- ABOUT: UNCOMPROMISED QUALITY -->
+  {
+    name === "quality-assurance" && (
+      <>
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="M4.93 4.93l1.42 1.42" />
+        <path d="M17.65 17.65l1.42 1.42" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="M4.93 19.07l1.42-1.42" />
+        <path d="M17.65 6.35l1.42-1.42" />
+        <circle cx="12" cy="12" r="7" />
+        <circle cx="12" cy="12" r="3" />
+      </>
+    )
+  }
+
+  <!-- ABOUT: SELECTIVE TEAM -->
+  {
+    name === "team" && (
+      <>
+        <circle cx="12" cy="7" r="3" />
+        <path d="M6 20v-2a6 6 0 0 1 12 0v2" />
+        <circle cx="5" cy="8" r="2" />
+        <path d="M2 17v-1a4 4 0 0 1 4-4" />
+        <circle cx="19" cy="8" r="2" />
+        <path d="M22 17v-1a4 4 0 0 0-4-4" />
+      </>
+    )
+  }
+
+  <!-- ABOUT: INNOVATIVE SOLUTIONS -->
+  {
+    name === "innovation" && (
+      <>
+        <path d="M9 18h6" />
+        <path d="M10 22h4" />
+        <path d="M8 14a6 6 0 1 1 8 0c-1 1-2 2-2 4h-4c0-2-1-3-2-4Z" />
+        <path d="M12 1v2" />
+        <path d="M4.22 4.22l1.42 1.42" />
+        <path d="M1 12h2" />
+        <path d="M20.78 4.22l-1.42 1.42" />
+        <path d="M21 12h2" />
+      </>
+    )
+  }
+
+  <!-- ABOUT: PERIODIC REPORTS -->
+  {
+    name === "reports" && (
+      <>
+        <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+        <path d="M14 2v6h6" />
+        <path d="M8 12h8" />
+        <path d="M8 16h8" />
+        <path d="M8 8h2" />
+      </>
+    )
+  }
+
 </svg>
