@@ -55,7 +55,7 @@ const features = [
 <!-- ABOUT SECTION -->
 <section
   id="about"
-  class="relative isolate overflow-hidden bg-surface py-20 md:py-28"
+ class="relative isolate overflow-hidden bg-[#0b1220] py-20 md:py-28"
 >
   <!-- BACKGROUND DECORATION -->
   <div
@@ -98,18 +98,18 @@ const features = [
 
         <!-- ABOUT TITLE -->
         <h2
-          class="text-3xl font-bold leading-tight tracking-tight text-ink md:text-5xl"
+          class="text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl"
         >
           {t("about.title")}
         </h2>
 
         <!-- DESCRIPTION 1 -->
-        <p class="mt-6 text-base leading-8 text-ink-muted">
+        <p class="mt-6 text-base leading-8 text-slate-300">
           {t("about.description")}
         </p>
 
         <!-- DESCRIPTION 2 -->
-        <p class="mt-4 text-base leading-8 text-ink-muted">
+        <p class="mt-4 text-base leading-8 text-slate-300">
           {t("about.description2")}
         </p>
 
@@ -125,7 +125,7 @@ const features = [
         data-about-reveal="heading"
       >
         <h3
-        class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-brand-900 md:text-4xl"
+        class="text-3xl font-bold leading-tight tracking-tight text-slate-300 md:text-5xl"
         >
           {isArabic
             ? "لماذا مجموعة الهندسة المبتكرة هي شريكك المفضل؟"
@@ -134,18 +134,18 @@ const features = [
 
         <span
           aria-hidden="true"
-          class="mx-auto mt-5 block h-1 w-16 bg-brand-960"
+          class="mx-auto mt-5 block h-1 w-16 bg-brand-960 text-slate-300"
         ></span>
       </div>
 
       <!-- FOUR FEATURES -->
       <div
-        class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
+        class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 text-slate-300"
       >
         {
           features.map((feature, index) => (
             <article
-              class="feature-item group flex flex-col items-center text-center"
+              class="feature-item group flex flex-col items-center text-center text-slate-300"
               data-about-reveal="feature"
               data-delay={index * 130}
               dir={isArabic ? "rtl" : "ltr"}
@@ -160,7 +160,7 @@ const features = [
 
               <!-- FEATURE TITLE -->
               <h4
-                class="text-base font-extrabold uppercase leading-snug text-ink md:text-lg"
+                class="text-base font-extrabold uppercase leading-snug text-slate-300 md:text-lg"
               >
                 {feature.title}
               </h4>
