@@ -1,0 +1,23 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectDetails from "../../components/ProjectDetails.astro";
+import { projects, type Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<Layout lang="en">
+  <ProjectDetails project={project} lang="en" />
+</Layout>

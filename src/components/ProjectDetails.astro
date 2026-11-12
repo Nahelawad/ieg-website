@@ -1,0 +1,72 @@
+
+---
+import type { Project } from "../data/projects";
+import type { Lang } from "../i18n/utils";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const isArabic = lang === "ar";
+---
+
+<section
+  class="bg-surface py-20 md:py-28"
+  dir={isArabic ? "rtl" : "ltr"}
+>
+  <div class="container-site">
+
+    <a
+      href={isArabic ? "/ar/#projects" : "/#projects"}
+      class="mb-8 inline-flex text-sm font-semibold text-brand-960 hover:underline"
+    >
+      {isArabic ? "العودة إلى المشروعات" : "← Back to Projects"}
+    </a>
+
+    <h1 class="text-3xl font-extrabold text-ink md:text-5xl">
+      {project.title[lang]}
+    </h1>
+
+    <p class="mt-5 text-lg leading-8 text-ink-muted">
+      {project.description[lang]}
+    </p>
+
+    <div class="mt-10">
+      <img
+        src={project.image}
+        alt={project.title[lang]}
+        class="aspect-video w-full object-cover"
+        width="1200"
+        height="675"
+      />
+    </div>
+
+    <div class="mt-10 border-t border-line pt-8">
+      <h2 class="text-xl font-bold text-brand-960">
+        {isArabic ? "موقع المشروع" : "Project Location"}
+      </h2>
+
+      <p class="mt-3 text-ink-muted">
+        {project.location[lang]}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {
+        project.gallery.map((image) => (
+          <img
+            src={image}
+            alt={project.title[lang]}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+            width="800"
+            height="600"
+          />
+        ))
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,6 +1,7 @@
 
 ---
 import type { Lang } from "../i18n/utils";
+import { projects } from "../data/projects";
 
 interface Props {
   lang: Lang;
@@ -9,36 +10,6 @@ interface Props {
 const { lang } = Astro.props;
 const isArabic = lang === "ar";
 
-// Add or remove projects here.
-// Replace the example titles and image paths
-// with details of IEG's actual projects.
-
-const projects = [
-  {
-    id: "project-01",
-    image: "/images/projects/project-1.jpg",
-    title: isArabic ? "مشروع" : "Project",
-    category: isArabic ? "مشروعاتنا" : "PROJECTS",
-  },
-  {
-    id: "project-02",
-    image: "/images/projects/project-2.jpg",
-    title: isArabic ? "مشروع" : "Project",
-    category: isArabic ? "مشروعاتنا" : "PROJECTS",
-  },
-  {
-    id: "project-03",
-    image: "/images/projects/project-3.jpg",
-    title: isArabic ? "مشروع" : "Project",
-    category: isArabic ? "مشروعاتنا" : "PROJECTS",
-  },
-  {
-    id: "project-04",
-    image: "/images/projects/project-4.jpg",
-    title: isArabic ? "مشروع" : "Project",
-    category: isArabic ? "مشروعاتنا" : "PROJECTS",
-  },
-];
 
 ---
 
@@ -106,13 +77,19 @@ const projects = [
                   class="project-card group relative w-[270px] shrink-0 sm:w-[320px] lg:w-[360px]"
                   dir={isArabic ? "rtl" : "ltr"}
                 >
+                  <a
+                    href={`${isArabic ? "/ar" : ""}/projects/${project.id}`}
+                    class="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-960"
+                    aria-label={project.title[lang]}
+                    tabindex={copyIndex === 1 ? undefined : -1}
+                  >
                   <!-- PROJECT IMAGE -->
                   <div
                     class="relative aspect-[4/3] overflow-hidden bg-slate-800"
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={project.title[lang]}
                       width="800"
                       height="600"
                       loading="lazy"
@@ -157,13 +134,13 @@ const projects = [
                     <p
                       class="text-xs font-bold tracking-[0.15em] text-brand-960"
                     >
-                      {project.category}
+                      {isArabic ? "مشروعاتنا" : "PROJECTS"}
                     </p>
 
                     <h3
                       class="mt-3 text-lg font-bold leading-snug text-white transition-colors duration-300 group-hover:text-brand-960"
                     >
-                      {project.title}
+                      {project.title[lang]}
                     </h3>
 
                     <!-- ACCENT LINE -->
@@ -173,6 +150,7 @@ const projects = [
                     ></span>
 
                   </div>
+                  </a>
                 </article>
               ))}
             </div>
