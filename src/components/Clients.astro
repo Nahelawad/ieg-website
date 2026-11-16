@@ -1,0 +1,274 @@
+
+---
+import type { Lang } from "../i18n/utils";
+import { clients } from "../data/clients";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isArabic = lang === "ar";
+---
+
+<section
+  id="clients"
+  class="relative overflow-hidden bg-surface py-20 md:py-28"
+  aria-labelledby="clients-heading"
+>
+  <!-- SECTION HEADING -->
+  <div class="container-site">
+    <div class="clients-reveal mb-14 text-center">
+      <p
+        class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-600"
+      >
+        {isArabic ? "شركاؤنا" : "OUR PARTNERS"}
+      </p>
+
+      <h2
+        id="clients-heading"
+        class="text-3xl font-extrabold tracking-tight text-ink md:text-5xl"
+      >
+        {isArabic ? "عملاؤنا" : "Trusted Clients"}
+      </h2>
+
+      <p
+        class="mx-auto mt-5 max-w-2xl text-base leading-8 text-ink-muted"
+      >
+        {isArabic
+          ? "نبني علاقات مهنية مستدامة قائمة على الثقة والجودة والالتزام."
+          : "Building lasting professional relationships through trust, quality and engineering excellence."}
+      </p>
+
+    </div>
+  </div>
+
+  <!-- CLIENT LOGO CAROUSEL -->
+  <div class="clients-reveal relative">
+    <div
+      class="clients-marquee w-full overflow-hidden"
+      role="region"
+      aria-label={isArabic
+        ? "شعارات وروابط مواقع عملائنا"
+        : "Client logos and website links"}
+      dir="ltr"
+      tabindex="0"
+    >
+      <div class="clients-track flex w-max" dir="ltr">
+        {
+          [0, 1].map((copyIndex) => (
+            <div
+              class="clients-group flex shrink-0 items-center gap-10 pe-10 md:gap-16 md:pe-16"
+              aria-hidden={copyIndex === 1 ? "true" : undefined}
+              inert={copyIndex === 1}
+            >
+              {clients.map((client) => (
+                <div
+                  class="client-item group flex w-[150px] shrink-0 items-center justify-center md:w-[190px]"
+                >
+                  {client.website ? (
+                    <a
+                      href={client.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={isArabic
+                        ? `زيارة موقع العميل ${client.id}`
+                        : `Visit website for ${client.id}`}
+                      class="client-circle relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-full border-2 border-line bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-brand-960 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-960"
+                    >
+                      <img
+                        src={client.logo}
+                        alt={isArabic
+                          ? `شعار العميل ${client.id}`
+                          : `Client logo ${client.id}`}
+                        width="200"
+                        height="200"
+                        loading="lazy"
+                        class="client-logo h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
+                      />
+
+                      <!-- EXTERNAL WEBSITE ICON -->
+                      <span
+                        aria-hidden="true"
+                        class="pointer-events-none absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-960 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </span>
+                    </a>
+                  ) : (
+                    <div
+                      class="client-circle flex aspect-square w-full items-center justify-center overflow-hidden rounded-full border-2 border-line bg-white p-7 shadow-sm"
+                    >
+                      <img
+                        src={client.logo}
+                        alt={isArabic
+                          ? `شعار العميل ${client.id}`
+                          : `Client logo ${client.id}`}
+                        width="200"
+                        height="200"
+                        loading="lazy"
+                        class="client-logo h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* CONTINUOUS MOVEMENT */
+  .clients-track {
+    animation: clients-scroll 45s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes clients-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* PAUSE ON HOVER AND KEYBOARD FOCUS */
+  .clients-marquee:hover .clients-track,
+  .clients-marquee:focus-within .clients-track {
+    animation-play-state: paused;
+  }
+
+  /* LOGO HOVER ANIMATION */
+  .client-circle {
+    transition:
+      transform 0.5s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  /* FLY-UP ANIMATION */
+  @media (prefers-reduced-motion: no-preference) {
+    .clients-reveal.is-visible {
+      animation: clients-fly-up 0.9s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes clients-fly-up {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    .clients-marquee {
+      overflow-x: auto;
+    }
+
+    .clients-track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .clients-group:nth-child(2) {
+      display: none;
+    }
+
+    .client-circle,
+    .client-logo {
+      transition: none;
+    }
+
+    .clients-reveal {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initClientsAnimations() {
+    const section = document.querySelector<HTMLElement>(
+      "#clients"
+    );
+
+    if (!section) return;
+
+    const elements = section.querySelectorAll<HTMLElement>(
+      ".clients-reveal"
+    );
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      elements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    elements.forEach((element) => {
+      if (!element.classList.contains("is-visible")) {
+        observer.observe(element);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initClientsAnimations,
+      { once: true }
+    );
+  } else {
+    initClientsAnimations();
+  }
+
+  document.addEventListener(
+    "astro:page-load",
+    initClientsAnimations
+  );
+</script>
