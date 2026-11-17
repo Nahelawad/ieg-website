@@ -54,82 +54,61 @@ const isArabic = lang === "ar";
       dir="ltr"
       tabindex="0"
     >
-      <div class="clients-track flex w-max" dir="ltr">
-        {
-          [0, 1].map((copyIndex) => (
-            <div
-              class="clients-group flex shrink-0 items-center gap-10 pe-10 md:gap-16 md:pe-16"
-              aria-hidden={copyIndex === 1 ? "true" : undefined}
-              inert={copyIndex === 1}
-            >
-              {clients.map((client) => (
-                <div
-                  class="client-item group flex w-[150px] shrink-0 items-center justify-center md:w-[190px]"
-                >
-                  {client.website ? (
-                    <a
-                      href={client.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={isArabic
-                        ? `زيارة موقع العميل ${client.id}`
-                        : `Visit website for ${client.id}`}
-                      class="client-circle relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-full border-2 border-line bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-brand-960 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-960"
-                    >
-                      <img
-                        src={client.logo}
-                        alt={isArabic
-                          ? `شعار العميل ${client.id}`
-                          : `Client logo ${client.id}`}
-                        width="200"
-                        height="200"
-                        loading="lazy"
-                        class="client-logo h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
-                      />
-
-                      <!-- EXTERNAL WEBSITE ICON -->
-                      <span
-                        aria-hidden="true"
-                        class="pointer-events-none absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-960 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="15"
-                          height="15"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                      </span>
-                    </a>
-                  ) : (
-                    <div
-                      class="client-circle flex aspect-square w-full items-center justify-center overflow-hidden rounded-full border-2 border-line bg-white p-7 shadow-sm"
-                    >
-                      <img
-                        src={client.logo}
-                        alt={isArabic
-                          ? `شعار العميل ${client.id}`
-                          : `Client logo ${client.id}`}
-                        width="200"
-                        height="200"
-                        loading="lazy"
-                        class="client-logo h-full w-full object-contain"
-                      />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))
-        }
+      
+<div class="clients-track flex w-max" dir="ltr">
+  {
+    [0, 1].map((copyIndex) => (
+      <div
+        class="clients-group flex shrink-0 items-center gap-10 pe-10 md:gap-16 md:pe-16"
+        aria-hidden={copyIndex === 1 ? "true" : undefined}
+        inert={copyIndex === 1}
+      >
+        {clients.map((client) => (
+          <div
+            class="client-item group flex w-[150px] shrink-0 items-center justify-center md:w-[190px]"
+          >
+            {client.website ? (
+              <a
+                href={client.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={isArabic
+                  ? `زيارة موقع العميل ${client.id}`
+                  : `Visit website for ${client.id}`}
+                class="client-logo-link flex w-full items-center justify-center transition-transform duration-500 hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-960"
+              >
+                <img
+                  src={client.logo}
+                  alt={isArabic
+                    ? `شعار العميل ${client.id}`
+                    : `Client logo ${client.id}`}
+                  width="200"
+                  height="200"
+                  loading="lazy"
+                  class="client-logo h-28 w-full object-contain transition-transform duration-500 group-hover:scale-110 md:h-36"
+                />
+              </a>
+            ) : (
+              <div class="flex w-full items-center justify-center">
+                <img
+                  src={client.logo}
+                  alt={isArabic
+                    ? `شعار العميل ${client.id}`
+                    : `Client logo ${client.id}`}
+                  width="200"
+                  height="200"
+                  loading="lazy"
+                  class="client-logo h-28 w-full object-contain md:h-36"
+                />
+              </div>
+            )}
+          </div>
+        ))}
       </div>
+    ))
+  }
+</div>
+
     </div>
   </div>
 </section>
