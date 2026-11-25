@@ -99,25 +99,31 @@ const year = new Date().getFullYear();
      COMPACT LOGO WRAPPER
   ======================================== */
 
-  .footer-logo-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  
+.footer-logo-wrapper {
+  display: flex;
 
-    width: 100%;
-    height: 220px;
-    min-height: 0;
+  /* Move logo to top-right */
+  justify-content: flex-end;
+  align-items: flex-start;
 
-    overflow: hidden;
-  }
+  width: 100%;
+  height: 220px;
+
+  /* Spacing from the right edge */
+  padding-right: 40px;
+
+  overflow: hidden;
+}
+
 
   /* ========================================
      IEG LOGO WITH BLUE-WHITE GRADIENT
   ======================================== */
 
   .footer-logo-watermark {
-    width: min(70vw, 550px);
-    height: 200px;
+    width: min(50vw, 450px);
+    height: 180px;
 
     /* Remove the old aspect ratio */
     aspect-ratio: auto;
@@ -228,13 +234,14 @@ const year = new Date().getFullYear();
 
   @media (max-width: 1024px) {
     .footer-logo-wrapper {
-      height: 190px;
+      height: 130px;
+      padding-right: 16px;
       min-height: 0;
     }
 
     .footer-logo-watermark {
-      width: min(80vw, 500px);
-      height: 170px;
+      width: 65vw;
+      height: 120px;
     }
   }
 
