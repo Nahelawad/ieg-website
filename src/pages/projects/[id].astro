@@ -1,6 +1,8 @@
 
 ---
 import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 import ProjectDetails from "../../components/ProjectDetails.astro";
 import { projects, type Project } from "../../data/projects";
 
@@ -16,8 +18,21 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const lang = "en";
 ---
 
-<Layout lang="en">
-  <ProjectDetails project={project} lang="en" />
+<Layout
+  lang={lang}
+  description={project.description.en}
+>
+  <!-- HEADER -->
+  <Header lang={lang} />
+
+  <!-- PROJECT DETAILS -->
+  <main id="top" class="w-full">
+    <ProjectDetails project={project} lang={lang} />
+  </main>
+
+  <!-- FOOTER -->
+  <Footer lang={lang} />
 </Layout>

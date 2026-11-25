@@ -1,0 +1,272 @@
+---
+import type { Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const isArabic = lang === "ar";
+const homeUrl = isArabic ? "/ar/" : "/";
+const year = new Date().getFullYear();
+---
+
+<!-- FOOTER -->
+<footer
+  id="footer"
+  class="ieg-footer relative w-full overflow-hidden"
+>
+
+  <!-- ========================================
+       FOOTER NAVIGATION
+  ======================================== -->
+  
+
+  <!-- ========================================
+       GIANT TRANSPARENT IEG LOGO
+  ======================================== -->
+
+  <div
+    class="footer-logo-wrapper relative mt-4 w-full overflow-hidden md:mt-6"
+  >
+    <div
+      class="footer-logo-watermark"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- ========================================
+       BOTTOM FOOTER
+  ======================================== -->
+
+  <div class="container-site relative z-10 pb-6 pt-6">
+
+    <div
+      class="flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-6 sm:flex-row"
+    >
+
+      <!-- COPYRIGHT -->
+      <p class="text-center text-xs font-semibold sm:text-left">
+        © {year} Innovative Engineering Group.
+        {isArabic
+          ? " جميع الحقوق محفوظة."
+          : " All rights reserved."}
+      </p>
+
+      <!-- BACK TO TOP -->
+      <a
+        href="#top"
+        id="footer-back-top"
+        class="footer-link inline-flex items-center gap-2 text-xs font-bold uppercase"
+      >
+        {isArabic ? "العودة للأعلى" : "Back to Top"}
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+</footer>
+
+
+<style>
+  /* ========================================
+     FOOTER BACKGROUND
+  ======================================== */
+
+  .ieg-footer {
+    background-color: #17143b;
+    color: #c7ccd6;
+  }
+
+  /* ========================================
+     COMPACT LOGO WRAPPER
+  ======================================== */
+
+  .footer-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 220px;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  /* ========================================
+     IEG LOGO WITH BLUE-WHITE GRADIENT
+  ======================================== */
+
+  .footer-logo-watermark {
+    width: min(70vw, 550px);
+    height: 200px;
+
+    /* Remove the old aspect ratio */
+    aspect-ratio: auto;
+
+    /* Blue-to-white gradient */
+    background: linear-gradient(
+      90deg,
+      #60a5fa 0%,
+      #93c5fd 25%,
+      #bfdbfe 50%,
+      #e0f2fe 75%,
+      #ffffff 100%
+    );
+
+    /* Apply gradient through logo */
+    -webkit-mask-image: url("/logo/ieg-logo.svg");
+    mask-image: url("/logo/ieg-logo.svg");
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    /* Logo transparency */
+    opacity: 0.7;
+
+    /* Fixed position by default */
+    transform: scale(1);
+    transform-origin: center;
+
+    /* Smooth zoom animation */
+    transition:
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease;
+
+    will-change: transform;
+  }
+
+  /* ========================================
+     ZOOM LOGO ON HOVER
+  ======================================== */
+
+
+/* LOGO DEFAULT STATE */
+.footer-logo-watermark {
+  transform: translateX(0) scale(1);
+  transform-origin: center;
+
+  opacity: 0.7;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.4s ease;
+}
+
+/* ZOOM + LEFT-RIGHT ANIMATION ON HOVER */
+.footer-logo-wrapper:hover .footer-logo-watermark {
+  opacity: 1;
+  animation: logo-sway 2.5s ease-in-out infinite;
+}
+
+/* MOVEMENT ANIMATION */
+@keyframes logo-sway {
+  0% {
+    transform: translateX(0) scale(1.08);
+  }
+
+  25% {
+    transform: translateX(20px) scale(1.08);
+  }
+
+  50% {
+    transform: translateX(0) scale(1.08);
+  }
+
+  75% {
+    transform: translateX(-20px) scale(1.08);
+  }
+
+  100% {
+    transform: translateX(0) scale(1.08);
+  }
+}
+
+
+  /* ========================================
+     FOOTER NAVIGATION HOVER
+  ======================================== */
+
+  .footer-link {
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .footer-link:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+
+  /* ========================================
+     TABLET RESPONSIVENESS
+  ======================================== */
+
+  @media (max-width: 1024px) {
+    .footer-logo-wrapper {
+      height: 190px;
+      min-height: 0;
+    }
+
+    .footer-logo-watermark {
+      width: min(80vw, 500px);
+      height: 170px;
+    }
+  }
+
+  /* ========================================
+     MOBILE RESPONSIVENESS
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+  .footer-logo-wrapper:hover .footer-logo-watermark {
+    animation: none;
+    transform: none;
+  }
+}
+
+  /* ========================================
+     ACCESSIBILITY: REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-logo-watermark,
+    .footer-link {
+      transition: none;
+      will-change: auto;
+    }
+
+    .footer-logo-wrapper:hover .footer-logo-watermark {
+      transform: none;
+      opacity: 1;
+    }
+
+    .footer-link:hover {
+      transform: none;
+    }
+  }
+</style>
