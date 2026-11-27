@@ -116,26 +116,21 @@ const navItems = [
         <!-- LANGUAGE + THEME CONTROLS -->
         <div class="flex items-center gap-2">
 
-          <!-- LANGUAGE SWITCHER -->
-          <a
-            href={alternateUrl}
-            class="language-switch inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 bg-surface-muted text-sm font-bold text-ink shadow-none transition-all duration-300 hover:bg-brand-600 hover:text-white"
-            aria-label={isArabic
-              ? "Switch to English"
-              : "التبديل إلى العربية"}
-          >
-            <span
-              class="language-text"
-              data-label={isArabic ? "EN" : "AR"}
-            >
-              {isArabic ? "EN" : "AR"}
-            </span>
+          
+          
+<!-- LANGUAGE SWITCHER -->
+<a
+  href={alternateUrl}
+  class="language-switch inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 bg-surface-muted text-sm font-bold text-ink shadow-none transition-all duration-300 hover:bg-brand-600 hover:text-white"
+  aria-label={isArabic
+    ? "Switch to English"
+    : "التبديل إلى العربية"}
+>
+  <span class="language-text">
+    {isArabic ? "EN" : "AR"}
+  </span>
+</a>
 
-            <span
-              aria-hidden="true"
-              class="typing-cursor"
-            ></span>
-          </a>
 
           <!-- DARK MODE TOGGLE -->
           <div
@@ -393,43 +388,6 @@ const navItems = [
         });
       });
 
-    // LANGUAGE TYPING ANIMATION
-    const languageText =
-      document.querySelector<HTMLElement>(".language-text");
-
-    if (languageText) {
-      const label = languageText.dataset.label ?? "";
-      const letters = Array.from(label);
-
-      let typingTween: gsap.core.Tween | undefined;
-
-      const typeLanguage = () => {
-        typingTween?.kill();
-
-        const state = { count: 0 };
-
-        languageText.textContent = "";
-
-        typingTween = gsap.to(state, {
-          count: letters.length,
-          duration: 0.65,
-          ease: "none",
-          snap: "count",
-          onUpdate: () => {
-            languageText.textContent = letters
-              .slice(0, state.count)
-              .join("");
-          },
-        });
-      };
-
-      typeLanguage();
-
-      languageText.closest("a")?.addEventListener(
-        "mouseenter",
-        typeLanguage
-      );
-    }
 
     // THEME CHANGE ANIMATION
     const themeObserver = new MutationObserver((mutations) => {
