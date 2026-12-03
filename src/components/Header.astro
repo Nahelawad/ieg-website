@@ -14,6 +14,8 @@ const isArabic = lang === "ar";
 const homeUrl = isArabic ? "/ar/" : "/";
 const alternateUrl = isArabic ? "/" : "/ar/";
 
+
+
 const navItems = [
   { label: t("nav.home"), href: homeUrl },
   { label: t("nav.about"), href: `${homeUrl}#about` },
@@ -21,9 +23,9 @@ const navItems = [
   { label: t("nav.projects"), href: `${homeUrl}#projects` },
   { label: t("nav.clients"), href: `${homeUrl}#clients` },
   { label: t("nav.media"), href: `${homeUrl}media` },
-  { label: t("nav.careers"), href: `${homeUrl}#careers` },
-  { label: t("nav.contact"), href: `${homeUrl}#contact` },
 ];
+
+
 ---
 
 <header class="site-header relative z-50">
