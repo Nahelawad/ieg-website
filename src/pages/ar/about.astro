@@ -1,0 +1,108 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ar"
+  description="تعرف على مجموعة الهندسة المبتكرة وخبراتها وقيمها والتزامها بالجودة الهندسية."
+>
+  <Header lang="ar" />
+
+  <main id="top" class="w-full bg-[#0b1220] text-white" dir="rtl">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="container-site py-20 md:py-28">
+      <p class="mb-4 text-sm font-bold text-brand-960">
+        نبذة عن الشركة
+      </p>
+
+      <h1 class="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
+        المزيد عن مجموعة الهندسة المبتكرة
+      </h1>
+
+      <p class="mt-8 max-w-3xl text-lg leading-9 text-slate-300">
+        تقدم مجموعة الهندسة المبتكرة حلولاً هندسية ومقاولات متكاملة،
+        مع التركيز على الخبرة الفنية والجودة والحلول العملية التي
+        تلبي متطلبات المشروعات.
+      </p>
+    </section>
+
+    <!-- COMPANY OVERVIEW -->
+    <section class="container-site grid gap-12 pb-20 lg:grid-cols-2 lg:items-center">
+
+      <div class="overflow-hidden rounded-lg">
+        <img
+          src="/images/about-engineering.jpg"
+          alt="الأعمال الهندسية والمقاولات"
+          class="aspect-[4/3] w-full object-cover"
+          loading="lazy"
+          width="800"
+          height="600"
+        />
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-bold md:text-4xl">
+          من نحن
+        </h2>
+
+        <p class="mt-6 leading-8 text-slate-300">
+          في مجموعة الهندسة المبتكرة، نتعامل مع المشروعات الهندسية
+          وأعمال المقاولات من خلال التركيز على التخطيط الدقيق
+          والتنسيق الفعال والتنفيذ المهني.
+        </p>
+
+        <p class="mt-4 leading-8 text-slate-300">
+          يجمع عملنا بين الكفاءات المؤهلة والتفكير المبتكر
+          وتقارير المتابعة الواضحة لدعم عملائنا في مختلف
+          مراحل المشروع.
+        </p>
+      </div>
+    </section>
+
+    <!-- OUR APPROACH -->
+    <section class="bg-[#17143b] py-20">
+      <div class="container-site">
+        <h2 class="mb-12 text-center text-3xl font-bold md:text-4xl">
+          منهجيتنا في العمل
+        </h2>
+
+        <div class="grid gap-8 md:grid-cols-3">
+          <article class="border border-white/10 p-8">
+            <h3 class="text-xl font-bold text-brand-960">
+              الجودة
+            </h3>
+            <p class="mt-4 leading-7 text-slate-300">
+              الالتزام بالمعايير المهنية في جميع مراحل تنفيذ المشروع.
+            </p>
+          </article>
+
+          <article class="border border-white/10 p-8">
+            <h3 class="text-xl font-bold text-brand-960">
+              الابتكار
+            </h3>
+            <p class="mt-4 leading-7 text-slate-300">
+              تطوير حلول هندسية عملية تناسب احتياجات المشروعات.
+            </p>
+          </article>
+
+          <article class="border border-white/10 p-8">
+            <h3 class="text-xl font-bold text-brand-960">
+              الشفافية
+            </h3>
+            <p class="mt-4 leading-7 text-slate-300">
+              دعم اتخاذ القرار من خلال التواصل الواضح
+              وتقارير المتابعة الدورية.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer lang="ar" />
+</Layout>

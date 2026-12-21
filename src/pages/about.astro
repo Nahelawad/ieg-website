@@ -1,0 +1,265 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  lang="en"
+  description="Learn more about Innovative Engineering Group, our expertise, values and commitment to engineering excellence."
+>
+  <Header lang="en" />
+
+  <main id="top" class="w-full bg-[#0b1220] text-white">
+
+    <!-- ========================================
+         PAGE INTRODUCTION
+    ======================================== -->
+    <section class="container-site py-20 md:py-28">
+
+      <!-- EYEBROW -->
+      <p
+        class="about-eyebrow mb-4 text-sm font-bold uppercase tracking-widest text-brand-960"
+      >
+        About IEG
+      </p>
+
+      <!-- HEADING -->
+      <h1
+        class="about-heading max-w-4xl text-4xl font-bold leading-tight md:text-6xl"
+      >
+         Innovative Engineering Group (IEG) 
+      </h1>
+
+      <!-- DESCRIPTION -->
+      <p
+        class="about-description mt-8 max-w-3xl text-lg leading-9 text-slate-300"
+      >
+        For more than 18 years, IEG has been delivering professional
+        engineering and contracting services driven by technical
+        expertise, integrity, and a commitment to quality.
+
+        Our experience spans diverse sectors across Egypt, the Middle
+        East, and Africa, where we provide integrated solutions
+        combining engineering consultancy, project management,
+        supervision, and construction execution.
+
+        While our scope of services is broad, our approach remains
+        focused delivering projects through structured processes,
+        qualified teams, and full compliance with recognized industry
+        standards.
+      </p>
+
+    </section>
+
+    <!-- ========================================
+         OUR VISION & MISSION
+    ======================================== -->
+    <section class="bg-white/5 py-20 md:py-28">
+
+      <div class="container-site">
+
+        <!-- SECTION HEADING -->
+        <h2
+          class="vision-heading mb-12 text-center text-3xl font-bold md:text-4xl"
+        >
+          Our Vision & Mission
+        </h2>
+
+        <!-- TWO EQUAL-WIDTH BOXES -->
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+
+          <!-- VISION BOX -->
+          <article
+            class="vision-card group flex h-full flex-col border border-white/10 bg-white/5 p-8 transition-colors duration-300 hover:border-brand-960/50 hover:bg-white/10 md:p-10"
+          >
+            <h3 class="text-2xl font-bold text-brand-960">
+              Vision
+            </h3>
+
+            <p class="mt-6 text-base leading-8 text-slate-300">
+              To be a trusted engineering and contracting partner
+              recognized for delivering integrated, high quality,
+              and sustainable solutions that align local expertise
+              with international standards.
+            </p>
+
+            <!-- DECORATIVE LINE -->
+            <span
+              class="mt-auto block h-1 w-12 bg-brand-960 pt-0 transition-all duration-300 group-hover:w-24"
+              aria-hidden="true"
+            ></span>
+          </article>
+
+          <!-- MISSION BOX -->
+          <article
+            class="mission-card group flex h-full flex-col border border-white/10 bg-white/5 p-8 transition-colors duration-300 hover:border-brand-960/50 hover:bg-white/10 md:p-10"
+          >
+            <h3 class="text-2xl font-bold text-brand-960">
+              Mission
+            </h3>
+
+            <p class="mt-6 text-base leading-8 text-slate-300">
+              To deliver professional engineering and construction
+              services through structured design processes,
+              advanced technical solutions, and effective project
+              management ensuring value, efficiency, and long-term
+              client satisfaction.
+            </p>
+
+            <!-- DECORATIVE LINE -->
+            <span
+              class="mt-auto block h-1 w-12 bg-brand-960 pt-0 transition-all duration-300 group-hover:w-24"
+              aria-hidden="true"
+            ></span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer lang="en" />
+</Layout>
+
+<!-- ========================================
+     GSAP ANIMATIONS
+======================================== -->
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initAboutPageAnimations() {
+    const main = document.querySelector<HTMLElement>(
+      'main#top'
+    );
+
+    if (!main) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Skip animations for reduced-motion users
+    if (reducedMotion) return;
+
+    // Prevent duplicate animations on reinitialisation
+    if (main.dataset.animated === "true") return;
+    main.dataset.animated = "true";
+
+    // ========================================
+    // INTRO SECTION FADE-IN
+    // ========================================
+
+    const intro = gsap.timeline({
+      defaults: {
+        ease: "power3.out",
+      },
+    });
+
+    intro
+      .from(".about-eyebrow", {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+      })
+      .from(
+        ".about-heading",
+        {
+          opacity: 0,
+          y: 40,
+          duration: 0.9,
+        },
+        "-=0.3"
+      )
+      .from(
+        ".about-description",
+        {
+          opacity: 0,
+          y: 35,
+          duration: 1,
+        },
+        "-=0.5"
+      );
+
+    // ========================================
+    // VISION & MISSION HEADING
+    // ========================================
+
+    gsap.from(".vision-heading", {
+      scrollTrigger: {
+        trigger: ".vision-heading",
+        start: "top 85%",
+        once: true,
+      },
+      opacity: 0,
+      y: 40,
+      duration: 0.9,
+      ease: "power3.out",
+    });
+
+    // ========================================
+    // VISION & MISSION BOXES
+    // ========================================
+
+    gsap.from([".vision-card", ".mission-card"], {
+      scrollTrigger: {
+        trigger: ".vision-card",
+        start: "top 85%",
+        once: true,
+      },
+      opacity: 0,
+      y: 60,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power3.out",
+      clearProps: "transform,opacity",
+    });
+  }
+
+  // Initialise on normal page load
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initAboutPageAnimations,
+      { once: true }
+    );
+  } else {
+    initAboutPageAnimations();
+  }
+
+  // Support Astro client-side navigation
+  document.addEventListener(
+    "astro:page-load",
+    initAboutPageAnimations
+  );
+</script>
+
+<style>
+  /* CARD HOVER ANIMATIONS */
+  .vision-card,
+  .mission-card {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .vision-card:hover,
+  .mission-card:hover {
+    box-shadow: 0 16px 35px rgb(0 0 0 / 0.2);
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    .vision-card,
+    .mission-card {
+      transition: none;
+    }
+  }
+</style>
