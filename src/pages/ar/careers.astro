@@ -1,0 +1,66 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+  lang="ar"
+  description="اكتشف فرص التدريب والتطوير المهني في مجموعة الهندسة المبتكرة."
+>
+  <Header lang="ar" />
+
+  <main
+    id="top"
+    dir="rtl"
+    class="min-h-[65vh] bg-[#0b1220] text-white"
+  >
+    <section class="container-site py-20 md:py-28">
+
+      <p class="mb-4 text-sm font-bold text-brand-960">
+        انضم إلى فريقنا
+      </p>
+
+      <h1 class="text-4xl font-bold md:text-6xl">
+        الوظائف وفرص التدريب
+      </h1>
+
+      <p class="mt-8 max-w-3xl text-lg leading-9 text-slate-300">
+        في مجموعة الهندسة المبتكرة، نؤمن بأهمية
+        المعرفة الفنية والتطوير المهني والعمل الجماعي.
+        تعرف على فرص تنمية المهارات واكتساب
+        الخبرة في مجالات الهندسة والإنشاءات.
+      </p>
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+
+        <article class="border border-white/10 bg-[#17143b] p-8">
+          <h2 class="text-2xl font-bold text-brand-960">
+            الفرص الوظيفية
+          </h2>
+
+          <p class="mt-4 leading-8 text-slate-300">
+            تعرف على الفرص المهنية والمسارات
+            الوظيفية المحتملة داخل المجموعة.
+          </p>
+        </article>
+
+        <article class="border border-white/10 bg-[#17143b] p-8">
+          <h2 class="text-2xl font-bold text-brand-960">
+            فرص التدريب
+          </h2>
+
+          <p class="mt-4 leading-8 text-slate-300">
+            اكتشف فرص التعلم والتدريب المهني
+            المتعلقة بالممارسات الهندسية.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+  </main>
+
+  <Footer lang="ar" />
+</Layout>

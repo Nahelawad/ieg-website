@@ -1,0 +1,402 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  lang="en"
+  description="Contact Innovative Engineering Group for engineering consultations and project enquiries."
+>
+  <Header lang="en" />
+
+  <main
+    id="top"
+    class="min-h-[65vh] bg-[#0b1220] text-white"
+  >
+    <section class="container-site py-20 md:py-28">
+
+      <!-- PAGE HEADING -->
+      <p
+        class="mb-4 text-sm font-bold uppercase tracking-widest text-brand-960"
+      >
+        Get In Touch
+      </p>
+
+      <h1 class="text-4xl font-bold md:text-6xl">
+        Contact IEG
+      </h1>
+
+      <p
+        class="mt-8 max-w-3xl text-lg leading-9 text-slate-300"
+      >
+        Have an upcoming engineering or construction project?
+        Our team is here to discuss your requirements and
+        explore how Innovative Engineering Group can support you.
+      </p>
+
+      <!-- CONTACT FORM CONTAINER -->
+      <div
+        class="contact-form-container mt-14 border border-white/10 bg-[#17143b] p-6 md:p-12"
+      >
+
+        <!-- FORM HEADING -->
+        <h2
+          class="max-w-4xl text-2xl font-bold leading-tight text-white md:text-4xl"
+        >
+          Fill out this form and we’ll get back in touch
+          with you soon.
+        </h2>
+
+        <!-- DIVIDER -->
+        <div
+          class="my-10 h-px w-full bg-white/20"
+        ></div>
+
+        <!-- CONTACT FORM -->
+        <form
+          id="contact-form"
+          class="space-y-6"
+        >
+
+          <!-- FIRST NAME & LAST NAME -->
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+            <!-- FIRST NAME -->
+            <div class="form-group">
+              <label for="firstName" class="form-label">
+                First Name:
+              </label>
+
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                class="form-input"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="form-group">
+              <label for="lastName" class="form-label">
+                Last Name:
+              </label>
+
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                class="form-input"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+
+          </div>
+
+          <!-- COMPANY -->
+          <div class="form-group">
+            <label for="company" class="form-label">
+              Company:
+            </label>
+
+            <input
+              type="text"
+              id="company"
+              name="company"
+              class="form-input"
+              autocomplete="organization"
+            />
+          </div>
+
+          <!-- PHONE NUMBER -->
+          <div class="form-group">
+            <label for="phone" class="form-label">
+              Phone Number:
+            </label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-input"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              E-Mail:
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label for="message" class="form-label">
+              Message:
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="7"
+              class="form-input form-textarea"
+              required
+            ></textarea>
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <div class="pt-4">
+            <button
+              type="submit"
+              class="submit-button"
+            >
+              Submit
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <p
+            id="form-status"
+            class="hidden text-sm text-slate-300"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </form>
+
+      </div>
+
+    </section>
+  </main>
+
+  <Footer lang="en" />
+</Layout>
+
+<style>
+  /* ========================================
+     CONTACT FORM
+  ======================================== */
+
+  .contact-form-container {
+    width: 100%;
+  }
+
+  /* ========================================
+     FORM LABELS
+  ======================================== */
+
+  .form-label {
+    display: block;
+    margin-bottom: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #ffffff;
+  }
+
+  /* ========================================
+     INPUT FIELDS
+  ======================================== */
+
+  .form-input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 0;
+
+    background-color: #f1f1f1;
+    color: #111827;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  /* INPUT HOVER */
+  .form-input:hover {
+    background-color: #ffffff;
+  }
+
+  /* INPUT FOCUS */
+  .form-input:focus {
+    background-color: #ffffff;
+    border-color: #ff8f26;
+
+    box-shadow: 0 0 0 3px rgba(255, 143, 38, 0.15);
+  }
+
+  /* ========================================
+     TEXTAREA
+  ======================================== */
+
+  .form-textarea {
+    min-height: 180px;
+    resize: vertical;
+  }
+
+  /* ========================================
+     SUBMIT BUTTON
+  ======================================== */
+
+  .submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-width: 220px;
+    min-height: 52px;
+
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .submit-button:hover {
+    background-color: #ff8f26;
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .submit-button svg {
+    transition: transform 0.3s ease;
+  }
+
+  .submit-button:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 768px) {
+    .form-label {
+      font-size: 14px;
+    }
+
+    .form-input {
+      min-height: 48px;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+  }
+
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .form-input,
+    .submit-button,
+    .submit-button svg {
+      transition: none;
+    }
+
+    .submit-button:hover,
+    .submit-button:hover svg {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>(
+      "#contact-form"
+    );
+
+    const status = document.querySelector<HTMLElement>(
+      "#form-status"
+    );
+
+    if (!form || !status || form.dataset.initialized === "true") {
+      return;
+    }
+
+    form.dataset.initialized = "true";
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      // Frontend only: replace with your API submission later.
+      status.textContent =
+        "The form is not connected to a submission service yet. Please contact IEG through its official contact channels.";
+
+      status.classList.remove("hidden");
+    });
+  }
+
+  document.addEventListener(
+    "astro:page-load",
+    initContactForm
+  );
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initContactForm,
+      { once: true }
+    );
+  } else {
+    initContactForm();
+  }
+</script>

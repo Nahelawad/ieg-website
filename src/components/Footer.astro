@@ -27,14 +27,18 @@ const year = new Date().getFullYear();
        GIANT TRANSPARENT IEG LOGO
   ======================================== -->
 
+  
+<div
+  class={`footer-logo-wrapper relative mt-4 w-full overflow-hidden md:mt-6 ${
+    isArabic ? "logo-ar" : "logo-en"
+  }`}
+>
   <div
-    class="footer-logo-wrapper relative mt-4 w-full overflow-hidden md:mt-6"
-  >
-    <div
-      class="footer-logo-watermark"
-      aria-hidden="true"
-    ></div>
-  </div>
+    class="footer-logo-watermark"
+    aria-hidden="true"
+  ></div>
+</div>
+
 
   <!-- ========================================
        BOTTOM FOOTER
@@ -108,21 +112,76 @@ const year = new Date().getFullYear();
   ======================================== */
 
   
+
+/* ========================================
+   LOGO WRAPPER
+======================================== */
+
 .footer-logo-wrapper {
   display: flex;
-
-  /* Move logo to top-right */
-  justify-content: flex-end;
-  align-items: flex-start;
+  align-items: center;
 
   width: 100%;
-  height: 220px;
-
-  /* Spacing from the right edge */
-  padding-right: 40px;
+  height: 180px;
+  min-height: 0;
 
   overflow: hidden;
 }
+
+/* ENGLISH: LOGO ON THE LEFT */
+.footer-logo-wrapper.logo-en {
+  justify-content: flex-start;
+  padding-left: 50px;
+  padding-right: 0;
+}
+
+/* ARABIC: LOGO ON THE RIGHT */
+.footer-logo-wrapper.logo-ar {
+  justify-content: flex-end;
+  padding-right: 50px;
+  padding-left: 0;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .footer-logo-wrapper {
+    height: 130px;
+  }
+
+  .footer-logo-wrapper.logo-en {
+    padding-left: 25px;
+  }
+
+  .footer-logo-wrapper.logo-ar {
+    padding-right: 25px;
+  }
+
+  .footer-logo-watermark {
+    width: min(75vw, 250px);
+    height: 120px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .footer-logo-wrapper {
+    height: 120px;
+  }
+
+  .footer-logo-wrapper.logo-en {
+    padding-left: 15px;
+  }
+
+  .footer-logo-wrapper.logo-ar {
+    padding-right: 15px;
+  }
+
+  .footer-logo-watermark {
+    width: min(75vw, 210px);
+    height: 110px;
+  }
+}
+
 
 
   /* ========================================
@@ -130,7 +189,7 @@ const year = new Date().getFullYear();
   ======================================== */
 
   .footer-logo-watermark {
-    width: min(50vw, 450px);
+    width: min(50vw, 250px);
     height: 180px;
 
     /* Remove the old aspect ratio */
@@ -248,7 +307,7 @@ const year = new Date().getFullYear();
     }
 
     .footer-logo-watermark {
-      width: 65vw;
+      width: 75vw;
       height: 120px;
     }
   }
