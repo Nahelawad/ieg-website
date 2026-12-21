@@ -11,59 +11,55 @@ import Footer from "../components/Footer.astro";
 >
   <Header lang="en" />
 
-  <main
-    id="top"
-    class="min-h-[65vh] bg-[#0b1220] text-white"
-  >
+  <main id="top" class="min-h-[65vh] bg-[#0b1220] text-white">
     <section class="container-site py-20 md:py-28">
 
-      <!-- PAGE HEADING -->
+      <!-- PAGE INTRODUCTION -->
       <p
-        class="mb-4 text-sm font-bold uppercase tracking-widest text-brand-960"
+        class="contact-eyebrow mb-4 text-sm font-bold uppercase tracking-widest text-brand-960"
       >
         Get In Touch
       </p>
 
-      <h1 class="text-4xl font-bold md:text-6xl">
-        Contact IEG
+      <h1
+        class="contact-heading text-4xl font-bold md:text-6xl"
+      >
+        Free Consultation 
       </h1>
 
       <p
-        class="mt-8 max-w-3xl text-lg leading-9 text-slate-300"
+         class="contact-description mt-8 w-full max-w-none text-lg leading-9 text-slate-300 lg:whitespace-nowrap"
       >
-        Have an upcoming engineering or construction project?
-        Our team is here to discuss your requirements and
-        explore how Innovative Engineering Group can support you.
+        Have an upcoming engineering or construction project,Our team is here to discuss your requirements and explore how Innovative Engineering Group can support you.
       </p>
 
       <!-- CONTACT FORM CONTAINER -->
       <div
-        class="contact-form-container mt-14 border border-white/10 bg-[#17143b] p-6 md:p-12"
+        class="contact-form-container mt-14 bg-transparent p-4 sm:p-6 md:p-12"
       >
 
         <!-- FORM HEADING -->
         <h2
-          class="max-w-4xl text-2xl font-bold leading-tight text-white md:text-4xl"
+          class="contact-form-heading max-w-4xl text-2xl font-bold leading-tight text-white md:text-4xl"
         >
-          Fill out this form and we’ll get back in touch
-          with you soon.
+          Fill out this form and we will get back in touch with you soon.
         </h2>
 
         <!-- DIVIDER -->
         <div
-          class="my-10 h-px w-full bg-white/20"
+          class="contact-divider my-10 h-px w-full bg-white/20"
+          aria-hidden="true"
         ></div>
 
         <!-- CONTACT FORM -->
         <form
           id="contact-form"
-          class="space-y-6"
+          class="space-y-6 bg-transparent p-6 md:p-10"
         >
 
-          <!-- FIRST NAME & LAST NAME -->
+          <!-- FIRST NAME AND LAST NAME -->
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-            <!-- FIRST NAME -->
             <div class="form-group">
               <label for="firstName" class="form-label">
                 First Name:
@@ -79,7 +75,6 @@ import Footer from "../components/Footer.astro";
               />
             </div>
 
-            <!-- LAST NAME -->
             <div class="form-group">
               <label for="lastName" class="form-label">
                 Last Name:
@@ -185,6 +180,7 @@ import Footer from "../components/Footer.astro";
             </button>
           </div>
 
+          <!-- SUBMISSION STATUS -->
           <p
             id="form-status"
             class="hidden text-sm text-slate-300"
@@ -195,7 +191,6 @@ import Footer from "../components/Footer.astro";
         </form>
 
       </div>
-
     </section>
   </main>
 
@@ -204,11 +199,26 @@ import Footer from "../components/Footer.astro";
 
 <style>
   /* ========================================
-     CONTACT FORM
+     CONTACT FORM CONTAINER
   ======================================== */
 
   .contact-form-container {
     width: 100%;
+  }
+
+  /* ========================================
+     FORM BORDER
+  ======================================== */
+
+  #contact-form {
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  #contact-form:hover {
+    border-color: rgba(255, 143, 38, 0.5);
+    box-shadow: 0 0 25px rgba(255, 143, 38, 0.08);
   }
 
   /* ========================================
@@ -218,15 +228,13 @@ import Footer from "../components/Footer.astro";
   .form-label {
     display: block;
     margin-bottom: 10px;
-
     font-size: 15px;
     font-weight: 700;
-
     color: #ffffff;
   }
 
   /* ========================================
-     INPUT FIELDS
+     FORM INPUTS
   ======================================== */
 
   .form-input {
@@ -253,21 +261,18 @@ import Footer from "../components/Footer.astro";
       background-color 0.3s ease;
   }
 
-  /* INPUT HOVER */
   .form-input:hover {
     background-color: #ffffff;
   }
 
-  /* INPUT FOCUS */
   .form-input:focus {
     background-color: #ffffff;
     border-color: #ff8f26;
-
     box-shadow: 0 0 0 3px rgba(255, 143, 38, 0.15);
   }
 
   /* ========================================
-     TEXTAREA
+     MESSAGE TEXTAREA
   ======================================== */
 
   .form-textarea {
@@ -310,7 +315,6 @@ import Footer from "../components/Footer.astro";
   .submit-button:hover {
     background-color: #ff8f26;
     transform: translateY(-3px);
-
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   }
 
@@ -323,7 +327,7 @@ import Footer from "../components/Footer.astro";
   }
 
   /* ========================================
-     MOBILE
+     RESPONSIVE DESIGN
   ======================================== */
 
   @media (max-width: 768px) {
@@ -345,6 +349,7 @@ import Footer from "../components/Footer.astro";
   ======================================== */
 
   @media (prefers-reduced-motion: reduce) {
+    #contact-form,
     .form-input,
     .submit-button,
     .submit-button svg {
@@ -358,7 +363,141 @@ import Footer from "../components/Footer.astro";
   }
 </style>
 
+<!-- GSAP FADE-IN ANIMATIONS -->
 <script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initContactAnimations() {
+    const main = document.querySelector<HTMLElement>(
+      "main#top"
+    );
+
+    if (!main) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    // Avoid running animations twice
+    if (main.dataset.contactAnimated === "true") return;
+
+    main.dataset.contactAnimated = "true";
+
+    // ========================================
+    // PAGE INTRODUCTION
+    // ========================================
+
+    const intro = gsap.timeline({
+      defaults: {
+        ease: "power3.out",
+      },
+    });
+
+    intro
+      .from(".contact-eyebrow", {
+        opacity: 0,
+        y: 20,
+        duration: 0.6,
+      })
+      .from(
+        ".contact-heading",
+        {
+          opacity: 0,
+          y: 40,
+          duration: 0.9,
+        },
+        "-=0.3"
+      )
+      .from(
+        ".contact-description",
+        {
+          opacity: 0,
+          y: 30,
+          duration: 0.9,
+        },
+        "-=0.5"
+      );
+
+    // ========================================
+    // FORM CONTAINER FADE-IN
+    // ========================================
+
+    gsap.from(".contact-form-container", {
+      scrollTrigger: {
+        trigger: ".contact-form-container",
+        start: "top 85%",
+        once: true,
+      },
+      opacity: 0,
+      y: 60,
+      duration: 1,
+      ease: "power3.out",
+      clearProps: "opacity,transform",
+    });
+
+    // ========================================
+    // FORM HEADING AND DIVIDER
+    // ========================================
+
+    gsap.from(
+      [".contact-form-heading", ".contact-divider"],
+      {
+        scrollTrigger: {
+          trigger: ".contact-form-container",
+          start: "top 80%",
+          once: true,
+        },
+        opacity: 0,
+        y: 25,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+      }
+    );
+
+    // ========================================
+    // INDIVIDUAL FORM FIELDS
+    // ========================================
+
+    gsap.from("#contact-form .form-group", {
+      scrollTrigger: {
+        trigger: "#contact-form",
+        start: "top 85%",
+        once: true,
+      },
+      opacity: 0,
+      y: 25,
+      duration: 0.65,
+      stagger: 0.1,
+      ease: "power2.out",
+      clearProps: "opacity,transform",
+    });
+
+    // ========================================
+    // SUBMIT BUTTON
+    // ========================================
+
+    gsap.from("#contact-form .submit-button", {
+      scrollTrigger: {
+        trigger: "#contact-form",
+        start: "top 85%",
+        once: true,
+      },
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      delay: 0.5,
+      ease: "power2.out",
+      clearProps: "opacity,transform",
+    });
+  }
+
   function initContactForm() {
     const form = document.querySelector<HTMLFormElement>(
       "#contact-form"
@@ -377,7 +516,7 @@ import Footer from "../components/Footer.astro";
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      // Frontend only: replace with your API submission later.
+      // Frontend only: connect an API before accepting enquiries.
       status.textContent =
         "The form is not connected to a submission service yet. Please contact IEG through its official contact channels.";
 
@@ -385,18 +524,25 @@ import Footer from "../components/Footer.astro";
     });
   }
 
-  document.addEventListener(
-    "astro:page-load",
-    initContactForm
-  );
+  function initContactPage() {
+    initContactAnimations();
+    initContactForm();
+  }
 
+  // Normal page load
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
-      initContactForm,
+      initContactPage,
       { once: true }
     );
   } else {
-    initContactForm();
+    initContactPage();
   }
+
+  // Astro client-side navigation
+  document.addEventListener(
+    "astro:page-load",
+    initContactPage
+  );
 </script>
