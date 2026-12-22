@@ -10,92 +10,156 @@ const { lang } = Astro.props;
 const isArabic = lang === "ar";
 const homeUrl = isArabic ? "/ar/" : "/";
 const year = new Date().getFullYear();
+
+// FOOTER NAVIGATION LINKS
+const footerLinks = [
+  {
+    label: isArabic ? "الرئيسية" : "Home",
+    href: homeUrl,
+  },
+  {
+    label: isArabic ? "من نحن" : "About",
+    href: `${homeUrl}#about`,
+  },
+  {
+    label: isArabic ? "خدماتنا" : "Services",
+    href: `${homeUrl}#services`,
+  },
+  {
+    label: isArabic ? "مشروعاتنا" : "Projects",
+    href: `${homeUrl}#projects`,
+  },
+  {
+    label: isArabic ? "عملاؤنا" : "Clients",
+    href: `${homeUrl}#clients`,
+  },
+  {
+    label: isArabic ? "الوسائط" : "Media",
+    href: `${homeUrl}media`,
+  },
+  {
+    label: isArabic ? "الوظائف" : "Careers",
+    href: `${homeUrl}careers`,
+  },
+  {
+    label: isArabic ? "اتصل بنا" : "Contact",
+    href: `${homeUrl}contacts`,
+  },
+];
 ---
 
-<!-- FOOTER -->
+<!-- ========================================
+     FOOTER
+======================================== -->
 <footer
   id="footer"
   class="ieg-footer relative w-full overflow-hidden"
+  dir={isArabic ? "rtl" : "ltr"}
 >
 
   <!-- ========================================
-       FOOTER NAVIGATION
+       LOGO + NAVIGATION CONTAINER
   ======================================== -->
-  
-
-  <!-- ========================================
-       GIANT TRANSPARENT IEG LOGO
-  ======================================== -->
-
-  
-<div
-  class={`footer-logo-wrapper relative mt-4 w-full overflow-hidden md:mt-6 ${
-    isArabic ? "logo-ar" : "logo-en"
-  }`}
->
   <div
-    class="footer-logo-watermark"
-    aria-hidden="true"
-  ></div>
-</div>
+  class="container-site flex flex-col items-center justify-between gap-8 py-12 lg:flex-row lg:gap-24"
+>
 
+
+    <!-- ========================================
+         COMPANY LOGO
+    ======================================== -->
+    <div class="footer-logo-wrapper shrink-0">
+
+      <div
+        class="footer-logo-watermark"
+        aria-hidden="true"
+      ></div>
+
+    </div>
+
+    <!-- ========================================
+         HORIZONTAL FOOTER NAVIGATION
+    ======================================== -->
+    <nav
+      class="footer-navigation flex-1"
+      aria-label={isArabic ? "روابط التذييل" : "Footer Navigation"}
+    >
+      <!-- HORIZONTAL LINKS -->
+      <ul class="flex flex-wrap items-center gap-x-10 gap-y-4">
+
+        {
+          footerLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="footer-nav-link inline-block text-sm font-semibold text-slate-300"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+
+      </ul>
+
+    </nav>
+
+  </div>
 
   <!-- ========================================
        BOTTOM FOOTER
   ======================================== -->
+  <div class="w-full bg-[#0b1220]">
 
-  
-<!-- BOTTOM FOOTER -->
-<div class="w-full bg-[#0b1220]">
+    <div class="container-site py-6">
 
-  <div class="container-site py-6">
-
-    <div
-      class="flex flex-col items-center justify-between gap-4 sm:flex-row"
-    >
-
-      <!-- COPYRIGHT -->
-      <p class="text-center text-xs font-semibold text-white/80 sm:text-left">
-        © {year} Innovative Engineering Group.
-        {isArabic
-          ? " جميع الحقوق محفوظة."
-          : " All rights reserved."}
-      </p>
-
-      <!-- BACK TO TOP -->
-      <a
-        href="#top"
-        id="footer-back-top"
-        class="footer-link inline-flex items-center gap-2 text-xs font-bold uppercase text-white"
+      <div
+        class="flex flex-col items-center justify-between gap-4 sm:flex-row"
       >
-        {isArabic ? "العودة للأعلى" : "Back to Top"}
 
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+        <!-- COPYRIGHT -->
+        <p
+          class="text-center text-xs font-semibold text-white/80 sm:text-start"
         >
-          <path d="M12 19V5" />
-          <path d="m5 12 7-7 7 7" />
-        </svg>
-      </a>
+          © {year} Innovative Engineering Group.
+          {isArabic
+            ? " جميع الحقوق محفوظة."
+            : " All rights reserved."}
+        </p>
+
+        <!-- BACK TO TOP -->
+        <a
+          href="#top"
+          id="footer-back-top"
+          class="footer-back-top group inline-flex items-center gap-2 text-xs font-bold uppercase text-white"
+        >
+          {isArabic ? "العودة للأعلى" : "Back to Top"}
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="transition-transform duration-300 group-hover:-translate-y-1"
+          >
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </a>
+
+      </div>
 
     </div>
 
   </div>
 
-</div>
-
-
 </footer>
-
 
 <style>
   /* ========================================
@@ -108,94 +172,33 @@ const year = new Date().getFullYear();
   }
 
   /* ========================================
-     COMPACT LOGO WRAPPER
+     LOGO WRAPPER
   ======================================== */
 
-  
-
-/* ========================================
-   LOGO WRAPPER
-======================================== */
-
-.footer-logo-wrapper {
-  display: flex;
-  align-items: center;
-
-  width: 100%;
-  height: 180px;
-  min-height: 0;
-
-  overflow: hidden;
-}
-
-/* ENGLISH: LOGO ON THE LEFT */
-.footer-logo-wrapper.logo-en {
-  justify-content: flex-start;
-  padding-left: 50px;
-  padding-right: 0;
-}
-
-/* ARABIC: LOGO ON THE RIGHT */
-.footer-logo-wrapper.logo-ar {
-  justify-content: flex-end;
-  padding-right: 50px;
-  padding-left: 0;
-}
-
-/* TABLET */
-@media (max-width: 1024px) {
   .footer-logo-wrapper {
-    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 250px;
+    height: 160px;
+    min-height: 0;
+
+    overflow: visible;
   }
-
-  .footer-logo-wrapper.logo-en {
-    padding-left: 25px;
-  }
-
-  .footer-logo-wrapper.logo-ar {
-    padding-right: 25px;
-  }
-
-  .footer-logo-watermark {
-    width: min(75vw, 250px);
-    height: 120px;
-  }
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-  .footer-logo-wrapper {
-    height: 120px;
-  }
-
-  .footer-logo-wrapper.logo-en {
-    padding-left: 15px;
-  }
-
-  .footer-logo-wrapper.logo-ar {
-    padding-right: 15px;
-  }
-
-  .footer-logo-watermark {
-    width: min(75vw, 210px);
-    height: 110px;
-  }
-}
-
-
 
   /* ========================================
-     IEG LOGO WITH BLUE-WHITE GRADIENT
+     GRADIENT IEG LOGO
   ======================================== */
 
   .footer-logo-watermark {
-    width: min(50vw, 250px);
-    height: 180px;
+    display: block;
+    flex-shrink: 0;
 
-    /* Remove the old aspect ratio */
-    aspect-ratio: auto;
+    width: 250px;
+    height: 160px;
 
-    /* Blue-to-white gradient */
+    /* BLUE TO WHITE GRADIENT */
     background: linear-gradient(
       90deg,
       #60a5fa 0%,
@@ -205,7 +208,7 @@ const year = new Date().getFullYear();
       #ffffff 100%
     );
 
-    /* Apply gradient through logo */
+    /* SVG LOGO MASK */
     -webkit-mask-image: url("/logo/ieg-logo.svg");
     mask-image: url("/logo/ieg-logo.svg");
 
@@ -218,129 +221,216 @@ const year = new Date().getFullYear();
     -webkit-mask-size: contain;
     mask-size: contain;
 
-    /* Logo transparency */
     opacity: 0.7;
 
-    /* Fixed position by default */
-    transform: scale(1);
+    transform: translateX(0) scale(1);
     transform-origin: center;
 
-    /* Smooth zoom animation */
     transition:
       transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.4s ease;
-
-    will-change: transform;
   }
 
   /* ========================================
-     ZOOM LOGO ON HOVER
+     LOGO ZOOM + LEFT-RIGHT ANIMATION
   ======================================== */
 
-
-/* LOGO DEFAULT STATE */
-.footer-logo-watermark {
-  transform: translateX(0) scale(1);
-  transform-origin: center;
-
-  opacity: 0.7;
-
-  transition:
-    transform 0.6s ease,
-    opacity 0.4s ease;
-}
-
-/* ZOOM + LEFT-RIGHT ANIMATION ON HOVER */
-.footer-logo-wrapper:hover .footer-logo-watermark {
-  opacity: 1;
-  animation: logo-sway 2.5s ease-in-out infinite;
-}
-
-/* MOVEMENT ANIMATION */
-@keyframes logo-sway {
-  0% {
-    transform: translateX(0) scale(1.08);
+  .footer-logo-wrapper:hover .footer-logo-watermark {
+    opacity: 1;
+    animation: logo-sway 2.5s ease-in-out infinite;
   }
 
-  25% {
-    transform: translateX(20px) scale(1.08);
-  }
+  @keyframes logo-sway {
+    0%,
+    50%,
+    100% {
+      transform: translateX(0) scale(1.08);
+    }
 
-  50% {
-    transform: translateX(0) scale(1.08);
-  }
+    25% {
+      transform: translateX(20px) scale(1.08);
+    }
 
-  75% {
-    transform: translateX(-20px) scale(1.08);
+    75% {
+      transform: translateX(-20px) scale(1.08);
+    }
   }
-
-  100% {
-    transform: translateX(0) scale(1.08);
-  }
-}
-
 
   /* ========================================
-     FOOTER NAVIGATION HOVER
+     HORIZONTAL FOOTER NAVIGATION
   ======================================== */
 
-  .footer-link {
+  .footer-navigation {
+    min-width: 0;
+  }
+
+  .footer-nav-link {
+    display: inline-block;
+    color: #cbd5e1;
+    text-decoration: none;
+
     transition:
       color 0.3s ease,
       transform 0.3s ease;
   }
 
-  .footer-link:hover {
-    color: #ffffff;
+  .footer-nav-link:hover {
+    color: #ff8f26;
     transform: translateY(-3px);
   }
 
+  .footer-nav-link:focus-visible {
+    color: #ff8f26;
+    outline: 2px solid #ff8f26;
+    outline-offset: 5px;
+  }
+
   /* ========================================
-     TABLET RESPONSIVENESS
+     BACK TO TOP
   ======================================== */
 
-  @media (max-width: 1024px) {
+  .footer-back-top {
+    transition: color 0.3s ease;
+  }
+
+  .footer-back-top:hover {
+    color: #60a5fa;
+  }
+
+  /* ========================================
+     TABLET & MOBILE
+  ======================================== */
+
+  @media (max-width: 1023px) {
     .footer-logo-wrapper {
+      width: 200px;
       height: 130px;
-      padding-right: 16px;
-      min-height: 0;
     }
 
     .footer-logo-watermark {
-      width: 75vw;
+      width: 200px;
+      height: 130px;
+    }
+
+    
+/* FOOTER NAVIGATION */
+.footer-navigation {
+  min-width: 0;
+  padding-left: 40px;
+}
+
+/* ARABIC: MOVE NAVIGATION IN OPPOSITE DIRECTION */
+.ieg-footer[dir="rtl"] .footer-navigation {
+  padding-left: 0;
+  padding-right: 40px;
+}
+
+
+
+
+    .footer-navigation ul {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-logo-wrapper {
+      width: 180px;
       height: 120px;
+    }
+
+    .footer-logo-watermark {
+      width: 180px;
+      height: 120px;
+    }
+
+    .footer-navigation ul {
+      gap: 12px 20px;
+    }
+
+    .footer-nav-link {
+      font-size: 13px;
+    }
+
+    .footer-logo-wrapper:hover .footer-logo-watermark {
+      animation: logo-sway-mobile 2.5s ease-in-out infinite;
+    }
+
+    @keyframes logo-sway-mobile {
+      0%,
+      50%,
+      100% {
+        transform: translateX(0) scale(1.05);
+      }
+
+      25% {
+        transform: translateX(10px) scale(1.05);
+      }
+
+      75% {
+        transform: translateX(-10px) scale(1.05);
+      }
     }
   }
 
   /* ========================================
-     MOBILE RESPONSIVENESS
-  ======================================== */
-
-  @media (prefers-reduced-motion: reduce) {
-  .footer-logo-wrapper:hover .footer-logo-watermark {
-    animation: none;
-    transform: none;
-  }
-}
-
-  /* ========================================
-     ACCESSIBILITY: REDUCED MOTION
+     REDUCED MOTION
   ======================================== */
 
   @media (prefers-reduced-motion: reduce) {
     .footer-logo-watermark,
-    .footer-link {
+    .footer-nav-link,
+    .footer-back-top,
+    .footer-back-top svg {
+      animation: none !important;
       transition: none;
-      will-change: auto;
     }
 
-    .footer-logo-wrapper:hover .footer-logo-watermark {
-      transform: none;
-      opacity: 1;
-    }
-
-    .footer-link:hover {
+    .footer-logo-wrapper:hover .footer-logo-watermark,
+    .footer-nav-link:hover,
+    .footer-back-top:hover svg {
       transform: none;
     }
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initFooter() {
+    const footer = document.querySelector<HTMLElement>("#footer.ieg-footer");
+    if (!footer || footer.dataset.fadeReady) return;
+    footer.dataset.fadeReady = "true";
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const fade = gsap.from(footer, {
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        clearProps: "opacity",
+        scrollTrigger: {
+          trigger: footer,
+          start: "top bottom",
+          once: true,
+        },
+      });
+
+      // Reveal links immediately for keyboard navigation.
+      const reveal = () => fade.progress(1);
+      footer.addEventListener("focusin", reveal);
+      return () => footer.removeEventListener("focusin", reveal);
+    });
+
+    document.addEventListener("astro:before-swap", () => {
+      media.revert();
+      delete footer.dataset.fadeReady;
+    }, { once: true });
+  }
+
+  initFooter();
+  document.addEventListener("astro:page-load", initFooter);
+</script>
