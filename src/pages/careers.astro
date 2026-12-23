@@ -12,27 +12,43 @@ import Footer from "../components/Footer.astro";
   <Header lang="en" />
 
   <main id="top" class="min-h-[65vh] bg-[#0b1220] text-white">
+
     <section class="container-site py-20 md:py-28">
 
-      <p class="mb-4 text-sm font-bold uppercase tracking-widest text-brand-960">
+      <!-- ========================================
+           PAGE INTRODUCTION
+      ======================================== -->
+
+      <p
+        class="career-eyebrow mb-4 text-sm font-bold uppercase tracking-widest text-brand-960"
+      >
         Join Our Team
       </p>
 
-      <h1 class="text-4xl font-bold md:text-6xl">
+      <h1
+        class="career-heading text-4xl font-bold md:text-6xl"
+      >
         Careers & Training Opportunities
       </h1>
 
-      
-<p
-  class="contact-description mt-8 w-full max-w-none text-base leading-9 text-slate-300 lg:whitespace-nowrap"
->
-  At Innovative Engineering Group, we value technical knowledge, professional development and teamwork. Discover opportunities to develop your skills and gain experience in engineering.
-</p>
+      <p
+        class="career-description mt-8 max-w-5xl text-base leading-9 text-slate-300"
+      >
+        At Innovative Engineering Group, we value technical knowledge,
+        professional development and teamwork. Discover opportunities
+        to develop your skills and gain experience in engineering.
+      </p>
 
+      <!-- ========================================
+           OPPORTUNITY CARDS
+      ======================================== -->
 
-      <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <div class="career-cards mt-12 grid gap-8 md:grid-cols-2">
 
-        <article class="border border-white/10 bg-[#17143b] p-8">
+        <!-- CAREER OPPORTUNITIES -->
+        <article
+          class="career-card group border border-white/10 bg-[#17143b] p-8 transition-all duration-300 hover:border-brand-960/50 hover:bg-[#201d4c] md:p-10"
+        >
           <h2 class="text-2xl font-bold text-brand-960">
             Career Opportunities
           </h2>
@@ -41,9 +57,17 @@ import Footer from "../components/Footer.astro";
             Learn about professional opportunities
             and potential career paths within IEG.
           </p>
+
+          <span
+            class="mt-8 block h-1 w-12 bg-brand-960 transition-all duration-300 group-hover:w-24"
+            aria-hidden="true"
+          ></span>
         </article>
 
-        <article class="border border-white/10 bg-[#17143b] p-8">
+        <!-- TRAINING OPPORTUNITIES -->
+        <article
+          class="career-card group border border-white/10 bg-[#17143b] p-8 transition-all duration-300 hover:border-brand-960/50 hover:bg-[#201d4c] md:p-10"
+        >
           <h2 class="text-2xl font-bold text-brand-960">
             Training Opportunities
           </h2>
@@ -52,7 +76,213 @@ import Footer from "../components/Footer.astro";
             Explore professional learning and training
             opportunities related to engineering practice.
           </p>
+
+          <span
+            class="mt-8 block h-1 w-12 bg-brand-960 transition-all duration-300 group-hover:w-24"
+            aria-hidden="true"
+          ></span>
         </article>
+
+      </div>
+
+      <!-- ========================================
+           APPLICATION FORM
+      ======================================== -->
+
+      <div
+        class="career-form-container mt-20 bg-transparent p-4 sm:p-6 md:p-12"
+      >
+
+        <!-- FORM HEADING -->
+        <h2
+          class="career-form-heading text-2xl font-bold leading-tight text-white md:text-4xl"
+        >
+          Interested in Joining IEG?
+        </h2>
+
+        <p
+          class="career-form-description mt-5 max-w-3xl text-base leading-8 text-slate-300"
+        >
+          Complete the form below to express your interest
+          in career or training opportunities with
+          Innovative Engineering Group.
+        </p>
+
+        <!-- DIVIDER -->
+        <div
+          class="career-divider my-10 h-px w-full bg-white/20"
+          aria-hidden="true"
+        ></div>
+
+        <!-- APPLICATION FORM -->
+        <form
+          id="career-form"
+          class="space-y-6 border-0 bg-transparent p-6 md:p-10"
+        >
+
+          <!-- FIRST AND LAST NAME -->
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+            <div class="form-group">
+              <label for="firstName" class="form-label">
+                First Name:
+              </label>
+
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                class="form-input"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName" class="form-label">
+                Last Name:
+              </label>
+
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                class="form-input"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+
+          </div>
+
+          <!-- EMAIL AND PHONE -->
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+            <div class="form-group">
+              <label for="email" class="form-label">
+                E-Mail:
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                Phone Number:
+              </label>
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-input"
+                autocomplete="tel"
+                required
+              />
+            </div>
+
+          </div>
+
+          <!-- OPPORTUNITY TYPE -->
+          <div class="form-group">
+            <label for="opportunityType" class="form-label">
+              Opportunity Type:
+            </label>
+
+            <select
+              id="opportunityType"
+              name="opportunityType"
+              class="form-input"
+              required
+            >
+              <option value="" disabled selected>
+                Select an opportunity
+              </option>
+
+              <option value="career">
+                Career Opportunities
+              </option>
+
+              <option value="training">
+                Training Opportunities
+              </option>
+            </select>
+          </div>
+
+          <!-- QUALIFICATIONS -->
+          <div class="form-group">
+            <label for="qualification" class="form-label">
+              Qualification / Field of Study:
+            </label>
+
+            <input
+              type="text"
+              id="qualification"
+              name="qualification"
+              class="form-input"
+              placeholder="e.g. Civil Engineering"
+              required
+            />
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label for="message" class="form-label">
+              Tell Us About Yourself:
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="7"
+              class="form-input form-textarea"
+              placeholder="Tell us about your background, skills, experience and interests..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <div class="pt-4">
+            <button
+              type="submit"
+              class="submit-button"
+            >
+              Submit Application
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- FORM STATUS -->
+          <p
+            id="career-form-status"
+            class="hidden text-sm text-slate-300"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </form>
 
       </div>
 
@@ -61,3 +291,333 @@ import Footer from "../components/Footer.astro";
 
   <Footer lang="en" />
 </Layout>
+
+<!-- ========================================
+     STYLES
+======================================== -->
+
+<style>
+  /* FORM CONTAINER */
+  .career-form-container {
+    width: 100%;
+  }
+
+  /* FORM LABELS */
+  .form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* INPUT FIELDS */
+  .form-input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 0;
+
+    background-color: #f1f1f1;
+    color: #111827;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .form-input::placeholder {
+    color: #6b7280;
+  }
+
+  .form-input:hover {
+    background-color: #ffffff;
+  }
+
+  .form-input:focus {
+    background-color: #ffffff;
+    border-color: #ff8f26;
+
+    box-shadow: 0 0 0 3px rgba(255, 143, 38, 0.15);
+  }
+
+  /* TEXTAREA */
+  .form-textarea {
+    min-height: 180px;
+    resize: vertical;
+  }
+
+  /* SUBMIT BUTTON */
+  .submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-width: 230px;
+    min-height: 52px;
+
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .submit-button:hover {
+    background-color: #ff8f26;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .submit-button svg {
+    transition: transform 0.3s ease;
+  }
+
+  .submit-button:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* CARDS */
+  .career-card {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .career-card:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .form-label {
+      font-size: 14px;
+    }
+
+    .form-input {
+      min-height: 48px;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    #career-form,
+    .form-input,
+    .submit-button,
+    .submit-button svg,
+    .career-card {
+      transition: none;
+    }
+
+    .submit-button:hover,
+    .submit-button:hover svg {
+      transform: none;
+    }
+  }
+</style>
+
+<!-- ========================================
+     GSAP FADE-IN ANIMATIONS
+======================================== -->
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initCareerPage() {
+    const main = document.querySelector<HTMLElement>("main#top");
+    if (!main || main.dataset.careerInitialized === "true") return;
+
+    main.dataset.careerInitialized = "true";
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // ========================================
+    // PAGE ANIMATIONS
+    // ========================================
+
+    if (!reducedMotion) {
+      const intro = gsap.timeline({
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      // INTRODUCTION FADE-IN
+      intro
+        .from(".career-eyebrow", {
+          opacity: 0,
+          y: 20,
+          duration: 0.6,
+        })
+        .from(
+          ".career-heading",
+          {
+            opacity: 0,
+            y: 40,
+            duration: 0.9,
+          },
+          "-=0.3"
+        )
+        .from(
+          ".career-description",
+          {
+            opacity: 0,
+            y: 30,
+            duration: 0.9,
+          },
+          "-=0.5"
+        );
+
+      // CAREER AND TRAINING CARDS
+      gsap.from(".career-card", {
+        scrollTrigger: {
+          trigger: ".career-cards",
+          start: "top 85%",
+          once: true,
+        },
+        opacity: 0,
+        y: 50,
+        duration: 0.9,
+        stagger: 0.2,
+        ease: "power3.out",
+        clearProps: "opacity,transform",
+      });
+
+      // FORM HEADING, DESCRIPTION AND DIVIDER
+      gsap.from(
+        [
+          ".career-form-heading",
+          ".career-form-description",
+          ".career-divider",
+        ],
+        {
+          scrollTrigger: {
+            trigger: ".career-form-container",
+            start: "top 85%",
+            once: true,
+          },
+          opacity: 0,
+          y: 35,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out",
+          clearProps: "opacity,transform",
+        }
+      );
+
+      // FORM BORDER
+      gsap.from("#career-form", {
+        scrollTrigger: {
+          trigger: "#career-form",
+          start: "top 90%",
+          once: true,
+        },
+        opacity: 0,
+        y: 45,
+        duration: 0.9,
+        ease: "power3.out",
+        clearProps: "opacity,transform",
+      });
+
+      // INDIVIDUAL FORM FIELDS
+      gsap.from("#career-form .form-group", {
+        scrollTrigger: {
+          trigger: "#career-form",
+          start: "top 85%",
+          once: true,
+        },
+        opacity: 0,
+        y: 25,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+      });
+
+      // SUBMIT BUTTON
+      gsap.from("#career-form .submit-button", {
+        scrollTrigger: {
+          trigger: "#career-form",
+          start: "top 85%",
+          once: true,
+        },
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        delay: 0.5,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+      });
+    }
+
+    // ========================================
+    // FORM SUBMISSION PLACEHOLDER
+    // ========================================
+
+    const form = main.querySelector<HTMLFormElement>(
+      "#career-form"
+    );
+
+    const status = main.querySelector<HTMLElement>(
+      "#career-form-status"
+    );
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!status) return;
+
+      status.textContent =
+        "This form is not connected to an application service yet. Your information has not been submitted.";
+
+      status.classList.remove("hidden");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initCareerPage,
+      { once: true }
+    );
+  } else {
+    initCareerPage();
+  }
+
+  document.addEventListener(
+    "astro:page-load",
+    initCareerPage
+  );
+</script>
