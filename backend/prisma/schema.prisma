@@ -7,3 +7,89 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// ========================================
+// ADMINISTRATORS
+// ========================================
+
+model Admin {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// ========================================
+// CONTACT ENQUIRIES
+// ========================================
+
+model ContactEnquiry {
+  id        String        @id @default(uuid())
+  firstName String
+  lastName  String
+  company   String?
+  email     String
+  phone     String?
+  message   String
+
+  status    EnquiryStatus @default(NEW)
+
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("contact_enquiries")
+}
+
+// ========================================
+// CAREER & TRAINING APPLICATIONS
+// ========================================
+
+model CareerApplication {
+  id              String            @id @default(uuid())
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  opportunityType OpportunityType
+  qualification   String
+  message         String
+
+  status          ApplicationStatus @default(NEW)
+
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("career_applications")
+}
+
+// ========================================
+// ENUMS
+// ========================================
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  ACCEPTED
+  REJECTED
+  ARCHIVED
+}
+
+enum OpportunityType {
+  CAREER
+  TRAINING
+}

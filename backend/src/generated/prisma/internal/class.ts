@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\n// ========================================\n// ADMINISTRATORS\n// ========================================\n\nmodel Admin {\n  id           String   @id @default(uuid())\n  name         String\n  email        String   @unique\n  passwordHash String\n  createdAt    DateTime @default(now())\n  updatedAt    DateTime @updatedAt\n\n  @@map(\"admins\")\n}\n\n// ========================================\n// CONTACT ENQUIRIES\n// ========================================\n\nmodel ContactEnquiry {\n  id        String  @id @default(uuid())\n  firstName String\n  lastName  String\n  company   String?\n  email     String\n  phone     String?\n  message   String\n\n  status EnquiryStatus @default(NEW)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@index([status, createdAt])\n  @@index([email])\n  @@map(\"contact_enquiries\")\n}\n\n// ========================================\n// CAREER & TRAINING APPLICATIONS\n// ========================================\n\nmodel CareerApplication {\n  id              String          @id @default(uuid())\n  firstName       String\n  lastName        String\n  email           String\n  phone           String\n  opportunityType OpportunityType\n  qualification   String\n  message         String\n\n  status ApplicationStatus @default(NEW)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@index([status, createdAt])\n  @@index([email])\n  @@map(\"career_applications\")\n}\n\n// ========================================\n// ENUMS\n// ========================================\n\nenum EnquiryStatus {\n  NEW\n  IN_PROGRESS\n  COMPLETED\n  ARCHIVED\n}\n\nenum ApplicationStatus {\n  NEW\n  REVIEWING\n  ACCEPTED\n  REJECTED\n  ARCHIVED\n}\n\nenum OpportunityType {\n  CAREER\n  TRAINING\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -32,10 +32,10 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Admin\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"passwordHash\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"admins\",\"schema\":null},\"ContactEnquiry\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"firstName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"company\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"message\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"EnquiryStatus\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"contact_enquiries\",\"schema\":null},\"CareerApplication\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"firstName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"opportunityType\",\"kind\":\"enum\",\"type\":\"OpportunityType\"},{\"name\":\"qualification\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"message\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"ApplicationStatus\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"career_applications\",\"schema\":null}},\"enums\":{},\"types\":{}}")
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA"
+  strings: JSON.parse("[\"where\",\"Admin.findUnique\",\"Admin.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"Admin.findFirst\",\"Admin.findFirstOrThrow\",\"Admin.findMany\",\"data\",\"Admin.createOne\",\"Admin.createMany\",\"Admin.createManyAndReturn\",\"Admin.updateOne\",\"Admin.updateMany\",\"Admin.updateManyAndReturn\",\"create\",\"update\",\"Admin.upsertOne\",\"Admin.deleteOne\",\"Admin.deleteMany\",\"having\",\"_count\",\"_min\",\"_max\",\"Admin.groupBy\",\"Admin.aggregate\",\"ContactEnquiry.findUnique\",\"ContactEnquiry.findUniqueOrThrow\",\"ContactEnquiry.findFirst\",\"ContactEnquiry.findFirstOrThrow\",\"ContactEnquiry.findMany\",\"ContactEnquiry.createOne\",\"ContactEnquiry.createMany\",\"ContactEnquiry.createManyAndReturn\",\"ContactEnquiry.updateOne\",\"ContactEnquiry.updateMany\",\"ContactEnquiry.updateManyAndReturn\",\"ContactEnquiry.upsertOne\",\"ContactEnquiry.deleteOne\",\"ContactEnquiry.deleteMany\",\"ContactEnquiry.groupBy\",\"ContactEnquiry.aggregate\",\"CareerApplication.findUnique\",\"CareerApplication.findUniqueOrThrow\",\"CareerApplication.findFirst\",\"CareerApplication.findFirstOrThrow\",\"CareerApplication.findMany\",\"CareerApplication.createOne\",\"CareerApplication.createMany\",\"CareerApplication.createManyAndReturn\",\"CareerApplication.updateOne\",\"CareerApplication.updateMany\",\"CareerApplication.updateManyAndReturn\",\"CareerApplication.upsertOne\",\"CareerApplication.deleteOne\",\"CareerApplication.deleteMany\",\"CareerApplication.groupBy\",\"CareerApplication.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"OpportunityType\",\"opportunityType\",\"qualification\",\"message\",\"ApplicationStatus\",\"status\",\"createdAt\",\"updatedAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"company\",\"EnquiryStatus\",\"name\",\"passwordHash\",\"set\"]"),
+  graph: "exkwCToAAGsAMDsAAAQAEDwAAGsAMD0BAAAAAUABAAAAAUhAAF4AIUlAAF4AIVcBAFsAIVgBAFsAIQEAAAABACABAAAAAQAgCToAAGsAMDsAAAQAEDwAAGsAMD0BAFsAIUABAFsAIUhAAF4AIUlAAF4AIVcBAFsAIVgBAFsAIQADAAAABAAgAwAABQAwBAAAAQAgAwAAAAQAIAMAAAUAMAQAAAEAIAMAAAAEACADAAAFADAEAAABACAGPQEAAAABQAEAAAABSEAAAAABSUAAAAABVwEAAAABWAEAAAABAQgAAAkAIAY9AQAAAAFAAQAAAAFIQAAAAAFJQAAAAAFXAQAAAAFYAQAAAAEBCAAACwAwAQgAAAsAMAY9AQBvACFAAQBvACFIQAByACFJQAByACFXAQBvACFYAQBvACECAAAAAQAgCAAADgAgBj0BAG8AIUABAG8AIUhAAHIAIUlAAHIAIVcBAG8AIVgBAG8AIQIAAAAEACAIAAAQACACAAAABAAgCAAAEAAgAwAAAAEAIA8AAAkAIBAAAA4AIAEAAAABACABAAAABAAgAxUAAHkAIBYAAHsAIBcAAHoAIAk6AABqADA7AAAXABA8AABqADA9AQBNACFAAQBNACFIQABQACFJQABQACFXAQBNACFYAQBNACEDAAAABAAgAwAAFgAwFAAAFwAgAwAAAAQAIAMAAAUAMAQAAAEAIA06AABnADA7AAAdABA8AABnADA9AQAAAAE-AQBbACE_AQBbACFAAQBbACFBAQBoACFFAQBbACFHAABpVyJIQABeACFJQABeACFVAQBoACEBAAAAGgAgAQAAABoAIA06AABnADA7AAAdABA8AABnADA9AQBbACE-AQBbACE_AQBbACFAAQBbACFBAQBoACFFAQBbACFHAABpVyJIQABeACFJQABeACFVAQBoACECQQAAcwAgVQAAcwAgAwAAAB0AIAMAAB4AMAQAABoAIAMAAAAdACADAAAeADAEAAAaACADAAAAHQAgAwAAHgAwBAAAGgAgCj0BAAAAAT4BAAAAAT8BAAAAAUABAAAAAUEBAAAAAUUBAAAAAUcAAABXAkhAAAAAAUlAAAAAAVUBAAAAAQEIAAAiACAKPQEAAAABPgEAAAABPwEAAAABQAEAAAABQQEAAAABRQEAAAABRwAAAFcCSEAAAAABSUAAAAABVQEAAAABAQgAACQAMAEIAAAkADAKPQEAbwAhPgEAbwAhPwEAbwAhQAEAbwAhQQEAdwAhRQEAbwAhRwAAeFciSEAAcgAhSUAAcgAhVQEAdwAhAgAAABoAIAgAACcAIAo9AQBvACE-AQBvACE_AQBvACFAAQBvACFBAQB3ACFFAQBvACFHAAB4VyJIQAByACFJQAByACFVAQB3ACECAAAAHQAgCAAAKQAgAgAAAB0AIAgAACkAIAMAAAAaACAPAAAiACAQAAAnACABAAAAGgAgAQAAAB0AIAUVAAB0ACAWAAB2ACAXAAB1ACBBAABzACBVAABzACANOgAAXwAwOwAAMAAQPAAAXwAwPQEATQAhPgEATQAhPwEATQAhQAEATQAhQQEAYAAhRQEATQAhRwAAYVciSEAAUAAhSUAAUAAhVQEAYAAhAwAAAB0AIAMAAC8AMBQAADAAIAMAAAAdACADAAAeADAEAAAaACAOOgAAWgAwOwAANgAQPAAAWgAwPQEAAAABPgEAWwAhPwEAWwAhQAEAWwAhQQEAWwAhQwAAXEMiRAEAWwAhRQEAWwAhRwAAXUciSEAAXgAhSUAAXgAhAQAAADMAIAEAAAAzACAOOgAAWgAwOwAANgAQPAAAWgAwPQEAWwAhPgEAWwAhPwEAWwAhQAEAWwAhQQEAWwAhQwAAXEMiRAEAWwAhRQEAWwAhRwAAXUciSEAAXgAhSUAAXgAhAAMAAAA2ACADAAA3ADAEAAAzACADAAAANgAgAwAANwAwBAAAMwAgAwAAADYAIAMAADcAMAQAADMAIAs9AQAAAAE-AQAAAAE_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-AQBNACE_AQBNACFAAQBNACFBAQBgACFFAQBNACFHAABhVyJIQABQACFJQABQACFVAQBgACEOFQAAZQAgFgAAZgAgFwAAZgAgSgEAAAABSwEAAAAFTAEAAAAFTQEAAAABTgEAAAABTwEAAAABUAEAAAABUQEAZAAhUgEAAAABUwEAAAABVAEAAAABBxUAAFIAIBYAAGMAIBcAAGMAIEoAAABXAksAAABXCEwAAABXCFEAAGJXIgcVAABSACAWAABjACAXAABjACBKAAAAVwJLAAAAVwhMAAAAVwhRAABiVyIESgAAAFcCSwAAAFcITAAAAFcIUQAAY1ciDhUAAGUAIBYAAGYAIBcAAGYAIEoBAAAAAUsBAAAABUwBAAAABU0BAAAAAU4BAAAAAU8BAAAAAVABAAAAAVEBAGQAIVIBAAAAAVMBAAAAAVQBAAAAAQhKAgAAAAFLAgAAAAVMAgAAAAVNAgAAAAFOAgAAAAFPAgAAAAFQAgAAAAFRAgBlACELSgEAAAABSwEAAAAFTAEAAAAFTQEAAAABTgEAAAABTwEAAAABUAEAAAABUQEAZgAhUgEAAAABUwEAAAABVAEAAAABDToAAGcAMDsAAB0AEDwAAGcAMD0BAFsAIT4BAFsAIT8BAFsAIUABAFsAIUEBAGgAIUUBAFsAIUcAAGlXIkhAAF4AIUlAAF4AIVUBAGgAIQtKAQAAAAFLAQAAAAVMAQAAAAVNAQAAAAFOAQAAAAFPAQAAAAFQAQAAAAFRAQBmACFSAQAAAAFTAQAAAAFUAQAAAAEESgAAAFcCSwAAAFcITAAAAFcIUQAAY1ciCToAAGoAMDsAABcAEDwAAGoAMD0BAE0AIUABAE0AIUhAAFAAIUlAAFAAIVcBAE0AIVgBAE0AIQk6AABrADA7AAAEABA8AABrADA9AQBbACFAAQBbACFIQABeACFJQABeACFXAQBbACFYAQBbACEAAAABWQEAAAABAVkAAABDAgFZAAAARwIBWUAAAAABAAAAAAFZAQAAAAEBWQAAAFcCAAAAAAAAAAMVAAYWAAcXAAgAAAADFQAGFgAHFwAIAAAAAxUADhYADxcAEAAAAAMVAA4WAA8XABAAAAADFQAWFgAXFwAYAAAAAxUAFhYAFxcAGAECAQIDAQUGAQYHAQcIAQkKAQoMAgsNAwwPAQ0RAg4SBBETARIUARMVAhgYBRkZCRobChscChwfCh0gCh4hCh8jCiAlAiEmCyIoCiMqAiQrDCUsCiYtCicuAigxDSkyESo0Eis1Eiw4Ei05Ei46Ei88EjA-AjE_EzJBEjNDAjREFDVFEjZGEjdHAjhKFTlLGQ"
 }
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -70,8 +70,8 @@ export interface PrismaClientConstructor {
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Admins
+   * const admins = await prisma.admin.findMany()
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -94,8 +94,8 @@ export interface PrismaClientConstructor {
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Admins
+ * const admins = await prisma.admin.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -188,7 +188,35 @@ export interface PrismaClient<
     extArgs: ExtArgs
   }>>
 
-    
+      /**
+   * `prisma.admin`: Exposes CRUD operations for the **Admin** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Admins
+    * const admins = await prisma.admin.findMany()
+    * ```
+    */
+  get admin(): Prisma.AdminDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.contactEnquiry`: Exposes CRUD operations for the **ContactEnquiry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ContactEnquiries
+    * const contactEnquiries = await prisma.contactEnquiry.findMany()
+    * ```
+    */
+  get contactEnquiry(): Prisma.ContactEnquiryDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.careerApplication`: Exposes CRUD operations for the **CareerApplication** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CareerApplications
+    * const careerApplications = await prisma.careerApplication.findMany()
+    * ```
+    */
+  get careerApplication(): Prisma.CareerApplicationDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

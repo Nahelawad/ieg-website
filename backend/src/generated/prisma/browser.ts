@@ -17,4 +17,18 @@ import * as Prisma from './internal/prismaNamespaceBrowser'
 export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
-
+/**
+ * Model Admin
+ * 
+ */
+export type Admin = Prisma.AdminModel
+/**
+ * Model ContactEnquiry
+ * 
+ */
+export type ContactEnquiry = Prisma.ContactEnquiryModel
+/**
+ * Model CareerApplication
+ * 
+ */
+export type CareerApplication = Prisma.CareerApplicationModel
